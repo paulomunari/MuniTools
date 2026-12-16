@@ -581,6 +581,8 @@
  "O desinstalador do próprio programa vai abrir. Siga as instruções dele. Depois eu procuro as sobras.": "Se abrirá el desinstalador del propio programa. Sigue sus instrucciones. Después busco los restos.",
  "O disco tem erros. Para corrigir, abra o Prompt como administrador e rode: chkdsk C: /f (vai pedir para reiniciar).": "El disco tiene errores. Para corregirlos, abre el Símbolo del sistema como administrador y ejecuta: chkdsk C: /f (pedirá reiniciar).",
  "O download veio incompleto. Tente de novo.": "La descarga llegó incompleta. Inténtalo de nuevo.",
+ "O instalador baixado não é igual ao publicado e não será aberto. Tente de novo ou baixe pelo site.": "El instalador descargado no coincide con el publicado y no se abrirá. Inténtalo de nuevo o descárgalo desde el sitio web.",
+ "Não deu para confirmar que o instalador é o original. Baixe a nova versão pelo site.": "No se pudo confirmar que el instalador sea el original. Descarga la nueva versión desde el sitio web.",
  "O driver não carregou.": "El controlador no se cargó.",
  "O gráfico aparece aqui quando o teste começar.": "El gráfico aparece aquí cuando empiece la prueba.",
  "O idioma muda depois de reiniciar o MuniTools. Reiniciar agora?": "El idioma cambia después de reiniciar MuniTools. ¿Reiniciar ahora?",

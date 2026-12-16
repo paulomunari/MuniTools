@@ -578,6 +578,8 @@
  "O desinstalador do próprio programa vai abrir. Siga as instruções dele. Depois eu procuro as sobras.": "The program's own uninstaller will open. Follow its instructions. Then I'll look for leftovers.",
  "O disco tem erros. Para corrigir, abra o Prompt como administrador e rode: chkdsk C: /f (vai pedir para reiniciar).": "The disk has errors. To fix them, open Command Prompt as administrator and run: chkdsk C: /f (it will ask to restart).",
  "O download veio incompleto. Tente de novo.": "The download was incomplete. Please try again.",
+ "O instalador baixado não é igual ao publicado e não será aberto. Tente de novo ou baixe pelo site.": "The downloaded installer doesn't match the published one and won't be opened. Try again or download it from the website.",
+ "Não deu para confirmar que o instalador é o original. Baixe a nova versão pelo site.": "Couldn't confirm that the installer is the original. Download the new version from the website.",
  "O driver não carregou.": "The driver didn't load.",
  "O gráfico aparece aqui quando o teste começar.": "The chart appears here when the test starts.",
  "O idioma muda depois de reiniciar o MuniTools. Reiniciar agora?": "The language changes after MuniTools restarts. Restart now?",
