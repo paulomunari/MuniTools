@@ -1,0 +1,217 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Interop;
+
+namespace MuniTools;
+
+public partial class MainWindow : Window
+{
+    readonly Dictionary<string, UserControl> _pages = new();
+    readonly System.Windows.Forms.NotifyIcon _tray;
+    public static MainWindow Instance { get; private set; }
+    bool _exit, _hintShown;
+    void ShowFromTray() { Show(); ShowInTaskbar = true; WindowState = WindowState.Normal; Activate(); }
+
+    [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int attr, ref int v, int size);
+
+    public MainWindow()
+    {
+        Instance = this;
+        InitializeComponent();
+        DataContext = SensorService.I;
+        SourceInitialized += (_, _) =>
+        {
+            var h = new WindowInteropHelper(this).Handle; int on = 1;
+            DwmSetWindowAttribute(h, 20, ref on, 4); // barra de título escura
+        };
+
+        _tray = new System.Windows.Forms.NotifyIcon { Icon = AppIcon(), Visible = true, Text = "MuniTools" };
+        _tray.DoubleClick += (_, _) => ShowFromTray();
+        var menu = new System.Windows.Forms.ContextMenuStrip();
+        menu.Items.Add(L.T("Abrir MuniTools"), null, (_, _) => ShowFromTray());
+        menu.Items.Add(L.T("Sair"), null, (_, _) => { _exit = true; Close(); });
+        _tray.ContextMenuStrip = menu;
+        Closing += (_, e) =>
+        {
+            if (!_exit && !App.SelfTest && AppSettings.I.CloseToTray)
+            {
+                e.Cancel = true; Hide();
+                if (!_hintShown) { _hintShown = true; _tray.ShowBalloonTip(4000, L.T("MuniTools continua rodando"), L.T("Ele está aqui perto do relógio. Clique com o botão direito para sair."), System.Windows.Forms.ToolTipIcon.Info); }
+            }
+        };
+        SensorService.I.TempLimit = AppSettings.I.TempLimit;
+        SensorService.I.AlertsEnabled = AppSettings.I.Alerts;
+        _ = System.Threading.Tasks.Task.Run(Auto.RefreshPaths);
+        SensorService.I.Alert += msg => _tray.ShowBalloonTip(8000, L.T("MuniTools — atenção"), L.T(msg), System.Windows.Forms.ToolTipIcon.Warning);
+        Closed += (_, _) => { _tray.Visible = false; _tray.Dispose(); SensorService.I.Stop(); };
+
+        void Pace() => SensorService.I.Background = !IsVisible || WindowState == WindowState.Minimized;
+        IsVisibleChanged += (_, _) => Pace(); StateChanged += (_, _) => Pace();
+
+        SensorService.I.Start();
+        if (!App.SelfTest && !App.Demo && AppSettings.I.AutoUpdate && (DateTime.Now - AppSettings.I.LastUpdateCheck).TotalHours >= 20)
+            ContentRendered += async (_, _) =>
+            {
+                await System.Threading.Tasks.Task.Delay(8000);
+                try { var u = await Updater.Check(); if (u != null && IsVisible) await Updater.Offer(u); } catch { }
+            };
+        if (!App.Demo) _ = System.Threading.Tasks.Task.Delay(4000).ContinueWith(_ => SensorService.I.SetSecurity(Security.Run()));
+        SetupNavGroups();
+        Navigate("home");
+        if (App.SelfTest) Loaded += async (_, _) =>
+        {
+            var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "clean", "repair", "privacy", "tweaks", "net", "about", "home" } : null;
+            foreach (var k in keys ?? new[] { "security", "updates", "sensors", "disk", "clean", "uninstall", "tweaks", "startup", "net", "sysinfo", "dups", "services", "repair", "procs", "stress", "power", "files", "appx", "privacy", "auto", "boost", "about", "home" })
+            {
+                try { Navigate(k); } catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {k}: {ex}\n"); }
+                await System.Threading.Tasks.Task.Delay(k is "security" or "sysinfo" or "services" or "repair" or "appx" or "net" or "privacy" ? 7000 : 2500);
+                System.IO.File.AppendAllText(App.SelfTestLog, $"ok {k}\n");
+                try
+                {
+                    var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)ActualWidth, (int)ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+                    var dv = new System.Windows.Media.DrawingVisual(); using (var dc = dv.RenderOpen()) dc.DrawRectangle(Background, null, new Rect(0, 0, ActualWidth, ActualHeight)); bmp.Render(dv); bmp.Render((System.Windows.Media.Visual)Content);
+                    var enc = new System.Windows.Media.Imaging.PngBitmapEncoder(); enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
+                    using var fs = System.IO.File.Create(System.IO.Path.Combine(System.AppContext.BaseDirectory, $"shot_{k}.png")); enc.Save(fs);
+                }
+                catch { }
+            }
+            if (App.Demo) { L.DumpMissing(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(App.SelfTestLog)!, "missing-" + L.Lang + ".txt")); Close(); return; }
+            await System.Threading.Tasks.Task.Run(() => {
+            try
+            {
+                var log = new System.Text.StringBuilder();
+                foreach (var c in Security.Run()) log.AppendLine($"SEG [{c.Level}] {c.Title}: {c.Detail}");
+                var apps = Apps.Load(); log.AppendLine($"APPS {apps.Count}: " + string.Join(" | ", apps.OrderByDescending(a => a.Size).Take(5).Select(a => $"{a.Name} {a.SizeText}")));
+                foreach (var sec in SysInfo.Collect()) log.AppendLine($"PC {sec.Title}: {sec.Summary}");
+                var sv = Services.Load(); log.AppendLine($"SERVICOS {sv.Count} ({sv.Count(x => !x.IsMicrosoft)} de terceiros): " + string.Join(" | ", sv.Where(x => !x.IsMicrosoft).Take(8).Select(x => $"{x.Display} [{x.StatusText}]")));
+                var tk = ScheduledTasks.Load(); log.AppendLine($"TAREFAS {tk.Count} ({tk.Count(x => !x.IsMicrosoft)} de terceiros): " + string.Join(" | ", tk.Where(x => !x.IsMicrosoft).Take(8).Select(x => x.Name)));
+                var dl = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+                var dg = Environment.GetEnvironmentVariable("MT_DUPS") == "1" ? Duplicates.Find(new[] { dl }, 1 << 20, default, _ => { }) : new List<DupGroup>();
+                log.AppendLine($"DUPLICADOS em Downloads: {dg.Count} grupos, {Util.Size(dg.Sum(g => g.Wasted))} desperdiçados: " + string.Join(" | ", dg.Take(5).Select(g => g.Name + " x" + g.Files.Count)));
+                log.AppendLine("WINGET " + (Winget.Available ? "sim" : "não"));
+                foreach (var a in Net.Adapters()) log.AppendLine($"REDE {a.Name}: {a.Dns}");
+                System.IO.File.AppendAllText(App.SelfTestLog, log.ToString()); log.Clear();
+                void T(string n, Func<string> f) { var sw = System.Diagnostics.Stopwatch.StartNew(); try { log.AppendLine(n + " " + f() + $" ({sw.ElapsedMilliseconds} ms)"); } catch (Exception ex) { log.AppendLine(n + " FALHOU " + ex.Message); } System.IO.File.AppendAllText(App.SelfTestLog, log.ToString()); log.Clear(); }
+                T("ATUALIZACAO", () => { var u = Updater.Check().GetAwaiter().GetResult(); return u == null ? $"em dia ({Updater.CurrentText})" : $"nova {u.Version} {u.DownloadUrl} {u.Size}"; });
+                T("PLANOS", () => string.Join(" | ", Power.Plans().Select(p => p.Name + (p.Active ? "*" : ""))));
+                T("BATERIA", () => Power.Battery() == null ? "não tem" : "tem");
+                T("DISPOSITIVOS", () => Devices.Problems().Count + " com problema");
+                T("PONTOS", () => Backup.Points().Count + " pontos, proteção " + (Backup.ProtectionOn() ? "ligada" : "desligada"));
+                T("CONEXOES", () => string.Join(" | ", Conns.Load().Take(5).Select(c => $"{c.Name}:{c.Established}")));
+                T("BLOQUEADOS", () => Conns.Blocked().Count.ToString());
+                T("APPX", () => { var x = Appx.Load(); return $"{x.Count} apps, {x.Count(a => a.Bloat)} recomendados: " + string.Join(", ", x.Where(a => a.Bloat).Select(a => a.Friendly)); });
+                T("PRIVACIDADE", () => string.Join(" | ", Privacy.Caps.Select(c => $"{c.name} {(Privacy.Get(c.key) ? "on" : "off")} {Privacy.Apps(c.key).Count} apps")));
+                T("HOSTS", () => Privacy.HostsBlockOn ? "bloqueio ativo" : "sem bloqueio");
+                T("DOWNLOADS", () => string.Join(" | ", Files.Plan().Select(p => $"{p.Key}:{p.Value.Count}")) + $"; instaladores antigos {Files.OldInstallers().Count}");
+                T("PROCESSOS", () => { Procs.Sample(); System.Threading.Thread.Sleep(1000); var p = Procs.Sample(); return $"{p.Count} programas, topo CPU {p.OrderByDescending(x => x.Cpu).First().Friendly}"; });
+                T("SENHA", () => "password vazou " + Privacy.PwnedCount("password").Result + " vezes");
+                T("TAREFAS", () => $"limpeza {Auto.Exists(Auto.CleanTask)}, inicio {Auto.Exists(Auto.StartTask)}");
+                T("GRANDES", () => { var l = Files.Large(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), 500L << 20, false, true, default); return $"{l.Count}: " + string.Join(", ", l.Take(3).Select(f => f.Name + " " + Util.Size(f.Size))); });
+                System.IO.File.AppendAllText(App.SelfTestLog, log.ToString());
+            }
+            catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, "ERRO dados: " + ex + "\n"); }
+            });
+            L.DumpMissing(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(App.SelfTestLog)!, "missing-" + L.Lang + ".txt"));
+            Close();
+        };
+    }
+
+    static System.Drawing.Icon AppIcon()
+    {
+        try
+        {
+            var s = Application.GetResourceStream(new Uri("pack://application:,,,/Assets/app.ico")).Stream;
+            return new System.Drawing.Icon(s);
+        }
+        catch { return System.Drawing.SystemIcons.Application; }
+    }
+
+    readonly Dictionary<TextBlock, List<RadioButton>> _groups = new();
+    readonly Dictionary<TextBlock, Action<bool>> _apply = new();
+
+    /// Ao navegar (pelos atalhos ou pelo código), abre a seção do menu onde a página está.
+    void RevealInNav(string key)
+    {
+        foreach (var (hdr, items) in _groups)
+        {
+            var target = items.FirstOrDefault(r => r.Uid == key);
+            if (target == null) continue;
+            if (AppSettings.I.CollapsedNav.Remove(hdr.Text) && !App.Demo) AppSettings.I.Save();
+            if (_apply.TryGetValue(hdr, out var ap)) ap(false);
+            target.BringIntoView();
+        }
+    }
+
+    /// Títulos de seção do menu viram botões de recolher/expandir (o estado fica salvo).
+    void SetupNavGroups()
+    {
+        TextBlock cur = null;
+        foreach (UIElement el in Nav.Children)
+        {
+            if (el is TextBlock tb) { cur = tb; _groups[tb] = new(); }
+            else if (el is RadioButton rb && cur != null) _groups[cur].Add(rb);
+        }
+        foreach (var (hdr, items) in _groups)
+        {
+            var name = hdr.Text;
+            // troca o título simples por uma linha clicável: nome à esquerda, seta à direita
+            var label = new TextBlock { Text = name, FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = (System.Windows.Media.Brush)FindResource("SubFg"), VerticalAlignment = VerticalAlignment.Center };
+            var chev = new TextBlock { FontFamily = (System.Windows.Media.FontFamily)FindResource("Icons"), FontSize = 11, Foreground = (System.Windows.Media.Brush)FindResource("SubFg"), VerticalAlignment = VerticalAlignment.Center };
+            var dock = new DockPanel(); DockPanel.SetDock(chev, Dock.Right); dock.Children.Add(chev); dock.Children.Add(label);
+            var row = new Border { Child = dock, Padding = new Thickness(14, 9, 14, 9), Margin = new Thickness(10, 10, 10, 2), CornerRadius = new CornerRadius(6),
+                                   Background = System.Windows.Media.Brushes.Transparent, Cursor = System.Windows.Input.Cursors.Hand, ToolTip = "Recolher ou expandir" };
+            row.MouseEnter += (_, _) => { row.Background = (System.Windows.Media.Brush)FindResource("CardBg"); label.Foreground = chev.Foreground = (System.Windows.Media.Brush)FindResource("Fg"); };
+            row.MouseLeave += (_, _) => { row.Background = System.Windows.Media.Brushes.Transparent; label.Foreground = chev.Foreground = (System.Windows.Media.Brush)FindResource("SubFg"); };
+            int idx = Nav.Children.IndexOf(hdr);
+            hdr.Visibility = Visibility.Collapsed;
+            Nav.Children.Insert(idx, row);
+            void Apply(bool collapsed)
+            {
+                chev.Text = collapsed ? "\uE70D" : "\uE70E";
+                foreach (var r in items) r.Visibility = collapsed && r.IsChecked != true ? Visibility.Collapsed : Visibility.Visible;
+            }
+            _apply[hdr] = Apply;
+            Apply(!App.Demo && AppSettings.I.CollapsedNav.Contains(name));
+            row.MouseLeftButtonUp += (_, _) =>
+            {
+                var list = AppSettings.I.CollapsedNav;
+                bool now = !list.Contains(name);
+                if (now) list.Add(name); else list.Remove(name);
+                if (!App.Demo) AppSettings.I.Save();
+                Apply(now);
+            };
+            foreach (var r in items) r.Unchecked += (_, _) => { if (!App.Demo && AppSettings.I.CollapsedNav.Contains(name)) r.Visibility = Visibility.Collapsed; };
+        }
+    }
+
+    void Go(object sender, RoutedEventArgs e) { if (IsLoaded || Host != null) Navigate(((RadioButton)sender).Uid); }
+
+    public void Navigate(string key)
+    {
+        if (Host == null) return;
+        if (!_pages.TryGetValue(key, out var p))
+        {
+            p = key switch
+            {
+                "home" => new Pages.HomePage(), "sensors" => new Pages.SensorsPage(), "disk" => new Pages.DiskPage(),
+                "clean" => new Pages.CleanPage(), "tweaks" => new Pages.TweaksPage(), "security" => new Pages.SecurityPage(),
+                "updates" => new Pages.UpdatesPage(), "uninstall" => new Pages.UninstallPage(), "net" => new Pages.NetPage(),
+                "sysinfo" => new Pages.SysInfoPage(), "dups" => new Pages.DupPage(), "services" => new Pages.ServicesPage(),
+                "repair" => new Pages.RepairPage(), "procs" => new Pages.ProcPage(), "stress" => new Pages.StressPage(), "power" => new Pages.PowerPage(),
+                "files" => new Pages.FilesPage(), "appx" => new Pages.AppxPage(), "privacy" => new Pages.PrivacyPage(), "auto" => new Pages.AutoPage(), "boost" => new Pages.BoostPage(), "about" => new Pages.AboutPage(), _ => new Pages.StartupPage()
+            };
+            _pages[key] = p;
+        }
+        Host.Content = p;
+        var rb = Nav.Children.OfType<RadioButton>().FirstOrDefault(r => r.Uid == key);
+        if (rb != null && rb.IsChecked != true) rb.IsChecked = true;
+        if (_groups.Count > 0) RevealInNav(key);
+        rb?.BringIntoView();
+    }
+
+    public T Page<T>(string key) where T : UserControl { Navigate(key); return (T)_pages[key]; }
+}

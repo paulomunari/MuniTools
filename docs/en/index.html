@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+var _c=null;try{_c=localStorage.getItem("consentimento")}catch(e){}
+gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:_c==="sim"?"granted":"denied",wait_for_update:500});
+gtag("js",new Date());gtag("config","G-0KH0N44Y2N",{anonymize_ip:true});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0KH0N44Y2N"></script>
+<script>
+  // aplica o tema antes do CSS, para não piscar
+  (function () {
+    var t = null; try { t = localStorage.getItem('tema'); } catch (e) {}
+    if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+    document.documentElement.setAttribute('data-tema', t);
+    document.write('<meta name="theme-color" id="themeColor" content="' + (t === 'claro' ? '#f5f6f8' : '#16171b') + '">');
+  })();
+</script>
+<title>MuniTools: free program to clean and speed up your Windows PC</title>
+<meta name="description" content="Free program to clean your PC, speed up Windows, check CPU temperature and see what is filling your disk. Everything is reversible, with no ads. For Windows 10 and 11.">
+<link rel="canonical" href="https://paulomunari.com.br/MuniTools/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://paulomunari.com.br/MuniTools/">
+<link rel="alternate" hreflang="en" href="https://paulomunari.com.br/MuniTools/en/">
+<link rel="alternate" hreflang="es" href="https://paulomunari.com.br/MuniTools/es/">
+<link rel="alternate" hreflang="x-default" href="https://paulomunari.com.br/MuniTools/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Paulo Munari">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:site_name" content="MuniTools">
+<meta property="og:title" content="MuniTools: take care of your Windows PC">
+<meta property="og:description" content="Everything to take care of Windows in one program: temperatures, cleanup, disk, security and optimization. Free and ad-free.">
+<meta property="og:url" content="https://paulomunari.com.br/MuniTools/en/">
+<meta property="og:image" content="https://paulomunari.com.br/MuniTools/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MuniTools logo next to the app home screen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MuniTools: take care of your Windows PC">
+<meta name="twitter:description" content="Everything to take care of Windows in one program. Free and ad-free.">
+<meta name="twitter:image" content="https://paulomunari.com.br/MuniTools/img/og.jpg">
+<meta name="twitter:image:alt" content="MuniTools logo next to the app home screen">
+
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://paulomunari.com.br/#website",
+      "url": "https://paulomunari.com.br/",
+      "name": "Paulo Munari",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://paulomunari.com.br/#pessoa",
+      "name": "Paulo Munari",
+      "url": "https://paulomunari.com.br/",
+      "email": "contato@paulomunari.com.br",
+      "sameAs": ["https://github.com/paulomunari", "https://www.linkedin.com/in/paulomunari"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://paulomunari.com.br/MuniTools/en/#pagina",
+      "url": "https://paulomunari.com.br/MuniTools/en/",
+      "name": "MuniTools: free Windows utility",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://paulomunari.com.br/#website" },
+      "about": { "@id": "https://paulomunari.com.br/MuniTools/#app" },
+      "primaryImageOfPage": "https://paulomunari.com.br/MuniTools/img/og.jpg",
+      "author": { "@id": "https://paulomunari.com.br/#pessoa" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://paulomunari.com.br/MuniTools/#app",
+      "name": "MuniTools",
+      "description": "Free Windows utility: 1-click optimization, temperature sensors, cleanup, disk analysis, security and updates.",
+      "operatingSystem": "Windows",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.0.0",
+      "downloadUrl": "https://github.com/paulomunari/MuniTools/releases/latest",
+      "fileSize": "78MB",
+      "inLanguage": ["pt-BR", "en", "es"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "image": "https://paulomunari.com.br/MuniTools/img/og.jpg",
+      "screenshot": [
+        "https://paulomunari.com.br/MuniTools/telas/en/home.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/boost.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/sensors.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/stress.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/security.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/clean.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/repair.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/privacy.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/tweaks.png",
+        "https://paulomunari.com.br/MuniTools/telas/en/net.png"
+      ],
+      "author": { "@id": "https://paulomunari.com.br/#pessoa" }
+    }
+  ]
+}
+</script>
+
+<style>
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth; }
+  :root, html[data-tema=escuro] {
+    --bg:#16171b; --bg2:#1b1c21; --card:#23252c; --card2:#2b2e36; --line:#2e3038; --fg:#eef0f4; --mut:#9aa0ab;
+    --acc:#4c8dff; --acc-h:#6aa0ff; --acc-txt:#6aa0ff; --good:#3ecf8e; --glow:rgba(76,141,255,.16); --shadow:rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+  html[data-tema=claro] {
+    --bg:#f5f6f8; --bg2:#ffffff; --card:#ffffff; --card2:#eef0f4; --line:#dfe2e8; --fg:#16181d; --mut:#5b616d;
+    --acc:#2f6fe4; --acc-h:#1f5fd6; --acc-txt:#1a55c4; --good:#127a4c; --glow:rgba(47,111,228,.12); --shadow:rgba(20,30,60,.18);
+    color-scheme:light;
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--fg); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; overflow-x:clip; transition:background .3s,color .3s; }
+  img { max-width:100%; height:auto; }
+  a { color:var(--acc-txt); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  html { scrollbar-color:var(--card2) var(--bg); scrollbar-width:thin; }
+  ::-webkit-scrollbar { width:10px; height:10px; }
+  ::-webkit-scrollbar-track { background:var(--bg); }
+  ::-webkit-scrollbar-thumb { background:var(--card2); border-radius:10px; border:2px solid var(--bg); }
+
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  svg.i { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  .ibtn { display:grid; place-items:center; padding:0; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; transition:background .15s,border-color .15s,transform .15s; }
+  .ibtn:hover { background:var(--card2); border-color:var(--acc); }
+
+  html.travado { overflow:hidden; }
+  /* topo */
+  nav { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; gap:20px; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:19px; color:var(--fg); white-space:nowrap; }
+  .brand:hover { text-decoration:none; }
+  .brand img { width:32px; height:32px; }
+  .brand b { color:var(--acc-txt); font-weight:600; }
+  nav .links { margin-left:auto; display:flex; gap:22px; font-size:15px; }
+  nav .links a { color:var(--mut); } nav .links a:hover { color:var(--fg); text-decoration:none; }
+  .voltar { font-size:13px; color:var(--mut); white-space:nowrap; padding-left:16px; border-left:1px solid var(--line); }
+  .voltar:hover { color:var(--fg); text-decoration:none; }
+  #menuBtn { display:none; }
+  .idiomas { display:flex; gap:2px; font-size:13px; font-weight:600; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:3px; }
+  .idiomas a { color:var(--mut); padding:4px 9px; border-radius:999px; line-height:1.2; }
+  .idiomas a:hover { color:var(--fg); text-decoration:none; }
+  .idiomas a[aria-current=page] { background:var(--acc); color:#fff; }
+  .idiomas a { display:inline-flex; align-items:center; gap:6px; }
+  .idiomas a::before { content:""; width:18px; height:12px; border-radius:2px; background:center/cover no-repeat; box-shadow:0 0 0 1px rgba(0,0,0,.25); flex:none; }
+  .idiomas a[hreflang=pt-BR]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 15'%3E%3Crect width='22' height='15' fill='%23009c3b'/%3E%3Cpath d='M11 1.6 20.2 7.5 11 13.4 1.8 7.5z' fill='%23ffdf00'/%3E%3Ccircle cx='11' cy='7.5' r='3.6' fill='%23002776'/%3E%3Cpath d='M7.6 6.6q3.6-.9 6.8 1.4' stroke='%23fff' stroke-width='.7' fill='none'/%3E%3C/svg%3E"); }
+  .idiomas a[hreflang=en]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 15'%3E%3Crect width='22' height='15' fill='%23fff'/%3E%3Cpath d='M0 0h22v1.15H0zm0 2.3h22v1.15H0zm0 2.3h22v1.15H0zm0 2.3h22v1.15H0zm0 2.3h22v1.15H0zm0 2.3h22v1.15H0zm0 2.3h22V15H0z' fill='%23b22234'/%3E%3Crect width='9.5' height='8.05' fill='%233c3b6e'/%3E%3C/svg%3E"); }
+  .idiomas a[hreflang=es]::before { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 15'%3E%3Crect width='22' height='15' fill='%23aa151b'/%3E%3Crect y='3.75' width='22' height='7.5' fill='%23f1bf00'/%3E%3C/svg%3E"); }
+  @media (max-width:420px) { .idiomas a { padding:4px 7px; gap:4px; } }
+  #sugIdioma { position:fixed; top:76px; right:16px; z-index:6; display:flex; gap:10px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 8px 8px 14px; font-size:14px; box-shadow:0 10px 30px var(--shadow); }
+  #sugIdioma button { all:unset; cursor:pointer; color:var(--mut); padding:2px 8px; font-size:18px; line-height:1; }
+  /* aviso de cookies */
+  #avisoLgpd { position:fixed; left:50%; bottom:16px; z-index:20; width:min(720px, calc(100% - 24px)); display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+             background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px 12px 18px; box-shadow:0 12px 40px var(--shadow);
+             font-size:14px; color:var(--mut); transform:translate(-50%, 0); }
+  #avisoLgpd[hidden] { display:none; }
+  #avisoLgpd.on { animation:lgpdEntra .5s cubic-bezier(.2,.8,.2,1) both; }
+  #avisoLgpd.sai { animation:lgpdSai .4s ease both; }
+  @keyframes lgpdEntra { from { transform:translate(-50%, 140%); opacity:0; } }
+  @keyframes lgpdSai { to { transform:translate(-50%, 140%); opacity:0; } }
+  #avisoLgpd p { flex:1 1 260px; margin:0; }
+  #avisoLgpd .acoes { display:flex; gap:8px; margin-left:auto; }
+  #avisoLgpd button { font:inherit; font-weight:600; padding:8px 16px; border-radius:7px; cursor:pointer; white-space:nowrap; border:1px solid var(--line); background:var(--card2); color:var(--fg); }
+  #avisoLgpd button.aceitar { background:var(--acc); border-color:var(--acc); color:#fff; }
+  #avisoLgpd button:hover { filter:brightness(1.08); }
+  footer button.link { all:unset; cursor:pointer; color:var(--acc-txt); }
+  footer button.link:hover { text-decoration:underline; }
+  #tema { position:relative; overflow:hidden; margin-left:4px; }
+  #tema svg { position:absolute; transition:transform .5s ease, opacity .5s ease; }
+  html[data-tema=escuro] #tema .sol { transform:rotate(90deg) scale(0); opacity:0; }
+  html[data-tema=escuro] #tema .lua { transform:rotate(0) scale(1); opacity:1; }
+  html[data-tema=claro] #tema .lua { transform:rotate(-90deg) scale(0); opacity:0; }
+  html[data-tema=claro] #tema .sol { transform:rotate(0) scale(1); opacity:1; }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:13px 26px; border-radius:8px; font-weight:600; font-size:16px; white-space:nowrap; transition:transform .15s, background .15s; }
+  .btn:hover { transform:translateY(-1px); text-decoration:none; }
+  .btn.primary { background:var(--acc); color:#fff; } .btn.primary:hover { background:var(--acc-h); }
+  .btn.ghost { background:var(--card); color:var(--fg); border:1px solid var(--line); } .btn.ghost:hover { background:var(--card2); }
+
+  header { padding:80px 0 56px; text-align:center; background:radial-gradient(ellipse 70% 60% at 50% 0%, var(--glow), transparent); overflow:hidden; }
+  header .logo { width:88px; height:88px; margin-bottom:20px; }
+  h1 { font-size:clamp(32px,5vw,54px); line-height:1.15; font-weight:700; letter-spacing:-.02em; }
+  h1 span { color:var(--acc-txt); }
+  .lead { max-width:640px; margin:18px auto 32px; color:var(--mut); font-size:clamp(17px,2.2vw,19px); }
+  .ctas { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .meta { margin-top:16px; color:var(--mut); font-size:14px; }
+  .hero-shot { margin:48px auto 0; max-width:1000px; border-radius:12px; overflow:hidden; border:1px solid var(--line); box-shadow:0 30px 80px var(--shadow); }
+  .hero-shot img { display:block; width:100%; }
+
+  section { padding:68px 0; }
+  h2 { font-size:clamp(26px,3.5vw,32px); font-weight:700; letter-spacing:-.01em; text-align:center; }
+  .sub { text-align:center; color:var(--mut); max-width:620px; margin:10px auto 36px; }
+  .pills { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .pill { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 16px; font-size:15px; color:var(--mut); display:inline-flex; align-items:center; gap:8px; }
+  .pill svg { color:var(--good); width:16px; height:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px; }
+  .card .ic { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:var(--glow); color:var(--acc-txt); margin-bottom:12px; }
+  .faq { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:14px; margin-top:32px; }
+  .card h3 { font-size:17px; font-weight:600; margin-bottom:4px; }
+  .card p { color:var(--mut); font-size:14.5px; }
+
+  /* galeria */
+  .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .shot { position:relative; margin:0; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .shot button.open { all:unset; display:block; width:100%; cursor:zoom-in; }
+  .shot button.open:focus-visible { outline:2px solid var(--acc); outline-offset:-2px; }
+  .shot img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top left; transition:transform .3s; }
+  .shot:hover img { transform:scale(1.03); }
+  .shot figcaption { padding:10px 14px; font-size:14px; color:var(--mut); }
+  .shot .zoom { position:absolute; top:10px; right:10px; pointer-events:none; width:36px; height:36px; background:rgba(15,16,20,.7); color:#fff; border-color:transparent; }
+  .shot:hover .zoom, .shot button.open:focus-visible ~ .zoom { background:var(--acc); }
+  .shot .zoom svg { width:18px; height:18px; }
+  .note { text-align:center; color:var(--mut); font-size:13px; margin-top:16px; }
+
+  .download { text-align:center; background:linear-gradient(180deg, transparent, var(--glow)); }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; max-width:900px; margin:0 auto 36px; text-align:left; }
+  .steps b { color:var(--acc-txt); font-size:22px; display:block; margin-bottom:4px; }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--mut); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:14px 24px; justify-content:space-between; align-items:center; }
+  footer .links { display:flex; gap:18px; flex-wrap:wrap; }
+
+  /* visualizador em tela cheia */
+  dialog#lb { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#0b0c0f; color:#e9ecf1; overflow:hidden; }
+  dialog#lb[open] { display:grid; grid-template-rows:56px minmax(0,1fr) 84px; }
+  dialog#lb::backdrop { background:rgba(0,0,0,.9); }
+  .gbar { display:flex; align-items:center; gap:12px; padding:0 12px 0 18px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .gbar .count { font-variant-numeric:tabular-nums; font-size:14px; min-width:64px; }
+  .gbar .hint { flex:1; text-align:center; font-size:13px; color:#8b919c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gbar .tools { display:flex; gap:8px; margin-left:auto; }
+  dialog#lb .ibtn { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.12); color:#e9ecf1; }
+  dialog#lb .ibtn:hover { background:rgba(255,255,255,.16); border-color:#4c8dff; }
+  .stage { position:relative; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .frame { position:absolute; inset:16px 76px; display:grid; place-items:center; }
+  .frame img { max-width:100%; max-height:100%; width:auto; height:auto; transform-origin:center center; will-change:transform; cursor:zoom-in; border-radius:6px; -webkit-user-drag:none; }
+  .stage.zoomed .frame img { cursor:grab; border-radius:0; }
+  .stage.dragging .frame img { cursor:grabbing; }
+  #lb button.nv { position:absolute; top:50%; translate:0 -50%; width:48px; height:48px; z-index:2; }
+  #lb .prev { left:14px; } #lb .next { right:14px; }
+  .strip { display:flex; gap:8px; align-items:center; padding:10px 14px; overflow-x:auto; overflow-y:hidden; border-top:1px solid rgba(255,255,255,.08); scrollbar-color:#2b2e36 #0b0c0f; }
+  .strip button { all:unset; flex:none; width:96px; height:60px; border-radius:6px; overflow:hidden; opacity:.5; outline:2px solid transparent; cursor:pointer; transition:opacity .15s, outline-color .15s; }
+  .strip button:hover { opacity:.85; }
+  .strip button[aria-current=true] { opacity:1; outline-color:#4c8dff; }
+  .strip img { width:100%; height:100%; object-fit:cover; object-position:top left; display:block; }
+
+  @media (max-width:900px) { .gallery { grid-template-columns:repeat(2,1fr); gap:12px; } }
+  @media (max-width:820px) {
+    #menuBtn { display:grid; }
+    nav #tema { margin-left:0; }
+    nav .links { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; gap:0; padding:8px 20px 14px;
+                 background:var(--bg2); border-bottom:1px solid var(--line); box-shadow:0 16px 30px var(--shadow); }
+    nav.aberto .links { display:flex; }
+    nav .links a { padding:12px 4px; border-bottom:1px solid var(--line); font-size:16px; }
+    nav .links a:last-child { border-bottom:0; }
+    nav .links .voltar { border-left:0; padding-left:4px; font-size:15px; }
+  }
+  @media (max-width:820px) { .idiomas { margin-left:auto; } #menuBtn { margin-left:0; } nav .wrap { gap:10px; } }
+  @media (max-width:420px) { .brand span { display:none; } }
+  @media (max-width:700px) {
+    header { padding-top:52px; }
+    .ctas { flex-direction:column; align-items:stretch; max-width:420px; margin:0 auto; }
+    .ctas .btn { width:100%; }
+    .gbar .hint { display:none; }
+    .frame { inset:8px; }
+    #lb button.nv { display:none; }
+    .strip button { width:72px; height:45px; }
+    section { padding:52px 0; }
+    footer .wrap { flex-direction:column; align-items:flex-start; }
+  }
+  @media (max-width:420px) { .gallery { gap:10px; } .shot figcaption { padding:8px 10px; font-size:13px; } .shot .zoom { width:30px; height:30px; top:6px; right:6px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+</svg>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="../logo.png" alt="" width="32" height="32"><span>Muni<b>Tools</b></span></a>
+  <div class="links" id="menu"><a href="#funcoes">Features</a><a href="#telas">Screens</a><a href="#baixar">Download</a><a href="https://github.com/paulomunari/MuniTools">GitHub</a><a class="voltar" href="https://paulomunari.com.br/">← paulomunari.com.br</a></div>
+  <div class="idiomas" role="navigation" aria-label="Language"><a href="../" hreflang="pt-BR" lang="pt-BR">PT</a><a href="../en/" hreflang="en" lang="en" aria-current="page">EN</a><a href="../es/" hreflang="es" lang="es">ES</a></div>
+  <button id="menuBtn" class="ibtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <button id="tema" class="ibtn" type="button" aria-label="Toggle light and dark theme" title="Light/dark theme">
+    <svg class="i sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="i lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</div></nav>
+
+<header><div class="wrap">
+  <img class="logo" src="../logo.png" alt="MuniTools logo" width="88" height="88">
+  <h1>Everything to take care of your PC<br><span>in one program</span></h1>
+  <p class="lead">Temperatures, cleanup, disk space, security, updates and Windows optimization, in plain language and fully reversible.</p>
+  <div class="ctas">
+    <a class="btn primary" href="https://github.com/paulomunari/MuniTools/releases/latest/download/MuniTools-Setup.exe"><svg class="i"><use href="#i-down"/></svg>Free download for Windows</a>
+    <a class="btn ghost" href="https://github.com/paulomunari/MuniTools">View on GitHub</a>
+  </div>
+  <p class="meta">Version 1.0.0 · Windows 10 and 11 (64-bit) · 78 MB · updates itself</p>
+  <div class="hero-shot"><img src="../telas/en/home.png" alt="MuniTools home screen with temperature, cooler, memory and disk" width="1280" height="820" fetchpriority="high"></div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>One program instead of five</h2>
+  <p class="sub">Sensor monitor, cleaner, disk analyzer and optimizer together. Power users can open the technical details of each item.</p>
+  <div class="pills">
+    <span class="pill"><svg class="i"><use href="#i-check"/></svg>No ads</span>
+    <span class="pill"><svg class="i"><use href="#i-check"/></svg>No data collection</span>
+    <span class="pill"><svg class="i"><use href="#i-check"/></svg>No subscription</span>
+    <span class="pill"><svg class="i"><use href="#i-check"/></svg>Restore point before any change</span>
+    <span class="pill"><svg class="i"><use href="#i-check"/></svg>Recycle Bin instead of deleting</span>
+    <span class="pill"><svg class="i"><use href="#i-check"/></svg>Reversible tweaks</span>
+  </div>
+</div></section>
+
+<section id="funcoes"><div class="wrap">
+  <h2>Features</h2>
+  <p class="sub">23 tools organized by topic.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div><h3>1-click speed up</h3><p>Cleanup, safe tweaks and removal of useless apps, with a restore point first.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><h3>Sensors and alerts</h3><p>Temperature, cooler, load, clocks and power draw, with a warning if something overheats.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Security</h3><p>Antivirus, firewall, UAC, remote access, SMBv1, Secure Boot and SSD health.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5"/></svg></div><h3>Updates</h3><p>Windows Update (even if disabled), drivers and programs via winget.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Privacy</h3><p>Who used the camera and microphone, ad blocker and leaked password check.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Repair and backup</h3><p>Restore points, driver backup, SFC, DISM and chkdsk with progress.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></div><h3>Disk space</h3><p>Visual map of what fills your disk, with fast scanning straight from the MFT.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/></svg></div><h3>Cleanup</h3><p>Temp files, browser caches, Windows Update leftovers and Recycle Bin.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></div><h3>Duplicates and big files</h3><p>Identical, big and old files, Downloads organizer and file shredder.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="m15 15 5 5M20 15l-5 5"/></svg></div><h3>Uninstall</h3><p>Programs and Windows apps, with leftover cleanup.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-4 3 0-2-1-4-2-5-1 4-4 6-4 11a7 7 0 0 0 7 7z"/></svg></div><h3>Stress test</h3><p>Checks whether cooling holds up under full load, with a chart and a verdict.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Network</h3><p>Speed, ping, DNS, internet repair and who is using the network.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div><h3>Optimize</h3><p>Windows tweaks, startup, services, tasks and power plans.</p></div>
+    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Automation</h3><p>Weekly cleanup, start with Windows and temperature alert in the tray.</p></div>
+  </div>
+</div></section>
+
+<section id="telas"><div class="wrap">
+  <h2>Screens</h2>
+  <p class="sub">Dark, modern look in the Windows 11 style. Click to enlarge.</p>
+  <div class="gallery" id="galeria">
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Speed up"><img src="../telas/en/boost.png" alt="MuniTools 1-click Speed up screen" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Speed up</figcaption></figure>
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Sensors"><img src="../telas/en/sensors.png" alt="MuniTools Sensors screen" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Sensors</figcaption></figure>
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Stress test"><img src="../telas/en/stress.png" alt="MuniTools Stress test screen with temperature chart" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Stress test</figcaption></figure>
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Security"><img src="../telas/en/security.png" alt="MuniTools Security screen" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Security</figcaption></figure>
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Cleanup"><img src="../telas/en/clean.png" alt="MuniTools Cleanup screen" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Cleanup</figcaption></figure>
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Repair"><img src="../telas/en/repair.png" alt="MuniTools Repair and backup screen" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Repair</figcaption></figure>
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Privacy"><img src="../telas/en/privacy.png" alt="MuniTools Privacy screen" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Privacy</figcaption></figure>
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Optimize"><img src="../telas/en/tweaks.png" alt="MuniTools Optimize screen with Windows tweaks" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Optimize</figcaption></figure>
+    <figure class="shot"><button class="open" type="button" aria-label="Enlarge: Network"><img src="../telas/en/net.png" alt="MuniTools Network and internet screen with speed test" width="1280" height="820" loading="lazy"></button><span class="ibtn zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span><figcaption>Network</figcaption></figure>
+  </div>
+  <p class="note">Screenshots taken in demo mode, with sample data.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <div class="card"><h3>How do I clean and speed up my PC?</h3><p>Open MuniTools and use the one-click speed boost. It creates a restore point, cleans temporary files and applies safe Windows tweaks.</p></div>
+    <div class="card"><h3>How do I check my CPU temperature?</h3><p>The sensors screen shows the CPU temperature, fan speed and power draw, and can warn you if something gets too hot.</p></div>
+    <div class="card"><h3>How do I find out what is taking up disk space?</h3><p>The disk map shows the largest folders and files visually. You can also search for duplicates and for large, old files.</p></div>
+    <div class="card"><h3>Is it really free?</h3><p>Yes, for personal use, with no ads, no subscription and no data collection.</p></div>
+  </div>
+</div></section>
+
+<section id="baixar" class="download"><div class="wrap">
+  <h2>Download</h2>
+  <p class="sub">Free for personal use. Also available at <a href="https://paulomunari.com.br">paulomunari.com.br</a>.</p>
+  <div class="steps">
+    <div class="card"><b>1</b>Download the installer and open it.</div>
+    <div class="card"><b>2</b>If “Windows protected your PC” appears, click <em>More info</em> and then <em>Run anyway</em>.</div>
+    <div class="card"><b>3</b>Done. New versions arrive on their own, always asking first.</div>
+  </div>
+  <div class="ctas">
+    <a class="btn primary" href="https://github.com/paulomunari/MuniTools/releases/latest/download/MuniTools-Setup.exe"><svg class="i"><use href="#i-down"/></svg>Download MuniTools 1.0.0</a>
+    <a class="btn ghost" href="https://github.com/paulomunari/MuniTools/releases">All releases</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 <a href="https://paulomunari.com.br">Paulo Munari</a> · <a href="https://github.com/paulomunari/MuniTools/blob/main/LICENSE.md">PolyForm Noncommercial license</a></span>
+  <div class="links">
+    <a href="https://paulomunari.com.br">paulomunari.com.br</a>
+    <a href="mailto:contato@paulomunari.com.br">contato@paulomunari.com.br</a>
+    <a href="https://www.linkedin.com/in/paulomunari" rel="me">LinkedIn</a>
+    <a href="https://github.com/paulomunari/MuniTools/issues">Report a problem</a>
+    <button class="link" id="abrirPrivacidade" type="button">cookies</button>
+  </div>
+</div></footer>
+
+<div id="avisoLgpd" role="region" aria-label="Cookie notice" hidden>
+  <p>I use Google Analytics only to know how many people visit and which projects get attention. No ads.</p>
+  <div class="acoes"><button type="button" id="recusar">Decline</button><button type="button" class="aceitar" id="aceitar">Accept</button></div>
+</div>
+
+<dialog id="lb" aria-label="Screen gallery">
+  <div class="gbar">
+    <span class="count" id="gCount">1 / 9</span>
+    <span class="hint">Mouse wheel zooms · click toggles 2.5x · drag to move · ← → switch · Esc closes</span>
+    <div class="tools">
+      <button class="ibtn" id="gOut" type="button" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+      <button class="ibtn" id="gIn" type="button" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button class="ibtn" id="gClose" type="button" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="stage" id="gStage">
+    <div class="frame" id="gFrame"><img id="gImg" alt="" draggable="false"></div>
+    <button class="ibtn nv prev" id="gPrev" type="button" aria-label="Previous"><svg class="i"><use href="#i-prev"/></svg></button>
+    <button class="ibtn nv next" id="gNext" type="button" aria-label="Next"><svg class="i"><use href="#i-next"/></svg></button>
+  </div>
+  <div class="strip" id="gStrip"></div>
+</dialog>
+
+<script>
+(function () {
+  // ---------- tema ----------
+  var root = document.documentElement;
+  document.getElementById('tema').addEventListener('click', function () {
+    var t = root.getAttribute('data-tema') === 'claro' ? 'escuro' : 'claro';
+    root.setAttribute('data-tema', t);
+    try { localStorage.setItem('tema', t); } catch (e) {}
+    var m = document.getElementById('themeColor'); if (m) m.setAttribute('content', t === 'claro' ? '#f5f6f8' : '#16171b');
+  });
+
+  // ---------- menu ☰ ----------
+  var nav = document.querySelector('nav'), mb = document.getElementById('menuBtn');
+  mb.addEventListener('click', function () { var o = nav.classList.toggle('aberto'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+  document.querySelectorAll('#menu a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('aberto'); mb.setAttribute('aria-expanded', 'false'); }); });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('aberto') && !nav.contains(e.target)) { nav.classList.remove('aberto'); mb.setAttribute('aria-expanded', 'false'); } });
+
+  // ---------- sugestão de idioma (sem redirecionar) ----------
+  (function () {
+    var pg = root.lang.slice(0, 2), nv = (navigator.language || '').slice(0, 2), visto = null;
+    try { visto = localStorage.getItem('idiomaSugerido'); } catch (e) {}
+    var T = { pt: ['Esta página também está em português.', './'], en: ['This page is also available in English.', 'en/'], es: ['Esta página también está en español.', 'es/'] };
+    if (visto || nv === pg || !T[nv]) return;
+    var base = pg === 'pt' ? '' : '../', d = document.createElement('div'); d.id = 'sugIdioma'; d.lang = nv;
+    d.innerHTML = '<a href="' + base + T[nv][1] + '">' + T[nv][0] + '</a><button type="button" aria-label="OK">×</button>';
+    function feito() { try { localStorage.setItem('idiomaSugerido', '1'); } catch (e) {} d.remove(); }
+    d.querySelector('button').addEventListener('click', feito); d.querySelector('a').addEventListener('click', feito);
+    document.body.appendChild(d);
+  })();
+  document.querySelectorAll('.idiomas a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('idiomaSugerido', '1'); } catch (e) {} }); });
+
+  // ---------- aviso de cookies (LGPD) ----------
+  var bar = document.getElementById('avisoLgpd');
+  var tHide = 0;
+  function mostrarCookies() { clearTimeout(tHide); bar.classList.remove('sai'); bar.hidden = false; bar.classList.add('on'); }
+  function esconderCookies() { bar.classList.remove('on'); bar.classList.add('sai'); tHide = setTimeout(function () { bar.hidden = true; bar.classList.remove('sai'); }, 400); }
+  function escolher(v) {
+    try { localStorage.setItem('consentimento', v); } catch (e) {}
+    gtag('consent', 'update', { analytics_storage: v === 'sim' ? 'granted' : 'denied' });
+    esconderCookies();
+  }
+  document.getElementById('aceitar').addEventListener('click', function () { escolher('sim'); });
+  document.getElementById('recusar').addEventListener('click', function () { escolher('nao'); });
+  document.getElementById('abrirPrivacidade').addEventListener('click', mostrarCookies);
+  var jaEscolheu = null; try { jaEscolheu = localStorage.getItem('consentimento'); } catch (e) {}
+  if (!jaEscolheu) setTimeout(mostrarCookies, 1200);
+
+  // ---------- eventos do Analytics ----------
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (!a) return;
+    var url = a.href;
+    if (/releases\/latest\/download|\.exe$/.test(url)) gtag('event', 'baixar_projeto', { projeto: 'munitools', destino: url });
+    else if (a.host && a.host !== location.host && !/^mailto:/.test(url)) gtag('event', 'link_projeto', { projeto: 'munitools', destino: url });
+  });
+
+  // ---------- galeria ----------
+  var shots = Array.prototype.slice.call(document.querySelectorAll('#galeria .shot'));
+  var items = shots.map(function (f) { var im = f.querySelector('img'); return { src: im.getAttribute('src'), alt: im.alt, cap: f.querySelector('figcaption').textContent }; });
+  var dlg = document.getElementById('lb'), stage = document.getElementById('gStage'), frame = document.getElementById('gFrame'),
+      img = document.getElementById('gImg'), count = document.getElementById('gCount'), strip = document.getElementById('gStrip');
+  var idx = 0, s = 1, tx = 0, ty = 0, MIN = 1, MAX = 5, TOG = 2.5;
+
+  items.forEach(function (it, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'View ' + it.cap);
+    var t = document.createElement('img'); t.src = it.src; t.alt = ''; t.width = 96; t.height = 60; t.loading = 'lazy';
+    b.appendChild(t); b.addEventListener('click', function () { show(i); }); strip.appendChild(b);
+  });
+
+  function apply() {
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    stage.classList.toggle('zoomed', s > 1.001);
+  }
+  function clamp() {
+    var w = img.offsetWidth * s, h = img.offsetHeight * s, fw = frame.clientWidth, fh = frame.clientHeight;
+    var mx = Math.max(0, (w - fw) / 2), my = Math.max(0, (h - fh) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
+  }
+  function reset() { s = 1; tx = 0; ty = 0; apply(); }
+  // zoom mantendo fixo o ponto (cx, cy) em coordenadas da tela
+  function zoomAt(ns, cx, cy) {
+    ns = Math.min(MAX, Math.max(MIN, ns));
+    var r = frame.getBoundingClientRect();
+    var px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2);
+    tx = px - (px - tx) * (ns / s); ty = py - (py - ty) * (ns / s); s = ns;
+    if (s <= 1.001) { s = 1; tx = 0; ty = 0; }
+    clamp(); apply();
+  }
+  function center() { var r = frame.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+
+  function show(i) {
+    idx = (i + items.length) % items.length;
+    img.src = items[idx].src; img.alt = items[idx].alt;
+    count.textContent = (idx + 1) + ' / ' + items.length;
+    Array.prototype.forEach.call(strip.children, function (b, k) { b.setAttribute('aria-current', k === idx ? 'true' : 'false'); });
+    var cur = strip.children[idx]; if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+    reset();
+  }
+  function open(i) {
+    gtag('event', 'abrir_galeria', { projeto: 'munitools', imagem: items[i].cap });
+    root.classList.add('travado');
+    dlg.showModal(); show(i);
+  }
+  function close() { if (dlg.open) dlg.close(); root.classList.remove('travado'); reset(); }
+  dlg.addEventListener('close', function () { root.classList.remove('travado'); reset(); });
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+
+  shots.forEach(function (f, i) { f.querySelector('button.open').addEventListener('click', function () { open(i); }); });
+  document.getElementById('gClose').addEventListener('click', close);
+  document.getElementById('gPrev').addEventListener('click', function () { show(idx - 1); });
+  document.getElementById('gNext').addEventListener('click', function () { show(idx + 1); });
+  document.getElementById('gIn').addEventListener('click', function () { var c = center(); zoomAt(s * 1.5, c[0], c[1]); });
+  document.getElementById('gOut').addEventListener('click', function () { var c = center(); zoomAt(s / 1.5, c[0], c[1]); });
+
+  // Esc em captura: fecha só a galeria (o Chrome pode fechar dois diálogos com um Esc)
+  document.addEventListener('keydown', function (e) {
+    if (!dlg.open) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+    else if (e.key === '+' || e.key === '=') { var c = center(); zoomAt(s * 1.5, c[0], c[1]); }
+    else if (e.key === '-') { var c2 = center(); zoomAt(s / 1.5, c2[0], c2[1]); }
+  }, true);
+
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    zoomAt(s * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
+  }, { passive: false });
+
+  // ---------- ponteiros (mouse e toque) ----------
+  var pts = new Map(), downTarget = null, start = null, pinch = null, moved = false, lastTap = 0, lastTapX = 0, lastTapY = 0;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.nv')) return;           // setas laterais são botões normais
+    if (pts.size === 0) { downTarget = e.target; moved = false; }   // guarda antes do setPointerCapture
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    if (pts.size === 1) start = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+    else if (pts.size === 2) {
+      var p = Array.from(pts.values());
+      pinch = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), s: s, cx: (p[0].x + p[1].x) / 2, cy: (p[0].y + p[1].y) / 2 };
+      moved = true;
+    }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size >= 2 && pinch) {
+      var p = Array.from(pts.values()), d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      zoomAt(pinch.s * d / pinch.d, (p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2);
+      return;
+    }
+    if (!start) return;
+    var dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+    if (s > 1.001 && moved) { stage.classList.add('dragging'); tx = start.tx + dx; ty = start.ty + dy; clamp(); apply(); }
+  });
+  function end(e) {
+    if (!pts.has(e.pointerId)) return;
+    var p = pts.get(e.pointerId); pts.delete(e.pointerId);
+    stage.classList.remove('dragging');
+    if (pts.size === 1) {                          // saiu um dedo da pinça: continua arrastando com o outro
+      var o = Array.from(pts.values())[0]; start = { x: o.x, y: o.y, tx: tx, ty: ty }; pinch = null; return;
+    }
+    if (pts.size > 0 || !start) return;
+    var dx = p.x - start.x, dy = p.y - start.y, onImg = downTarget === img;
+    start = null; pinch = null;
+    if (e.type === 'pointercancel') return;
+    if (moved) {
+      if (s <= 1.001 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
+      return;
+    }
+    if (!onImg) { close(); return; }               // toque/clique fora da imagem fecha
+    if (e.pointerType === 'mouse') { zoomAt(s > 1.001 ? 1 : TOG, p.x, p.y); return; }
+    var now = Date.now();
+    if (now - lastTap < 320 && Math.hypot(p.x - lastTapX, p.y - lastTapY) < 30) { zoomAt(s > 1.001 ? 1 : TOG, p.x, p.y); lastTap = 0; }
+    else { lastTap = now; lastTapX = p.x; lastTapY = p.y; }
+  }
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+  window.addEventListener('resize', function () { if (dlg.open) reset(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<Window x:Class="MuniTools.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MuniTools" Width="1280" Height="820" MinWidth="980" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Icon="Assets/app.ico" Background="{StaticResource Bg}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13.5" TextOptions.TextFormattingMode="Display">
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border Background="{StaticResource Side}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,22,0,24">
+          <Image Source="Assets/logo256.png" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+            <TextBlock FontSize="20" FontWeight="SemiBold"><Run Text="Muni"/><Run Text="Tools" Foreground="{StaticResource Accent}"/></TextBlock>
+            <TextBlock Text="Cuide do seu PC" Style="{StaticResource Sub}" Margin="0,-2,0,0"/>
+          </StackPanel>
+        </StackPanel>
+        <Border DockPanel.Dock="Bottom" Margin="14" Padding="14,12" CornerRadius="8" Background="{StaticResource CardBg}">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+            <TextBlock Text="&#xE950;" Style="{StaticResource Icon}" Foreground="{StaticResource SubFg}"/>
+            <TextBlock Grid.Column="1" Text="CPU" Style="{StaticResource Sub}" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="2" Text="{Binding CpuTempText}" FontWeight="SemiBold" Foreground="{Binding CpuBrush}"/>
+            <TextBlock Grid.Row="1" Text="&#xE9CA;" Style="{StaticResource Icon}" Foreground="{StaticResource SubFg}" Margin="0,8,0,0"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="Cooler" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="0,8,0,0"/>
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding FanText}" FontWeight="SemiBold" Foreground="{Binding FanBrush}" Margin="0,8,0,0"/>
+          </Grid>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="Nav">
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE80F;" Content="Início" GroupName="n" IsChecked="True" Checked="Go" Uid="home"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE945;" Content="Acelerar (1 clique)" GroupName="n" Checked="Go" Uid="boost"/>
+          <TextBlock Text="PROTEÇÃO" Style="{StaticResource Sub}" FontSize="11" Margin="24,14,0,4"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE83D;" Content="Segurança" GroupName="n" Checked="Go" Uid="security"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE895;" Content="Atualizações" GroupName="n" Checked="Go" Uid="updates"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE72E;" Content="Privacidade" GroupName="n" Checked="Go" Uid="privacy"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE90F;" Content="Reparar e backup" GroupName="n" Checked="Go" Uid="repair"/>
+          <TextBlock Text="MONITORAR" Style="{StaticResource Sub}" FontSize="11" Margin="24,14,0,4"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE9D9;" Content="Sensores" GroupName="n" Checked="Go" Uid="sensors"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE7C4;" Content="Processos" GroupName="n" Checked="Go" Uid="procs"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE945;" Content="Teste de estresse" GroupName="n" Checked="Go" Uid="stress"/>
+          <TextBlock Text="DESEMPENHO E ESPAÇO" Style="{StaticResource Sub}" FontSize="11" Margin="24,14,0,4"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xEDA2;" Content="Espaço em disco" GroupName="n" Checked="Go" Uid="disk"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE74D;" Content="Limpeza" GroupName="n" Checked="Go" Uid="clean"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE8B7;" Content="Arquivos" GroupName="n" Checked="Go" Uid="files"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE8C8;" Content="Duplicados" GroupName="n" Checked="Go" Uid="dups"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE74C;" Content="Desinstalar" GroupName="n" Checked="Go" Uid="uninstall"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE71D;" Content="Apps do Windows" GroupName="n" Checked="Go" Uid="appx"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE713;" Content="Otimizar" GroupName="n" Checked="Go" Uid="tweaks"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE7E8;" Content="Inicialização" GroupName="n" Checked="Go" Uid="startup"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE912;" Content="Serviços e tarefas" GroupName="n" Checked="Go" Uid="services"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE83F;" Content="Energia e bateria" GroupName="n" Checked="Go" Uid="power"/>
+          <TextBlock Text="FERRAMENTAS" Style="{StaticResource Sub}" FontSize="11" Margin="24,14,0,4"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE839;" Content="Rede e internet" GroupName="n" Checked="Go" Uid="net"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE7F8;" Content="Meu PC" GroupName="n" Checked="Go" Uid="sysinfo"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE823;" Content="Automação" GroupName="n" Checked="Go" Uid="auto"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE946;" Content="Sobre e atualizações" GroupName="n" Checked="Go" Uid="about"/>
+        </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+    <ContentControl x:Name="Host" Grid.Column="1"/>
+  </Grid>
+</Window>

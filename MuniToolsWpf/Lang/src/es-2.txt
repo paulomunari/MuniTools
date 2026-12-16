@@ -1,0 +1,432 @@
+760	¿Quitar {0} aplicación(es)? Cualquiera se puede reinstalar desde la Microsoft Store.
+761	Quitar es seguro: cualquiera se puede instalar de nuevo desde la Microsoft Store. Las esenciales (Store, winget, Edge) están protegidas.
+762	Eliminado
+763	Separar Descargas en carpetas
+764	Solo los que no cambian desde hace más de 1 año
+765	Quitar de la lista
+766	Cambiar carpeta
+767	Videos, ISO, copias de seguridad antiguas e instaladores que quedaron atrás.
+768	{0}   •   descargado el {1}
+769	{0}   •   modificado el {1}
+770	{0} archivo(s)
+771	{0} archivo(s) borrados definitivamente.
+772	{0} archivo(s) fueron a la Papelera. Vacía la Papelera para liberar el espacio.
+773	{0} archivo(s) se movieron a subcarpetas.
+774	{0} archivo(s) volvieron a su lugar.
+775	{0} archivo(s), {1} en total. Marca lo que quieres borrar.
+776	{0} de {1} aplicación(es) quitadas.
+777	{0} de {1} destruidos. Los demás están abiertos en algún programa.
+778	{0} no se pudieron mover (probablemente están abiertos).
+779	Activar sensores
+780	Activa la lectura de temperatura y del ventilador
+781	Ventilador del procesador
+782	Hacer Windows más ligero
+783	Disco del sistema
+784	Espacio donde está instalado Windows
+785	Liberar espacio
+786	Iniciar más rápido
+787	Limpia archivos inútiles, aplica ajustes seguros y quita apps innecesarias. Crea un punto de restauración antes.
+788	Windows exige un controlador para leer estos sensores. MuniTools ya incluye PawnIO (gratuito, de código abierto y firmado digitalmente). Es un clic y tarda pocos segundos.
+789	¿Qué quieres hacer?
+790	¿Primera vez aquí? Haz tu PC más rápido en 1 clic
+791	Buscar actualizaciones
+792	Cuánto de los programas abiertos cabe en la memoria
+793	Más información
+794	Temperatura en el último minuto
+795	Un resumen de tu computadora en tiempo real.
+796	Ventilador que enfría la CPU
+797	Ver qué ocupa el disco
+798	Revisar seguridad
+799	Vista general
+800	Ahora no
+801	Espera unos segundos.
+802	Firmado digitalmente por el autor (namazso)
+803	¡Controlador instalado!
+804	Gratuito y de código abierto
+805	Instalando controlador...
+806	No se pudo instalar
+807	MuniTools se reiniciará para empezar a leer los sensores.
+808	El instalador devolvió el código {0}. Intenta reiniciar el PC y hacer clic de nuevo.
+809	Se puede quitar en Configuración > Aplicaciones
+810	Voy a instalar el controlador PawnIO, que viene con MuniTools. Permite leer la temperatura del procesador y la velocidad de los ventiladores.
+811	Automático
+812	Bloquear peligrosos
+813	Cloudflare (rápido)
+814	Cloudflare 1.1.1.2: bloquea sitios de virus y estafas
+815	Empieza por la reparación rápida. Si no lo soluciona, usa la completa (requiere reiniciar).
+816	Descarga
+817	Google
+818	¿Problemas con internet?
+819	El DNS traduce nombres de sitios en direcciones. Un DNS rápido abre las páginas más rápido y puede bloquear sitios peligrosos.
+820	Qué hace cada reparación (técnico)
+821	Reparación completa
+822	Reparación rápida (limpiar DNS)
+823	Rápida:   ipconfig /flushdns\nCompleta: ipconfig /flushdns  +  netsh winsock reset  +  netsh int ip reset
+824	Servidor DNS
+825	Tiempo de respuesta (ping)
+826	Probar ping
+827	Probar velocidad
+828	Prueba tu conexión, navega más rápido cambiando el DNS y resuelve problemas de internet.
+829	Subida
+830	Usa varias conexiones al servidor de pruebas de Cloudflare (unos 20 s).
+831	Velocidad de internet
+834	Buena para videos en HD y llamadas.
+836	Cloudflare con bloqueo de sitios peligrosos
+837	DNS cambiado
+838	Se puede navegar, pero los videos pueden cortarse.
+839	Excelente para todo, incluso videos 4K y juegos.
+841	Esto restablece la configuración de red de Windows. Tendrás que reiniciar el PC al final. Puede que haya que volver a configurar la VPN o el proxy.
+842	Midiendo descarga...
+843	Midiendo subida...
+844	Muy lenta. Revisa el Wi-Fi o habla con tu proveedor.
+845	Windows rechazó el cambio en este adaptador.
+846	Se limpió la caché de DNS. Intenta abrir el sitio de nuevo.
+847	Reiniciar ahora
+848	Reinicia la computadora para terminar.
+849	Reparar
+850	¿Reparación completa de la red?
+851	Reparación completada
+852	Reparación rápida hecha
+853	Probar de nuevo
+854	el DNS automático de tu proveedor
+856	{0} ahora usa: {1}.
+858	La batería está bastante gastada. Considera cambiarla.
+859	La batería está en buen estado.
+860	La batería ya perdió bastante capacidad. Dura menos lejos del enchufe.
+861	Añadir "Máximo rendimiento"
+862	Activar
+863	Activo
+864	Batería
+866	Carga actual: {0}%
+867	Pone el procesador al máximo durante unos minutos y muestra si la refrigeración aguanta. Ideal para revisar el ventilador y la pasta térmica.
+868	Cómo funciona
+869	Ventilador (RPM)
+870	Máximo rendimiento: sin ningún ahorro. Bueno para juegos y edición en PC de escritorio.
+871	Finalizar
+872	Finalizar programa
+873	Equilibrado es lo ideal para la mayoría. Alto rendimiento hace el PC más rápido, pero gasta más energía y se calienta un poco más.
+874	Elige entre ahorrar energía o tener el máximo rendimiento, y mira la salud de la batería (en portátiles).
+875	Este PC no tiene batería (computadora de escritorio).
+876	¿Cerrar "{0}" ahora? Se perderá el trabajo no guardado en él.
+877	Cierra juegos y programas pesados antes. El PC se calentará y el ventilador acelerará, es normal. La prueba se detiene sola si la temperatura pasa de 95 °C.
+878	Gasta menos, pero hace el PC más lento.
+879	Iniciar prueba
+880	Leyendo la batería...
+881	Leyendo planes de energía...
+882	Más CPU
+883	Más memoria
+884	Más rápido, gasta más energía.
+885	Midiendo el uso de cada programa...
+886	Máxima de 75 °C (empezó en 44 °C): refrigeración excelente. El ventilador aceleró de 1850 a 2440 RPM, funcionando como debe.
+887	Máxima de {0} °C (empezó en {1} °C): refrigeración excelente.
+888	Máxima de {0} °C: aceptable, pero al límite. Una limpieza o un mejor ventilador ayudaría.
+889	Máxima de {0} °C: demasiado caliente. Conviene limpiar el ventilador y cambiar la pasta térmica.
+890	Máxima en la prueba
+891	MuniTools todavía no puede leer la temperatura del procesador. Activa los sensores en la pantalla Inicio e inténtalo de nuevo.
+892	Windows no permitió finalizar este proceso.
+893	El ventilador aceleró de {0} a {1} RPM, funcionando como debe.
+894	El ventilador casi no aceleró: revisa que esté bien conectado y que la curva de ventilación en la BIOS esté en modo automático.
+895	El gráfico aparece aquí cuando empiece la prueba.
+896	Lo que se está ejecutando ahora y cuánto pesa. Los programas con varios procesos (como los navegadores) aparecen juntos.
+897	Detener prueba
+898	Plan de energía
+899	Proceso esencial de Windows.
+900	Buscar programa...
+901	Recomendado: acelera cuando hace falta y ahorra cuando está inactivo.
+902	Informe completo
+903	Salud: {0}% de la capacidad original
+904	Sin lectura de temperatura
+905	Temperatura (°C)
+906	Temperatura actual
+907	Tiempo
+908	Prueba detenida antes de tiempo ({0}). Para un resultado fiable, déjala al menos 3 minutos. Máxima hasta ahora: {1} °C.
+909	Prueba detenida: llegó a {0} °C. La refrigeración no da abasto. Limpia el polvo, revisa el ventilador y cambia la pasta térmica.
+910	máximo
+911	{0} minuto(s)
+912	{0} procesos  •  CPU {1}%  •  RAM en uso por los programas: {2}
+913	La contraseña nunca sale de tu PC: solo se envían los 5 primeros caracteres de su "huella digital" (hash SHA-1), y la comparación final se hace aquí.
+914	Abre MuniTools oculto junto al reloj (bandeja) para vigilar la temperatura y avisar si algo pasa del límite. Usa poca memoria.
+915	Todavía no se ha ejecutado.
+916	Ajustes para programas de escritorio
+917	Alerta de temperatura
+918	Al cerrar la ventana, seguir en la bandeja
+919	Activando bloqueo
+920	Avisar por encima de
+921	Descargando la lista de bloqueo...
+922	Bloqueado
+923	Bloqueador de anuncios y rastreadores
+924	Bloquear
+925	Bloquear internet
+926	Bloquea anuncios, rastreadores y sitios maliciosos en todos los navegadores y programas a la vez.
+927	Bloqueo activado
+928	Bloqueo mediante el archivo hosts
+929	Buenas noticias: esta contraseña no aparece en ninguna filtración conocida.
+930	Comprueba si una contraseña aparece en filtraciones de datos conocidas (base Have I Been Pwned, más de 900 millones de contraseñas).
+931	Cámara, micrófono y ubicación
+932	Deja que MuniTools cuide el PC solo: limpieza semanal, alertas de temperatura e inicio junto con Windows.
+933	Desactivar
+934	Desbloquear
+935	Desactiva el acceso general o mira qué apps usaron cada recurso y cuándo.
+936	Escribe una contraseña para probar
+937	Domingo
+938	En lugar de salir, MuniTools sigue ejecutándose junto al reloj. Para salir del todo, haz clic derecho en el icono y elige Salir.
+939	Esta contraseña apareció {0} vez(ces) en filtraciones. Cámbiala en todos los lugares donde la uses.
+940	Funciona incluso con otro DNS. Más completa, pero la lista no se actualiza sola.
+941	¿Impedir que "{0}" acceda a internet? Puedes desbloquearlo aquí después.
+942	Iniciar con Windows
+943	Leyendo conexiones...
+944	Leyendo configuración...
+945	Leyendo permisos...
+946	Ligero y no cambia nada en tu PC aparte del DNS. Puedes volver a lo normal en la pantalla Red e internet.
+947	Activa o desactiva el acceso para todos los programas comunes a la vez.
+948	Limpia temporales, Papelera y cachés cada semana, sin abrir ninguna ventana. Usa los mismos elementos marcados por defecto en la pantalla Limpieza.
+949	Limpieza automática semanal
+950	Lista de bloqueo en el archivo hosts: activa.
+951	¿Se filtró mi contraseña?
+952	Muestra un aviso junto al reloj si el procesador pasa del límite. Para la mayoría de los procesadores de escritorio, 75 °C es un buen límite diario.
+953	Ningún uso registrado.
+954	No se pudo comprobar ahora:
+955	El DNS de AdGuard está activo. Los anuncios y rastreadores se bloquearán en todo el PC.
+956	MuniTools descargará la lista pública StevenBlack (unas 80 mil direcciones de anuncios y malware) y la añadirá al archivo hosts de Windows. Se guarda una copia del original.\n\nAlgunos antivirus avisan cuando cambia el archivo hosts; es lo esperado.
+957	Opción 1: DNS con bloqueo (AdGuard)  •  recomendado
+958	Opción 2: lista de bloqueo en el archivo hosts
+959	Programa de escritorio
+960	Programas bloqueados por MuniTools
+961	Programas conectados ahora y puertos abiertos a la red. Bloquea un programa para impedir que acceda a internet.
+962	Programas de escritorio (Chrome, Zoom, Discord...)
+963	Miércoles
+964	Quién está usando internet
+965	Jueves
+966	Si el PC está apagado a esa hora, la limpieza queda para la semana siguiente.
+967	Si mueves MuniTools.exe de carpeta, las automatizaciones se actualizan solas la próxima vez que abras el programa.
+968	Lunes
+969	Viernes
+970	Sábado
+971	Martes
+972	Cada
+973	Mira quién usa tu cámara y micrófono, bloquea anuncios y rastreadores y descubre si tus contraseñas se filtraron.
+974	Ver {0} app(s) que pidieron acceso
+975	Comprobar
+976	Comprobar mi correo en el sitio
+977	esperando conexiones en los puertos
+978	nunca usó
+979	usó el {0}
+980	{0} conexión(es)
+981	{0} direcciones de anuncios y rastreadores bloqueadas.
+982	Última limpieza:
+983	Último uso: {0}, el {1}
+984	15 a 40 min
+985	2 a 10 min
+986	5 a 15 min
+987	La Protección del sistema está desactivada, por eso no hay puntos de restauración. "Crear ahora" activa la protección y crea el primero.
+988	Algunos archivos no se pudieron reparar. Prueba la "Reparación completa", que descarga archivos nuevos de Microsoft.
+989	Copia de seguridad completada
+990	Copia de seguridad de controladores
+991	Completado sin errores.
+992	Copiando todos los controladores instalados...
+993	Copiar ID
+994	Creando punto de restauración
+995	Crear ahora
+996	Crea una red de seguridad antes de tocar el PC y repara Windows cuando empiece a dar problemas.
+997	Consejo: Windows Update (pantalla Actualizaciones) también instala controladores. Si no lo resuelve, busca en el sitio del fabricante de la placa base.
+998	Dispositivos con problemas
+999	En curso desde hace {0}  •  suele tardar {1}  •  puedes seguir usando el PC
+1000	Error:
+1001	Elige dónde guardar la copia de los controladores (preferiblemente una memoria USB o disco externo)
+1002	Paso 1 de 2: descargando y reparando la imagen de Windows (DISM)...
+1003	Paso 2 de 2: comprobando los archivos del sistema (SFC)...
+1004	Se encontraron archivos dañados y se repararon. Reinicia el PC.
+1005	Administrador de dispositivos
+1006	Esto tarda de 30 segundos a unos minutos...
+1007	Leyendo puntos de restauración...
+1008	Tardó {0}.
+1009	No se guardó nada
+1010	No se encontró ningún punto de restauración. Se recomienda crear uno ahora.
+1011	No se pudieron exportar los controladores.
+1012	SFC solo muestra el resultado al final. La barra se mueve mientras trabaja; no cierres el programa.
+1013	Windows no creó el punto. Comprueba que la Protección del sistema esté activada en el disco C:.
+1014	El disco tiene errores. Para corregirlos, abre el Símbolo del sistema como administrador y ejecuta: chkdsk C: /f (pedirá reiniciar).
+1015	Piezas del PC sin controlador o con error (las que aparecen con signo de exclamación en el Administrador de dispositivos).
+1016	Punto de restauración creado. Si algo sale mal, usa "Volver a un punto...".
+1017	Puntos de restauración
+1018	Busca archivos del sistema dañados y los repara. Úsalo cuando el PC se cuelgue, dé pantallazos azules o haya funciones que dejaron de funcionar.
+1019	Buscando dispositivos y controladores...
+1020	Buscar de nuevo
+1021	Buscar controlador
+1022	Guarda una copia de todos los controladores instalados. Útil antes de formatear: después basta con indicar a Windows esa carpeta.
+1023	Guardando controladores
+1024	Guardar controladores...
+1025	Terminó con el código {0}. Mira el registro de abajo para más detalles.
+1026	Todos los dispositivos funcionan.
+1027	Todo bien: no se encontró ningún problema.
+1028	Una "foto" del sistema. Si algo sale mal después de instalar un programa o controlador, vuelves a ella. Tus archivos personales no se ven afectados.
+1029	Comprobando dispositivos...
+1030	Comprobando el disco C: (chkdsk, sin reiniciar)...
+1031	Comprobando los archivos del sistema (SFC)...
+1032	Comprobar disco
+1033	Comprobar y reparar Windows
+1034	Volver a un punto...
+1036	y {0} punto(s) más antiguo(s).
+1037	encontró problemas
+1040	no pudo corregir
+1041	no encontró ningún problema
+1042	no encontró ninguna infracción de integridad
+1043	reparó correctamente
+1044	los reparó correctamente
+1047	{0} controladores guardados en:\n{1}
+1048	• Rápida (SFC): 5–15 min.   • Completa (DISM + SFC): 15–40 min, descarga archivos de Microsoft.   • Disco (chkdsk): busca errores en el sistema de archivos, sin reiniciar.
+1049	Comprueba las protecciones más importantes de Windows y las corrige con un clic.
+1050	Comprobando antivirus, firewall y otras protecciones...
+1051	Comprobar de nuevo
+1052	Bien protegido, con puntos a mejorar
+1053	Tu PC está desprotegido en algún punto
+1054	Tu PC está protegido
+1055	{0} de {1} protecciones en orden
+1056	•  {0} crítica(s), {1} recomendación(es)
+1057	Alertas de temperatura y ventilador
+1058	Actual
+1059	Cada pieza del PC con su resumen. Haz clic en "Todos los sensores" para verlo todo en detalle (voltajes, frecuencias, mín/máx).
+1060	Leyendo sensores del hardware...
+1061	Máximo
+1062	Mínimo
+1063	Todos los sensores
+1064	Reiniciar mín/máx
+1065	Desactivado
+1066	Leyendo servicios y tareas programadas...
+1068	Mostrar elementos de Windows
+1069	Programas que se ejecutan ocultos o a horas programadas. Por defecto mostramos solo los de terceros, que son los que suelen pesar. Toca los de Windows solo si sabes lo que haces.
+1070	Servicios
+1071	Tareas programadas
+1072	Detener "{0}" puede causar problemas hasta reiniciar. ¿Continuar?
+1073	{0} servicio(s)  •  {1} en ejecución
+1074	{0} tarea(s)  •  {1} activa(s)
+1075	•  {0} de Windows ocultas
+1076	•  {0} de Windows ocultos
+1077	Actualizar lista
+1078	Comando ejecutado (técnico)
+1079	Leyendo programas de inicio...
+1080	No se encontró ningún programa.
+1081	Programas que se abren solos cuando Windows arranca. Desactivar los que no usas hace que el PC arranque más rápido. El programa sigue instalado y puedes abrirlo cuando quieras.
+1082	La ficha técnica de tu computadora. Útil para saber qué se puede mejorar o para enviar al soporte.
+1083	Copiar ficha completa
+1084	Detalles
+1085	Leyendo información del hardware...
+1086	¡Copiado!
+1087	Aplicar recomendados
+1088	Haz clic en "Aplicar recomendados": son ajustes seguros para cualquier persona. Algunos solo surten efecto después de reiniciar.
+1089	Activa y desactiva con un clic. Todo se puede deshacer desactivando el interruptor de nuevo.
+1090	¿No sabes qué elegir?
+1091	Qué cambia en el sistema (técnico)
+1092	Recomendado
+1093	La Protección del sistema puede estar desactivada en el disco C:.
+1094	Aplicar
+1095	¿Aplicar los ajustes recomendados?
+1096	Creando punto de restauración...
+1097	Esto puede tardar hasta 1 minuto.
+1098	No se pudo crear
+1099	Los recomendados ya están aplicados.
+1100	Punto de restauración creado
+1101	Si algo sale mal, puedes volver Windows a este momento en "Restaurar sistema".
+1102	Son ajustes seguros y todos se pueden deshacer después. Si quieres aún más seguridad, crea un punto de restauración antes.
+1103	{0} ajustes aplicados. Reinicia el PC para el efecto completo.
+1104	Fecha
+1105	Desinstalar programas
+1106	Listando programas instalados...
+1107	Nombre
+1108	Ordenar:
+1109	Quita el programa y busca los restos que dejó (van a la Papelera, por seguridad).
+1110	Tamaño
+1111	La desinstalación de {0} se canceló o no terminó. No se borró nada.
+1112	¿Desinstalar {0}?
+1113	Estas carpetas parecen haber quedado atrás. Van a la Papelera, así que puedes recuperarlas si hace falta.
+1114	Limpieza completada
+1115	Limpieza parcial
+1116	Conservar
+1117	No se encontraron restos.
+1118	No se pudo abrir el desinstalador
+1119	Se abrirá el desinstalador del propio programa. Sigue sus instrucciones. Después busco los restos.
+1120	El programa sigue instalado
+1121	Programa eliminado. Encontré restos:
+1122	{0} de {1} carpeta(s) movida(s) a la Papelera. Las demás están en uso; reinicia el PC e inténtalo de nuevo.
+1123	{0} se eliminó
+1124	{0} carpeta(s) movida(s) a la Papelera.
+1125	{0} programas  •  {1} en total (estimado)
+1126	Actualizar seleccionados
+1127	Actualizaciones del sistema, de seguridad y controladores de tu hardware (Windows Update).
+1128	Chrome, Discord, 7-Zip, VLC y miles más, con winget (el gestor oficial de Microsoft).
+1129	Instalar winget
+1130	Instalar seleccionadas
+1131	Mantener todo actualizado es la protección más importante contra virus y fallos. Todo viene de fuentes oficiales.
+1132	Windows Update está desactivado en este PC
+1133	Qué lo está bloqueando (técnico)
+1134	Buscando en Windows Update... puede tardar unos minutos.
+1135	Programas instalados
+1136	No hay problema: al buscar o instalar, MuniTools activa Windows Update solo durante la operación y lo desactiva de nuevo al final, dejando todo como lo configuraste.
+1137	Comprobando versiones de los programas...
+1138	Windows y controladores
+1139	Abrir la Store
+1140	Ya puedes actualizar tus programas.
+1141	Algunas actualizaciones solo terminan después de reiniciar la computadora. Guarda tu trabajo antes.
+1143	Actualizado
+1144	Actualizando
+1145	¿Actualizar {0} programa(s)?
+1146	Actualizaciones completadas
+1147	Descargando los paquetes oficiales de Microsoft (unos 250 MB). Puede tardar unos minutos.
+1148	Error
+1149	Error al consultar winget:
+1150	Esta versión de Windows puede no aceptar paquetes de app (Add-AppxPackage). Detalle:
+1151	Cierra estos programas antes. La actualización es silenciosa y acepta los términos de cada programa.
+1152	Instalando winget...
+1153	Instalar directamente
+1154	Instalar winget sin la Store
+1155	¿Instalar {0} actualización(es)?
+1156	Microsoft.UI.Xaml 2.8 (dependencia)
+1157	Microsoft.VCLibs (dependencia)
+1158	No
+1159	No encontré la Microsoft Store (normal en Windows LTSC, Server o versiones modificadas). Voy a descargar los paquetes oficiales de Microsoft desde GitHub e instalarlos directamente.
+1160	No se pudo consultar:
+1161	Para actualizar programas hace falta winget, el instalador oficial y gratuito de Microsoft. No está en este PC, pero se puede instalar con un clic.
+1162	Puede tardar y quizá haya que reiniciar al final. Puedes seguir usando el PC mientras tanto. Los términos de licencia de Microsoft se aceptan automáticamente.
+1163	Buscando actualizaciones...
+1164	Buscando programas desactualizados...
+1165	Programas actualizados
+1166	Reiniciar
+1167	¿Reiniciar ahora?
+1168	Reinicia el PC para terminar.
+1169	Tu Microsoft Store está activa. Lo más sencillo es instalar desde la Store (página "Instalador de aplicación"). ¿Prefieres la Store o instalar directamente?
+1170	¡Todos los programas están actualizados!
+1171	¡Todo actualizado! Ninguna actualización pendiente.
+1172	{0} de {1} actualizado(s).
+1173	{0} disponible(s): {1} de seguridad, {2} controlador(es), {3} otras.
+1174	{0} instalada(s), {1} con error.
+1175	{0} programa(s) con versión nueva.
+1178	Abrir MuniTools al terminar
+1179	Borrando archivos...
+1180	Borrar también mi configuración
+1181	Actualizar
+1182	Actualizar MuniTools
+1183	¡Bienvenido!
+1184	Finalizar
+1185	Copiando archivos...
+1186	Creando accesos directos...
+1187	Crear acceso directo en el escritorio
+1188	Desinstalado
+1189	Desinstalar MuniTools
+1190	¿Desinstalar MuniTools?
+1191	Cerrando MuniTools...
+1193	Instalar
+1194	Instalar MuniTools
+1195	Supervisa temperaturas, libera espacio, quita lo que pesa y mantén el PC protegido, todo en un solo lugar.
+1196	MuniTools se instaló. Está en el menú Inicio
+1197	MuniTools se eliminó de tu PC. ¡Gracias por usarlo!
+1198	Se quitarán el programa, los accesos directos y las automatizaciones (limpieza semanal e inicio con Windows). Los ajustes que aplicaste en Windows siguen como están; para deshacerlos, usa la pantalla Optimizar antes de desinstalar.
+1199	¿Dónde instalar MuniTools?
+1200	¡Listo!
+1202	Registrando en Windows...
+1203	Quitando accesos directos...
+1204	Quitando automatizaciones...
+1205	Quitando registro...
+1207	¡Todo listo!
+1208	Ya hay una versión instalada. Se reemplazará por esta; tu configuración se conserva.
+1209	y en el escritorio.
+1210	versión

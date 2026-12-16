@@ -1,0 +1,429 @@
+760	Remove {0} app(s)? Any of them can be reinstalled from the Microsoft Store.
+761	Removing is safe: any of them can be installed again from the Microsoft Store. The essentials (Store, winget, Edge) are protected.
+762	Removed
+763	Sort Downloads into folders
+764	Only the ones unchanged for over 1 year
+765	Remove from list
+766	Change folder
+767	Videos, ISOs, old backups and installers left behind.
+768	{0}   •   downloaded on {1}
+769	{0}   •   modified on {1}
+770	{0} file(s)
+771	{0} file(s) permanently deleted.
+772	{0} file(s) went to the Recycle Bin. Empty the Recycle Bin to free the space.
+773	{0} file(s) moved into subfolders.
+774	{0} file(s) went back where they were.
+775	{0} file(s), {1} in total. Check what you want to delete.
+776	{0} of {1} app(s) removed.
+777	{0} of {1} destroyed. The others are open in some program.
+778	{0} couldn't be moved (they're probably open).
+779	Enable sensors
+780	Enable temperature and cooler readings
+781	CPU cooler
+782	Make Windows lighter
+783	System disk
+784	Space where Windows is installed
+785	Free up space
+786	Faster startup
+787	Cleans junk files, applies safe tweaks and removes unnecessary apps. Creates a restore point first.
+788	Windows requires a driver to read these sensors. MuniTools already includes PawnIO (free, open source and digitally signed). One click and a few seconds.
+789	What do you want to do?
+790	First time here? Make your PC faster in 1 click
+791	Check for updates
+792	How much of your open programs fits in memory
+793	Learn more
+794	Temperature over the last minute
+795	A real-time summary of your computer.
+796	Fan that cools the CPU
+797	See what's using the disk
+798	Check security
+799	Overview
+800	Not now
+801	Please wait a few seconds.
+802	Digitally signed by the author (namazso)
+803	Driver installed!
+804	Free and open source
+805	Installing driver...
+806	Couldn't install
+807	MuniTools will restart to start reading the sensors.
+808	The installer returned code {0}. Try restarting your PC and clicking again.
+809	Can be removed in Settings > Apps
+810	I'll install the PawnIO driver, which comes with MuniTools. It lets the app read the processor temperature and fan speeds.
+811	Automatic
+812	Block dangerous
+813	Cloudflare (fast)
+814	Cloudflare 1.1.1.2: blocks virus and scam sites
+815	Start with the quick repair. If that doesn't fix it, use the full one (requires a restart).
+818	Internet problems?
+819	DNS turns website names into addresses. A fast DNS opens pages faster and can block dangerous sites.
+820	What each repair does (technical)
+821	Full repair
+822	Quick repair (flush DNS)
+823	Quick:   ipconfig /flushdns\nFull:    ipconfig /flushdns  +  netsh winsock reset  +  netsh int ip reset
+824	DNS server
+825	Response time (ping)
+826	Test ping
+827	Test speed
+828	Test your connection, browse faster by switching DNS and fix internet problems.
+830	Uses several connections to Cloudflare's test server (about 20 s).
+831	Internet speed
+834	Good for HD video and calls.
+836	Cloudflare with dangerous site blocking
+837	DNS changed
+838	Fine for browsing, but videos may stutter.
+839	Excellent for everything, including 4K video and gaming.
+841	This resets Windows network settings. You'll need to restart your PC at the end. VPN or proxy settings may need to be set up again.
+842	Measuring download...
+843	Measuring upload...
+844	Very slow. Check your Wi-Fi or contact your provider.
+845	Windows refused the change on this adapter.
+846	The DNS cache was flushed. Try opening the site again.
+847	Restart now
+848	Restart your computer to finish.
+849	Repair
+850	Full network repair?
+851	Repair complete
+852	Quick repair done
+853	Test again
+854	your provider's automatic DNS
+856	{0} now uses: {1}.
+858	The battery is quite worn. Consider replacing it.
+859	The battery is in good shape.
+860	The battery has lost a lot of capacity. It lasts less away from the outlet.
+861	Add "Ultimate Performance"
+862	Activate
+863	Active
+864	Battery
+866	Current charge: {0}%
+867	Pushes the processor to the max for a few minutes and shows whether cooling keeps up. Great for checking the cooler and thermal paste.
+868	How it works
+869	Cooler (RPM)
+870	Ultimate Performance: no power saving at all. Good for gaming and editing on desktops.
+871	End
+872	End program
+873	Balanced is ideal for most people. High performance makes the PC faster, but uses more power and runs a bit hotter.
+874	Choose between saving power or getting maximum performance, and check battery health (on laptops).
+875	This PC has no battery (desktop computer).
+876	Close "{0}" now? Unsaved work in it will be lost.
+877	Close games and heavy programs first. The PC will heat up and the cooler will speed up, that's normal. The test stops by itself if the temperature goes over 95 °C.
+878	Uses less power, but makes the PC slower.
+879	Start test
+880	Reading the battery...
+881	Reading power plans...
+882	Most CPU
+883	Most memory
+884	Faster, uses more power.
+885	Measuring each program's usage...
+886	Peak of 75 °C (started at 44 °C): excellent cooling. The cooler sped up from 1850 to 2440 RPM, working as it should.
+887	Peak of {0} °C (started at {1} °C): excellent cooling.
+888	Peak of {0} °C: acceptable, but at the limit. Cleaning or a better cooler would help.
+889	Peak of {0} °C: too hot. Clean the cooler and replace the thermal paste.
+890	Test peak
+891	MuniTools can't read the processor temperature yet. Enable the sensors on the Home screen and try again.
+892	Windows didn't allow ending this process.
+893	The cooler sped up from {0} to {1} RPM, working as it should.
+894	The cooler barely sped up: check that it's properly connected and that the fan curve in the BIOS is on automatic.
+895	The chart appears here when the test starts.
+896	What's running right now and how heavy it is. Programs with several processes (like browsers) are grouped together.
+897	Stop test
+898	Power plan
+899	Essential Windows process.
+900	Search program...
+901	Recommended: speeds up when needed and saves power when idle.
+902	Full report
+903	Health: {0}% of original capacity
+904	No temperature reading
+905	Temperature (°C)
+906	Current temperature
+907	Time
+908	Test stopped early ({0}). For a reliable result, let it run for at least 3 minutes. Peak so far: {1} °C.
+909	Test stopped: it reached {0} °C. Cooling can't keep up. Clean out the dust, check the cooler and replace the thermal paste.
+910	max
+911	{0} minute(s)
+912	{0} processes  •  CPU {1}%  •  RAM used by programs: {2}
+913	Your password never leaves your PC: only the first 5 characters of its "fingerprint" (SHA-1 hash) are sent, and the final comparison is done here.
+914	Starts MuniTools hidden next to the clock (system tray) to watch the temperature and warn you if something goes over the limit. Uses little memory.
+915	Hasn't run yet.
+916	Settings for desktop programs
+917	Temperature alert
+918	When closing the window, keep running in the tray
+919	Enabling blocking
+920	Warn above
+921	Downloading the block list...
+922	Blocked
+923	Ad and tracker blocker
+924	Block
+925	Block internet
+926	Blocks ads, trackers and malicious sites in every browser and program at once.
+927	Blocking enabled
+928	Blocking via hosts file
+929	Good news: this password doesn't appear in any known leak.
+930	Checks whether a password appears in known data leaks (Have I Been Pwned database, over 900 million passwords).
+931	Camera, microphone and location
+932	Let MuniTools look after your PC on its own: weekly cleanup, temperature alerts and starting with Windows.
+933	Disable
+934	Unblock
+935	Turn off access globally or see which apps used each feature and when.
+936	Type a password to test
+937	Sunday
+938	Instead of exiting, MuniTools keeps running next to the clock. To exit completely, right-click the icon and choose Exit.
+939	This password appeared {0} time(s) in leaks. Change it everywhere it's used.
+940	Works even with another DNS. More complete, but the list doesn't update by itself.
+941	Stop "{0}" from accessing the internet? You can unblock it here later.
+942	Start with Windows
+943	Reading connections...
+944	Reading settings...
+945	Reading permissions...
+946	Lightweight and changes nothing on your PC except the DNS. You can go back to normal on the Network and internet screen.
+947	Turns access on or off for all regular programs at once.
+948	Cleans temp files, Recycle Bin and caches every week, without opening any window. Uses the same items checked by default on the Cleanup screen.
+949	Weekly automatic cleanup
+950	Block list in the hosts file: active.
+951	Has my password leaked?
+952	Shows a notice next to the clock if the processor goes over the limit. For most desktop processors, 75 °C is a good everyday limit.
+953	No usage recorded.
+954	Couldn't check right now:
+955	AdGuard DNS is active. Ads and trackers will be blocked across the whole PC.
+956	MuniTools will download the public StevenBlack list (about 80 thousand ad and malware addresses) and add it to the Windows hosts file. A copy of the original is saved.\n\nSome antivirus programs warn when the hosts file changes; that's expected.
+957	Option 1: DNS with blocking (AdGuard)  •  recommended
+958	Option 2: block list in the hosts file
+959	Desktop program
+960	Programs blocked by MuniTools
+961	Programs connected right now and ports open to the network. Block a program to stop it from accessing the internet.
+962	Desktop programs (Chrome, Zoom, Discord...)
+963	Wednesday
+964	Who's using the internet
+965	Thursday
+966	If the PC is off at that time, the cleanup waits until the next week.
+967	If you move MuniTools.exe to another folder, the automations are updated by themselves the next time you open the program.
+968	Monday
+969	Friday
+970	Saturday
+971	Tuesday
+972	Every
+973	See who uses your camera and microphone, block ads and trackers, and find out whether your passwords have leaked.
+974	See {0} app(s) that requested access
+975	Check
+976	Check my e-mail on the website
+977	waiting for connections on ports
+978	never used
+979	used on {0}
+980	{0} connection(s)
+981	{0} ad and tracker addresses blocked.
+982	Last cleanup:
+983	Last used: {0}, on {1}
+984	15 to 40 min
+985	2 to 10 min
+986	5 to 15 min
+987	System Protection is off, so there are no restore points. "Create now" turns protection on and creates the first one.
+988	Some files couldn't be fixed. Try "Full repair", which downloads fresh files from Microsoft.
+989	Backup complete
+990	Driver backup
+991	Completed with no errors.
+992	Copying all installed drivers...
+993	Copy ID
+994	Creating restore point
+995	Create now
+996	Create a safety net before changing your PC, and fix Windows when it starts acting up.
+997	Tip: Windows Update (Updates screen) also installs drivers. If that doesn't help, check the motherboard manufacturer's website.
+998	Devices with problems
+999	Running for {0}  •  usually takes {1}  •  you can keep using your PC
+1000	Error:
+1001	Choose where to save the driver backup (ideally a USB drive or external disk)
+1002	Step 1 of 2: downloading and repairing the Windows image (DISM)...
+1003	Step 2 of 2: checking system files (SFC)...
+1004	Corrupted files were found and repaired. Restart your PC.
+1005	Device Manager
+1006	This takes from 30 seconds to a few minutes...
+1007	Reading restore points...
+1008	Took {0}.
+1009	Nothing was saved
+1010	No restore point found. Creating one now is recommended.
+1011	Couldn't export the drivers.
+1012	SFC only shows the result at the end. The bar moves while it works; don't close the program.
+1013	Windows didn't create the point. Check that System Protection is on for drive C:.
+1014	The disk has errors. To fix them, open Command Prompt as administrator and run: chkdsk C: /f (it will ask to restart).
+1015	PC parts with no driver or with errors (the ones with an exclamation mark in Device Manager).
+1016	Restore point created. If something goes wrong, use "Go back to a point...".
+1017	Restore points
+1018	Finds and fixes corrupted system files. Use it when the PC freezes, shows blue screens or features stop working.
+1019	Searching devices and drivers...
+1020	Search again
+1021	Find driver
+1022	Saves a copy of every installed driver. Useful before formatting: afterwards just point Windows to that folder.
+1023	Saving drivers
+1024	Save drivers...
+1025	Finished with code {0}. See the log below for details.
+1026	All devices are working.
+1027	All good: no problems found.
+1028	A "snapshot" of the system. If something goes wrong after installing a program or driver, you go back to it. Your personal files are not affected.
+1029	Checking devices...
+1030	Checking drive C: (chkdsk, no restart)...
+1031	Checking system files (SFC)...
+1032	Check disk
+1033	Check and repair Windows
+1034	Go back to a point...
+1036	and {0} older point(s).
+1037	found problems
+1040	couldn't fix
+1041	found no problems
+1042	found no integrity violations
+1043	repaired successfully
+1044	repaired them successfully
+1047	{0} drivers saved to:\n{1}
+1048	• Quick (SFC): 5–15 min.   • Full (DISM + SFC): 15–40 min, downloads files from Microsoft.   • Disk (chkdsk): looks for file system errors, no restart.
+1049	Checks Windows' most important protections and fixes them in one click.
+1050	Checking antivirus, firewall and other protections...
+1051	Check again
+1052	Well protected, with room to improve
+1053	Your PC is unprotected somewhere
+1054	Your PC is protected
+1055	{0} of {1} protections in order
+1056	•  {0} critical, {1} recommendation(s)
+1057	Temperature and cooler alerts
+1058	Current
+1059	Each PC part with its summary. Click "All sensors" to see everything in detail (voltages, clocks, min/max).
+1060	Reading hardware sensors...
+1061	Max
+1062	Min
+1063	All sensors
+1064	Reset min/max
+1065	Disabled
+1066	Reading services and scheduled tasks...
+1068	Show Windows items
+1069	Programs that run hidden or on a schedule. By default we only show third-party ones, which are the ones that usually weigh things down. Only touch Windows ones if you know what you're doing.
+1070	Services
+1071	Scheduled tasks
+1072	Stopping "{0}" may cause problems until you restart. Continue?
+1073	{0} service(s)  •  {1} running
+1074	{0} task(s)  •  {1} active
+1075	•  {0} Windows items hidden
+1076	•  {0} Windows items hidden
+1077	Refresh list
+1078	Command run (technical)
+1079	Reading startup programs...
+1080	No programs found.
+1081	Programs that open by themselves when Windows starts. Turning off the ones you don't use makes the PC start faster. The program stays installed and you can open it whenever you want.
+1082	Your computer's spec sheet. Useful for knowing what can be upgraded or to send to support.
+1083	Copy full specs
+1084	Details
+1085	Reading hardware information...
+1086	Copied!
+1087	Apply recommended
+1088	Click "Apply recommended": these are safe tweaks for anyone. Some only take effect after a restart.
+1089	Turn things on and off with one click. Everything can be undone by flipping the switch back.
+1090	Not sure what to choose?
+1091	What changes in the system (technical)
+1092	Recommended
+1093	System Protection may be off on drive C:.
+1094	Apply
+1095	Apply recommended tweaks?
+1096	Creating restore point...
+1097	This may take up to 1 minute.
+1098	Couldn't create it
+1099	The recommended tweaks are already applied.
+1100	Restore point created
+1101	If something goes wrong, you can take Windows back to this moment in "System Restore".
+1102	These are safe tweaks and all of them can be undone later. For extra safety, create a restore point first.
+1103	{0} tweaks applied. Restart your PC for the full effect.
+1104	Date
+1105	Uninstall programs
+1106	Listing installed programs...
+1107	Name
+1108	Sort:
+1109	Removes the program and looks for the leftovers it left behind (they go to the Recycle Bin, to be safe).
+1110	Size
+1111	The uninstall of {0} was canceled or didn't finish. Nothing was deleted.
+1112	Uninstall {0}?
+1113	These folders seem to have been left behind. They go to the Recycle Bin, so you can recover them if needed.
+1114	Cleanup complete
+1115	Partial cleanup
+1116	Keep
+1117	No leftovers found.
+1118	Couldn't open the uninstaller
+1119	The program's own uninstaller will open. Follow its instructions. Then I'll look for leftovers.
+1120	The program is still installed
+1121	Program removed. I found leftovers:
+1122	{0} of {1} folder(s) moved to the Recycle Bin. The others are in use; restart your PC and try again.
+1123	{0} was removed
+1124	{0} folder(s) moved to the Recycle Bin.
+1125	{0} programs  •  {1} in total (estimated)
+1126	Update selected
+1127	System, security and hardware driver updates (Windows Update).
+1128	Chrome, Discord, 7-Zip, VLC and thousands more, through winget (Microsoft's official package manager).
+1129	Install winget
+1130	Install selected
+1131	Keeping everything up to date is the most important protection against viruses and bugs. Everything comes from official sources.
+1132	Windows Update is disabled on this PC
+1133	What's blocking it (technical)
+1134	Searching Windows Update... this may take a few minutes.
+1135	Installed programs
+1136	No problem: when searching or installing, MuniTools turns Windows Update on only during the operation and off again at the end, leaving everything as you set it.
+1137	Checking program versions...
+1138	Windows and drivers
+1139	Open the Store
+1140	Now you can update your programs.
+1141	Some updates only finish after restarting the computer. Save your work first.
+1143	Up to date
+1144	Updating
+1145	Update {0} program(s)?
+1146	Updates complete
+1147	Downloading Microsoft's official packages (about 250 MB). This may take a few minutes.
+1148	Error
+1149	Error querying winget:
+1150	This version of Windows may not accept app packages (Add-AppxPackage). Details:
+1151	Close these programs first. The update is silent and accepts each program's terms.
+1152	Installing winget...
+1153	Install directly
+1154	Install winget without the Store
+1155	Install {0} update(s)?
+1156	Microsoft.UI.Xaml 2.8 (dependency)
+1157	Microsoft.VCLibs (dependency)
+1158	No
+1159	I couldn't find the Microsoft Store (normal on Windows LTSC, Server or modified versions). I'll download Microsoft's official packages from GitHub and install them directly.
+1160	Couldn't query:
+1161	To update programs you need winget, Microsoft's official and free installer. It's not on this PC, but you can install it with one click.
+1162	It may take a while and a restart may be needed at the end. You can keep using your PC meanwhile. Microsoft's license terms are accepted automatically.
+1163	Searching for updates...
+1164	Looking for outdated programs...
+1165	Programs updated
+1166	Restart
+1167	Restart now?
+1168	Restart your PC to finish.
+1169	Your Microsoft Store is active. The simplest way is to install from the Store ("App Installer" page). Do you prefer the Store or installing directly?
+1170	All programs are up to date!
+1171	All up to date! No pending updates.
+1172	{0} of {1} updated.
+1173	{0} available: {1} security, {2} driver(s), {3} other.
+1174	{0} installed, {1} failed.
+1175	{0} program(s) with a new version.
+1178	Open MuniTools when finished
+1179	Deleting files...
+1180	Also delete my settings
+1181	Update
+1182	Update MuniTools
+1183	Welcome!
+1184	Finish
+1185	Copying files...
+1186	Creating shortcuts...
+1187	Create a desktop shortcut
+1188	Uninstalled
+1189	Uninstall MuniTools
+1190	Uninstall MuniTools?
+1191	Closing MuniTools...
+1193	Install
+1194	Install MuniTools
+1195	Monitor temperatures, free up space, remove what slows you down and keep your PC protected, all in one place.
+1196	MuniTools has been installed. It's in the Start menu
+1197	MuniTools has been removed from your PC. Thanks for using it!
+1198	The program, shortcuts and automations (weekly cleanup and starting with Windows) will be removed. Tweaks you applied to Windows stay as they are; to undo them, use the Optimize screen before uninstalling.
+1199	Where should MuniTools be installed?
+1200	Done!
+1202	Registering with Windows...
+1203	Removing shortcuts...
+1204	Removing automations...
+1205	Removing registry entries...
+1207	All set!
+1208	A version is already installed. It will be replaced by this one; your settings are kept.
+1209	and on the desktop.
+1210	version

@@ -1,0 +1,15 @@
+# Compilação
+bin/
+obj/
+dist/
+smoke/
+pub/
+*.user
+.vs/
+# Executáveis gerados (vão em Releases, não no código)
+MuniTools-exe/
+# Versão antiga (WinForms)
+MuniTools/
+# Logs
+selftest.log
+.claude/

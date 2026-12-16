@@ -1,0 +1,145 @@
+<UserControl x:Class="MuniTools.Pages.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MuniTools">
+  <ScrollViewer>
+    <StackPanel Margin="32,28,20,28" MaxWidth="1320" HorizontalAlignment="Stretch">
+      <TextBlock Text="Visão geral" Style="{StaticResource H1}"/>
+      <TextBlock Text="Um resumo do seu computador em tempo real." Style="{StaticResource Sub}" Margin="0,0,0,18"/>
+
+      <!-- Aviso do driver -->
+      <Border Style="{StaticResource Card}" Background="#3A3220" Visibility="{Binding DriverMissing, Converter={StaticResource B2V}}">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="26" Foreground="{StaticResource Warn}" Margin="0,0,16,0"/>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Content="Ativar sensores" Style="{StaticResource Primary}" Click="InstallDriver"/>
+            <Button Content="Saiba mais" Click="DriverSite"/>
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Text="Ative a leitura de temperatura e do cooler" Style="{StaticResource H2}"/>
+            <TextBlock Style="{StaticResource Sub}" Text="O Windows exige um driver para ler esses sensores. O MuniTools já traz o PawnIO (gratuito, código aberto e assinado digitalmente). É um clique e leva poucos segundos."/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <!-- Primeiro uso -->
+      <Border x:Name="BoostBanner" Style="{StaticResource Card}" Background="#1E2F4D">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="OpenBoost" VerticalAlignment="Center" Padding="20,9">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE945;" Style="{StaticResource Icon}" Foreground="White" Margin="0,0,8,0"/><TextBlock Text="Acelerar agora"/></StackPanel>
+          </Button>
+          <TextBlock DockPanel.Dock="Left" Text="&#xE945;" Style="{StaticResource Icon}" FontSize="22" Foreground="{StaticResource Accent}" Margin="4,0,16,0"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Primeira vez aqui? Deixe o PC mais rápido em 1 clique" Style="{StaticResource H2}"/>
+            <TextBlock Text="Limpa arquivos inúteis, aplica ajustes seguros e remove apps desnecessários. Cria um ponto de restauração antes." Style="{StaticResource Sub}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <!-- Saúde -->
+      <Border Style="{StaticResource Card}" Padding="22">
+        <DockPanel>
+          <Grid DockPanel.Dock="Left" Width="64" Height="64" Margin="0,0,20,0" VerticalAlignment="Top">
+            <Ellipse Fill="{Binding HealthBrush}" Opacity="0.18"/>
+            <TextBlock Text="{Binding HealthGlyph}" Style="{StaticResource Icon}" FontSize="28" HorizontalAlignment="Center" Foreground="{Binding HealthBrush}"/>
+          </Grid>
+          <StackPanel>
+            <TextBlock Text="{Binding HealthTitle}" FontSize="22" FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding HealthSubtitle}" Style="{StaticResource Sub}" FontSize="13.5" Margin="0,2,0,6"/>
+            <ItemsControl ItemsSource="{Binding Issues}">
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <StackPanel Orientation="Horizontal" Margin="0,3">
+                  <Ellipse Width="8" Height="8" Fill="{Binding Brush}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                  <TextBlock Text="{Binding Text}"/>
+                </StackPanel>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <local:Loading Text="Lendo sensores..." Visibility="{Binding NotReady, Converter={StaticResource B2V}}" Margin="0,10,0,20"/>
+      <!-- Cartões -->
+      <UniformGrid Columns="2">
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <DockPanel>
+              <TextBlock Text="&#xE950;" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,10,0"/>
+              <TextBlock Text="Processador" Style="{StaticResource H2}"/>
+            </DockPanel>
+            <TextBlock Text="{Binding CpuName}" Style="{StaticResource Sub}"/>
+            <DockPanel>
+              <Viewbox DockPanel.Dock="Right" Width="200" Height="44" Stretch="Fill" VerticalAlignment="Bottom" ToolTip="Temperatura no último minuto">
+                <Canvas Width="200" Height="40"><Polyline Points="{Binding CpuHistory}" Stroke="{StaticResource Accent}" StrokeThickness="2"/></Canvas>
+              </Viewbox>
+              <TextBlock Text="{Binding CpuTempText}" Style="{StaticResource Big}" Foreground="{Binding CpuBrush}"/>
+            </DockPanel>
+            <ProgressBar Value="{Binding CpuLoad}" Margin="0,6,0,6"/>
+            <TextBlock Text="{Binding CpuLine}" Style="{StaticResource Sub}"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <DockPanel>
+              <TextBlock Text="&#xE9CA;" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,10,0"/>
+              <TextBlock Text="Cooler do processador" Style="{StaticResource H2}"/>
+            </DockPanel>
+            <TextBlock Text="Ventoinha que resfria a CPU" Style="{StaticResource Sub}"/>
+            <TextBlock Text="{Binding FanText}" Style="{StaticResource Big}" Foreground="{Binding FanBrush}"/>
+            <TextBlock Text="{Binding FanLine}" Margin="0,6,0,0"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <DockPanel>
+              <TextBlock Text="&#xEEA0;" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,10,0"/>
+              <TextBlock Text="Memória RAM" Style="{StaticResource H2}"/>
+            </DockPanel>
+            <TextBlock Text="Quanto dos programas abertos cabe na memória" Style="{StaticResource Sub}"/>
+            <TextBlock Text="{Binding RamText}" Style="{StaticResource Big}"/>
+            <ProgressBar Value="{Binding RamPct}" Margin="0,6,0,6" Foreground="{StaticResource Good}"/>
+            <TextBlock Text="{Binding RamLine}" Style="{StaticResource Sub}"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <DockPanel>
+              <TextBlock Text="&#xEDA2;" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,10,0"/>
+              <TextBlock Text="Disco do sistema" Style="{StaticResource H2}"/>
+            </DockPanel>
+            <TextBlock Text="Espaço onde o Windows está instalado" Style="{StaticResource Sub}"/>
+            <TextBlock Text="{Binding DiskFreeText}" Style="{StaticResource Big}"/>
+            <ProgressBar Value="{Binding DiskPct}" Margin="0,6,0,6" Foreground="{StaticResource Warn}"/>
+            <TextBlock Text="{Binding DiskLine}" Style="{StaticResource Sub}"/>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+
+      <!-- Ações rápidas -->
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <TextBlock Text="O que você quer fazer?" Style="{StaticResource H2}" Margin="0,0,0,12"/>
+          <WrapPanel ItemWidth="236">
+            <Button Style="{StaticResource Primary}" Click="QuickClean" Margin="0,0,10,10" HorizontalAlignment="Stretch">
+              <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" Foreground="White" Margin="0,0,8,0"/><TextBlock Text="Liberar espaço" Foreground="White"/></StackPanel>
+            </Button>
+            <Button Click="QuickDisk" Margin="0,0,10,10" HorizontalAlignment="Stretch">
+              <StackPanel Orientation="Horizontal"><TextBlock Text="&#xEDA2;" Style="{StaticResource Icon}" Margin="0,0,8,0"/><TextBlock Text="Ver o que ocupa o disco"/></StackPanel>
+            </Button>
+            <Button Click="QuickTweaks" Margin="0,0,10,10" HorizontalAlignment="Stretch">
+              <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE713;" Style="{StaticResource Icon}" Margin="0,0,8,0"/><TextBlock Text="Deixar o Windows mais leve"/></StackPanel>
+            </Button>
+            <Button Click="QuickSecurity" Margin="0,0,10,10" HorizontalAlignment="Stretch">
+              <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE83D;" Style="{StaticResource Icon}" Margin="0,0,8,0"/><TextBlock Text="Verificar segurança"/></StackPanel>
+            </Button>
+            <Button Click="QuickUpdates" Margin="0,0,10,10" HorizontalAlignment="Stretch">
+              <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE895;" Style="{StaticResource Icon}" Margin="0,0,8,0"/><TextBlock Text="Procurar atualizações"/></StackPanel>
+            </Button>
+            <Button Click="QuickStartup" Margin="0,0,10,10" HorizontalAlignment="Stretch">
+              <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE7E8;" Style="{StaticResource Icon}" Margin="0,0,8,0"/><TextBlock Text="Ligar mais rápido"/></StackPanel>
+            </Button>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

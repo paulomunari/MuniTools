@@ -1,0 +1,48 @@
+<UserControl x:Class="MuniTools.Pages.SysInfoPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MuniTools">
+  <ScrollViewer>
+    <StackPanel Margin="32,28,20,28" MaxWidth="1320" HorizontalAlignment="Stretch">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Click="Copy" VerticalAlignment="Top">
+          <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE8C8;" Style="{StaticResource Icon}" Margin="0,0,8,0"/><TextBlock x:Name="CopyText" Text="Copiar ficha completa"/></StackPanel>
+        </Button>
+        <StackPanel>
+          <TextBlock Text="Meu PC" Style="{StaticResource H1}"/>
+          <TextBlock Text="A ficha técnica do seu computador. Útil para saber o que dá para melhorar ou para mandar ao suporte." Style="{StaticResource Sub}" Margin="0,0,0,18"/>
+        </StackPanel>
+      </DockPanel>
+      <local:Loading x:Name="Busy" Text="Lendo informações do hardware..."/>
+      <ItemsControl x:Name="List">
+        <ItemsControl.ItemTemplate><DataTemplate>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel>
+                <Grid DockPanel.Dock="Left" Width="40" Height="40" Margin="0,0,16,0">
+                  <Ellipse Fill="{StaticResource Accent}" Opacity="0.16"/>
+                  <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="17" HorizontalAlignment="Center" Foreground="{StaticResource Accent}"/>
+                </Grid>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Title}" Style="{StaticResource Sub}"/>
+                  <TextBlock Text="{Binding Summary}" Style="{StaticResource H2}"/>
+                </StackPanel>
+              </DockPanel>
+              <Expander Header="Detalhes" Margin="56,6,0,0">
+                <ItemsControl ItemsSource="{Binding Rows}" Margin="0,8,0,0">
+                  <ItemsControl.ItemTemplate><DataTemplate>
+                    <Grid Margin="0,3">
+                      <Grid.ColumnDefinitions><ColumnDefinition Width="200"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding Key}" Style="{StaticResource Sub}" FontSize="13"/>
+                      <TextBlock Grid.Column="1" Text="{Binding Value}"/>
+                    </Grid>
+                  </DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Expander>
+            </StackPanel>
+          </Border>
+        </DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

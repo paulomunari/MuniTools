@@ -1,0 +1,85 @@
+<UserControl x:Class="MuniTools.Pages.NetPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer>
+    <StackPanel Margin="32,28,20,28" MaxWidth="1320" HorizontalAlignment="Stretch">
+      <TextBlock Text="Rede e internet" Style="{StaticResource H1}"/>
+      <TextBlock Text="Teste sua conexão, deixe a navegação mais rápida trocando o DNS e resolva problemas de internet." Style="{StaticResource Sub}" Margin="0,0,0,18"/>
+
+      <UniformGrid Columns="2">
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <DockPanel><TextBlock Text="&#xEC4A;" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,10,0"/><TextBlock Text="Velocidade da internet" Style="{StaticResource H2}"/></DockPanel>
+            <UniformGrid Columns="2" Margin="0,6,0,0">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE896;" Style="{StaticResource Icon}" Foreground="{StaticResource SubFg}" FontSize="12" Margin="0,0,6,0"/><TextBlock Text="Download" Style="{StaticResource Sub}"/></StackPanel>
+                <TextBlock x:Name="SpeedText" Text="—" Style="{StaticResource Big}"/>
+              </StackPanel>
+              <StackPanel>
+                <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE898;" Style="{StaticResource Icon}" Foreground="{StaticResource SubFg}" FontSize="12" Margin="0,0,6,0"/><TextBlock Text="Upload" Style="{StaticResource Sub}"/></StackPanel>
+                <TextBlock x:Name="UpText" Text="—" Style="{StaticResource Big}"/>
+              </StackPanel>
+            </UniformGrid>
+            <TextBlock x:Name="SpeedSub" Text="Usa várias conexões ao servidor de testes da Cloudflare (cerca de 20 s)." Style="{StaticResource Sub}"/>
+            <Button x:Name="SpeedBtn" Content="Testar velocidade" Style="{StaticResource Primary}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="Speed"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <DockPanel><TextBlock Text="&#xE839;" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,10,0"/><TextBlock Text="Tempo de resposta (ping)" Style="{StaticResource H2}"/></DockPanel>
+            <ItemsControl x:Name="Pings" Margin="0,10,0,0">
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <Grid Margin="0,3">
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Name}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Text}" FontWeight="SemiBold"/>
+                  <TextBlock Grid.Column="2" Text="{Binding Verdict}" Style="{StaticResource Sub}" TextAlignment="Right"/>
+                </Grid>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button x:Name="PingBtn" Content="Testar ping" HorizontalAlignment="Left" Margin="0,12,0,0" Click="Ping"/>
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <DockPanel><TextBlock Text="&#xE774;" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,10,0"/><TextBlock Text="Servidor DNS" Style="{StaticResource H2}"/></DockPanel>
+          <TextBlock Text="O DNS traduz nomes de sites em endereços. Um DNS rápido abre páginas mais rápido e pode bloquear sites perigosos." Style="{StaticResource Sub}" Margin="0,2,0,10"/>
+          <ItemsControl x:Name="Adapters">
+            <ItemsControl.ItemTemplate><DataTemplate>
+              <Border Background="{StaticResource Bg}" CornerRadius="8" Padding="14,10" Margin="0,0,0,8">
+                <DockPanel>
+                  <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button Content="Cloudflare (rápido)" Tag="{Binding}" Click="DnsCloudflare"/>
+                    <Button Content="Google" Tag="{Binding}" Click="DnsGoogle"/>
+                    <Button Content="Bloquear perigosos" Tag="{Binding}" Click="DnsSafe" ToolTip="Cloudflare 1.1.1.2: bloqueia sites de vírus e golpes"/>
+                    <Button Content="Automático" Tag="{Binding}" Click="DnsAuto"/>
+                  </WrapPanel>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Dns, StringFormat=DNS atual: {0}}" Style="{StaticResource Sub}"/>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+            </DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}">
+        <StackPanel>
+          <DockPanel><TextBlock Text="&#xE90F;" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,10,0"/><TextBlock Text="Internet com problema?" Style="{StaticResource H2}"/></DockPanel>
+          <TextBlock Text="Comece pelo reparo rápido. Se não resolver, use o completo (precisa reiniciar)." Style="{StaticResource Sub}" Margin="0,2,0,12"/>
+          <WrapPanel>
+            <Button Content="Reparo rápido (limpar DNS)" Style="{StaticResource Primary}" Click="QuickFix"/>
+            <Button Content="Reparo completo" Click="FullFix"/>
+          </WrapPanel>
+          <Expander Header="O que cada reparo faz (técnico)">
+            <TextBlock Style="{StaticResource Sub}" FontFamily="Consolas" Margin="0,6,0,0" Text="Rápido:   ipconfig /flushdns&#10;Completo: ipconfig /flushdns  +  netsh winsock reset  +  netsh int ip reset"/>
+          </Expander>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

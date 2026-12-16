@@ -1,0 +1,120 @@
+<UserControl x:Class="MuniTools.Pages.DiskPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MuniTools">
+  <ScrollViewer>
+    <StackPanel Margin="32,28,20,28" MaxWidth="1320" HorizontalAlignment="Stretch">
+      <TextBlock Text="Espaço em disco" Style="{StaticResource H1}"/>
+      <TextBlock Text="Descubra o que está ocupando espaço. Clique numa pasta para entrar nela." Style="{StaticResource Sub}" Margin="0,0,0,18"/>
+
+      <ItemsControl x:Name="Drives">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate><DataTemplate>
+          <Border Style="{StaticResource Card}" Width="290">
+            <StackPanel>
+              <DockPanel>
+                <TextBlock Text="&#xEDA2;" Style="{StaticResource Icon}" FontSize="20" Margin="0,0,10,0"/>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource H2}"/>
+              </DockPanel>
+              <ProgressBar Value="{Binding Pct}" Margin="0,12,0,6"/>
+              <TextBlock Text="{Binding Line}" Style="{StaticResource Sub}"/>
+              <Button Content="Analisar" Style="{StaticResource Primary}" HorizontalAlignment="Left" Margin="0,12,0,0" Tag="{Binding Path}" Click="ScanDrive"/>
+            </StackPanel>
+          </Border>
+        </DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Button Content="Analisar uma pasta específica..." HorizontalAlignment="Left" Click="ScanFolder" Margin="0,0,0,12"/>
+
+      <Border x:Name="Progress" Style="{StaticResource Card}" Visibility="Collapsed">
+        <StackPanel>
+          <TextBlock x:Name="ProgressText" Text="Analisando..." Style="{StaticResource H2}"/>
+          <ProgressBar IsIndeterminate="True" Margin="0,10,0,0" Height="4"/>
+        </StackPanel>
+      </Border>
+
+      <StackPanel x:Name="Result" Visibility="Collapsed">
+        <Border Style="{StaticResource Card}" x:Name="TipsCard">
+          <StackPanel>
+            <DockPanel><TextBlock Text="&#xE82F;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource Warn}" Margin="0,0,10,0"/>
+              <TextBlock Text="Sugestões para liberar espaço" Style="{StaticResource H2}"/></DockPanel>
+            <ItemsControl x:Name="Tips" Margin="0,8,0,0">
+              <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding StringFormat=•  {0}}" Margin="0,3"/></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,10">
+              <Button x:Name="BackBtn" DockPanel.Dock="Left" Click="Back" Margin="0,0,12,0" Padding="10,6" ToolTip="Voltar">
+                <TextBlock Text="&#xE72B;" Style="{StaticResource Icon}"/>
+              </Button>
+              <Button DockPanel.Dock="Right" Content="Abrir no Explorer" Click="OpenCurrent"/>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="CurTitle" Style="{StaticResource H2}"/>
+                <TextBlock x:Name="CurInfo" Style="{StaticResource Sub}"/>
+              </StackPanel>
+            </DockPanel>
+            <ItemsControl x:Name="Rows">
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <Border x:Name="row" Background="Transparent" CornerRadius="6" Padding="10,7" Cursor="Hand" MouseLeftButtonUp="RowClick" Tag="{Binding}">
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="60"/><ColumnDefinition Width="36"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" Foreground="{Binding Brush}"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center" ToolTip="{Binding Path}"/>
+                    <ProgressBar Grid.Column="2" Value="{Binding Pct}" Foreground="{Binding Brush}" Margin="12,0" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="3" Text="{Binding SizeText}" TextAlignment="Right" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="4" Text="{Binding PctText}" TextAlignment="Right" Style="{StaticResource Sub}" VerticalAlignment="Center"/>
+                    <Button Grid.Column="5" Style="{StaticResource Ghost}" Click="OpenRow" Tag="{Binding}" ToolTip="Mostrar no Explorer">
+                      <TextBlock Text="&#xE8DA;" Style="{StaticResource Icon}" FontSize="13"/>
+                    </Button>
+                  </Grid>
+                </Border>
+                <DataTemplate.Triggers>
+                  <Trigger SourceName="row" Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="{StaticResource CardHover}"/></Trigger>
+                </DataTemplate.Triggers>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+          <Expander Header="Mapa visual (clique entra na pasta, botão direito volta)" IsExpanded="True" Margin="0">
+            <local:Treemap x:Name="Map" Height="380" Margin="0,10,0,0"/>
+          </Expander>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+          <Expander Header="Maiores arquivos" Margin="0">
+            <ItemsControl x:Name="BigFiles" Margin="0,8,0,0">
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <Grid Margin="0,3">
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="100"/><ColumnDefinition Width="40"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Path}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                  <TextBlock Grid.Column="1" Text="{Binding SizeText}" TextAlignment="Right" FontWeight="SemiBold"/>
+                  <Button Grid.Column="2" Style="{StaticResource Ghost}" Click="OpenRow" Tag="{Binding}"><TextBlock Text="&#xE8DA;" Style="{StaticResource Icon}" FontSize="13"/></Button>
+                </Grid>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Expander>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+          <Expander Header="Espaço por tipo de arquivo (avançado)" Margin="0">
+            <ItemsControl x:Name="Exts" Margin="0,8,0,0">
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <Grid Margin="0,2">
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="140"/><ColumnDefinition/><ColumnDefinition Width="100"/><ColumnDefinition Width="110"/></Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Ext}"/>
+                  <ProgressBar Grid.Column="1" Value="{Binding Pct}" Margin="10,0" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="2" Text="{Binding SizeText}" TextAlignment="Right" FontWeight="SemiBold"/>
+                  <TextBlock Grid.Column="3" Text="{Binding CountText}" TextAlignment="Right" Style="{StaticResource Sub}"/>
+                </Grid>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Expander>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

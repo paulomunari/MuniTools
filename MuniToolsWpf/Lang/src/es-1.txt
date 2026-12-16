@@ -1,0 +1,546 @@
+0	Detalles técnicos
+1	Algo salió mal
+2	ERROR:
+3	Ejecutando... esto puede tardar unos minutos.
+4	No se pudo
+5	No se pudo actualizar
+9	Desinstalar: {0}\nCarpeta: {1}\nRegistro: {2}\{3}
+10	dd/MM/yyyy
+23	Archivos que ya eliminaste.
+24	Archivos temporales
+25	Actualizaciones de Windows ya instaladas
+29	Caché HTTP de NuGet
+30	Caché de juegos y video (shaders)
+31	Caché de páginas. Las contraseñas y el historial se mantienen.
+32	Caché de páginas. NO pierdes contraseñas, historial ni sesiones.
+33	Caché de npm
+34	Caché de pip
+37	Descargas antiguas de Windows Update. Windows las vuelve a descargar si hace falta.
+38	Descargas de NuGet (no toca los paquetes instalados).
+42	Papelera de reciclaje
+43	Papelera de todas las unidades
+44	Registros de Windows
+49	Miniaturas de imágenes
+52	Navegadores (ciérralos antes)
+54	Paquetes de Node descargados. Se descargan de nuevo cuando hagan falta.
+55	Paquetes de Python descargados.
+57	Programador (avanzado)
+58	Vistas previas de fotos en el Explorador. Se vuelven a crear solas.
+59	Se vuelve a crear la próxima vez que abras el juego.
+60	Registros de instalación antiguos.
+61	Registros de bloqueos antiguos.
+62	Informes de errores
+64	Sistema
+65	Restos que dejan los programas. Es seguro eliminarlos.
+68	Abrir BitLocker
+69	Acceso remoto (RDP)
+70	Adaptador de red Gigabit
+71	Antes de optimizar con MuniTools
+72	Antivirus
+73	Actualizadas hoy.
+74	Videollamadas
+75	El tiempo
+77	Control de cuentas de usuario (UAC)
+78	Cifrado del disco (BitLocker)
+79	Cámara
+80	Definiciones de virus
+81	Desactivado. Recomendado en portátiles, que pueden perderse o ser robados.
+86	Grabadora de sonidos
+87	Arranque seguro (Secure Boot)
+88	Programa de ejemplo instalado
+89	Activado y pidiendo confirmación.
+90	Activado en todas las redes.
+91	Mapas
+92	Microsoft Defender está activo y protegiendo el PC.
+93	Navegador
+94	Protocolo antiguo para compartir archivos (SMBv1)
+95	Servicio de Windows
+96	Tu router
+97	Sincronización en la nube
+98	Usuario
+100	(sin extensión)
+101	Archivo de hibernación ({0}): desactivar la hibernación en Optimizar libera este espacio.
+102	Disco de Docker con {0}: en Docker Desktop usa "Clean / Purge data" o ejecuta 'docker system prune -a'.
+103	Disco virtual {0} ({1}): si es de WSL, ejecuta 'wsl --shutdown' y compáctalo con Optimize-VHD.
+104	Tu carpeta Descargas tiene {0}. Vale la pena revisarla.
+106	{0} ({1}) en {2}: instalador o archivo comprimido, quizá ya no lo necesites.
+107	{0} archivos más pequeños
+108	Comparando el inicio de los archivos...
+109	Confirmando contenido idéntico...
+110	Listando archivos...
+111	Ver {0} copia(s) más
+112	dd/MM/yyyy HH:mm
+113	{0} copias  •  {1} cada una  •  {2} desperdiciados
+118	Error al posicionar:
+119	Error de lectura:
+120	MFT no válida.
+121	Raíz no encontrada.
+122	Sin acceso al volumen (requiere administrador).
+123	El volumen no es NTFS.
+124	Bueno
+125	Falló
+126	Lento
+127	sin respuesta
+128	Excelente
+129	•  {0}/{1} perdidos
+130	La protección en tiempo real está DESACTIVADA. Tu PC está vulnerable.
+131	Abrir Seguridad de Windows
+132	Abrir la configuración del UAC
+133	Antivirus (Microsoft Defender)
+134	Actualizar ahora
+136	Desactivado o no compatible. Se puede activar en la BIOS (modo UEFI).
+137	Desactivado en la red: {0}.
+138	Desactivado: Windows no avisa sobre programas sospechosos.
+139	Desactivado: los programas pueden cambiar el sistema sin pedir permiso.
+140	Desactivar SMBv1
+141	Desactivar el acceso remoto
+143	Dominio
+144	Filtro de descargas peligrosas (SmartScreen)
+145	Activado. Protege contra virus que atacan el arranque.
+146	Activado, pero no pide confirmación.
+147	Activado. Lo usó el virus WannaCry. Se recomienda desactivarlo.
+148	Activado. Windows pide permiso antes de cambios importantes.
+149	Activado: otras personas pueden intentar acceder a tu PC por la red. Desactívalo si no lo usas.
+150	Activar el firewall
+151	No hay análisis registrados.
+152	No se pudo leer el estado del antivirus.
+154	Privada
+155	Protección en tiempo real activada.
+156	Pública
+158	Salud del SSD
+160	Solo queda {0}% de vida. Haz una copia de seguridad de tus archivos.
+161	Definiciones del antivirus
+162	Análisis de virus
+163	Análisis rápido
+167	{0} está activo y protegiendo el PC.
+168	{0}% de vida útil restante. Todo bien.
+169	Última actualización hace {0} día(s).
+170	Último análisis hoy.
+171	Último análisis hace {0} día(s).
+176	3,50 GHz
+177	39 °C   •   6% de uso
+178	4,18 GHz
+179	4,21 GHz
+180	4,44 GHz
+181	44 °C   •   18% de uso
+182	573,2 GB libres
+183	7,5 GB usados de 16,0 GB
+187	Algunos puntos a revisar
+190	CPU {0}   •   Ventilador {1}
+191	Consumo de energía
+192	Contadores
+193	Control de ventiladores
+195	Datos
+196	Disco al {0}% de uso.
+197	Disco casi lleno ({0}% usado). Usa Limpieza o Espacio en disco.
+199	Frecuencias
+201	Caja #1
+202	Girando despacio
+203	Girando con normalidad
+204	Leyendo sensores...
+206	Memoria
+207	Memoria 16 GB DDR4
+208	Memoria casi llena ({0}%). Cierra algunos programas.
+210	No se pudieron leer los sensores
+211	Nivel
+212	Núcleo 1
+213	Núcleo 2
+214	Núcleo de la GPU
+215	Núcleos (Tctl/Tdie)
+216	El ventilador del procesador está DETENIDO.
+217	¡DETENIDO! Revisa el ventilador
+219	Paquete
+220	La placa no informa ventiladores
+221	Placa base B550M
+222	Procesador
+223	Procesador templado: {0} °C.
+224	Procesador caliente: {0} °C. Revisa el ventilador y la pasta térmica.
+225	SSD NVMe 1 TB
+226	El SSD solo tiene {0}% de vida útil. Haz una copia de seguridad.
+227	Seguridad: {0} — {1}
+228	Sin lectura: falta el controlador de sensores
+229	Tu PC necesita atención
+232	Temperatura
+233	Temperatura de la CPU y ventiladores sin lectura: instala el controlador de sensores (botón de arriba).
+234	Temperaturas
+235	Temperaturas, ventilador, memoria y disco están normales.
+236	Voltajes
+238	Todo bien con tu PC
+240	Uso
+241	Uso {0}%
+242	Uso {0}%   •   4,21 GHz   •   {1} W
+244	Velocidad
+245	Ventilador de la CPU no identificado
+246	Ventiladores
+247	Vida útil restante
+249	Gráficos: 39 °C, 6% de uso
+250	Gráficos: {0} °C, {1}% de uso
+253	de 931,5 GB en C:   •   SSD con 96% de vida   •   36 °C
+254	{0} GB usados de {1} GB
+257	{0} elemento(s) para revisar:
+258	{0} libres
+259	{0}% de uso
+260	•   SSD con {0}% de vida
+265	Desactivar "{0}" puede hacer que Windows deje de funcionar bien. ¿Estás seguro?
+266	Desactivar de todos modos
+271	Iniciando
+274	Nombre interno: {0}\nEjecutable: {1}
+275	No se pudo cambiar
+276	No se inició
+277	No se detuvo
+278	Detenido
+279	Deteniendo
+281	Siguiente:
+282	Raíz
+283	En ejecución
+286	Sin descripción.
+287	Servicio importante de Windows
+290	Tarea: {0}\nEjecuta: {1}
+291	Terceros
+296	Última:
+297	Arquitectura
+298	Atención
+301	Defectuoso
+302	Fecha de la BIOS
+303	Desconocido
+304	Consejo
+305	Discos y salud
+307	Fabricante
+308	Ficha técnica — generada por MuniTools
+309	Frecuencia base
+310	IP {0}  •  MAC {1}
+311	Instalado el
+312	Encendido hace
+314	Memoria RAM
+315	Modelo
+316	Nombre del PC
+317	Núcleos / hilos
+318	Módulo {0}
+319	Tarjeta gráfica
+320	Placa base
+322	Red
+323	Revisión
+324	Saludable
+325	Quedan {0} ranura(s) libre(s) para ampliar la memoria.
+326	Zócalo
+327	Pantalla
+329	Versión
+330	Vida útil del SSD
+331	de {0} ranuras
+333	{0} (compilación {1})
+335	{0} día(s) y {1} h
+336	{0} en {1} módulo(s)
+337	{0} h {1} min
+338	{0}% restante
+345	La lista de bloqueo llegó incompleta. Inténtalo de nuevo más tarde.
+347	Bloc de notas
+348	Calculadora
+349	Clipchamp (editor de video)
+350	Comprimidos
+351	Compras de la Store
+352	Configuración de Windows
+356	Desactivado manualmente.
+358	Sugerencias
+359	Dispositivo desconocido
+360	Documentos
+361	Controlador dañado o ausente.
+363	Correo y Calendario
+364	Recortes
+365	Películas y TV
+366	Fotos
+368	Centro de opiniones
+370	Imágenes
+371	Instalador de aplicación (winget)
+372	Instaladores
+374	Ubicación
+377	Micrófono
+385	Música
+386	Notas rápidas
+387	Noticias
+388	No puede iniciar. Normalmente el controlador es incorrecto o está dañado.
+389	No se detectó correctamente.
+390	Windows detuvo el dispositivo porque informó de un problema.
+391	El controlador no se cargó.
+392	Obtener ayuda
+393	Outlook (nuevo)
+394	Otros
+395	Solitario
+397	Búsqueda de Bing
+398	Contactos
+400	Problema código {0}.
+401	Realidad mixta
+404	Reloj
+408	Sin controlador instalado.
+414	Teams (personal)
+419	Enlace Móvil
+420	Visor 3D
+421	Videos
+425	Xbox (antiguo)
+428	Xbox voz a texto
+429	Xbox interfaz
+430	Xbox inicio de sesión
+443	{0}  liberados {1}
+444	{0} procesos
+445	Apariencia y uso
+446	Las apps de Microsoft Store no se quedan ejecutándose ocultas.
+447	Las apps no usan tu perfil para mostrar anuncios.
+448	El clic derecho muestra todas las opciones directamente, sin "Mostrar más opciones".
+450	Rendimiento
+451	Desactivar Copilot
+452	Desactivar el ID de publicidad
+453	Desactivar la grabación de juegos en segundo plano
+454	Desactivar la hibernación
+455	Desactivar la indexación de búsqueda
+456	Desactivar la telemetría
+459	Impedir apps de la Store en segundo plano
+460	Libera algunos GB (hiberfil.sys). Desactiva el inicio rápido.
+461	Menos uso del disco. La búsqueda de archivos se vuelve más lenta.
+462	Menú contextual clásico (Win 11)
+463	Modo de energía: Alto rendimiento
+464	Muestra carpetas ocultas como AppData.
+465	Mostrar archivos ocultos
+466	Mostrar extensiones de archivo
+468	No se pudo:
+469	Game DVR graba todo el tiempo y roba FPS.
+470	Windows deja de enviar datos de uso a Microsoft.
+471	Búsqueda del Inicio solo en el PC
+472	Procesador más rápido, pero se calienta más y gasta más energía.
+473	Quita el asistente Copilot de Windows.
+475	Servicio {0} → Desactivado
+476	Quita la publicidad del menú Inicio, las sugerencias y las apps que se instalan solas.
+478	Solo para ti
+479	Quita Bing de la búsqueda. Se vuelve más rápida.
+480	Quitar anuncios y sugerencias de Windows
+481	Todos los usuarios
+482	Todos los usuarios (32 bits)
+483	Ves si es .pdf, .exe, etc. Ayuda a evitar virus disfrazados.
+489	Descargando actualización...
+490	Haz clic en Aceptar para instalar.
+491	Después
+492	Descarga completada
+494	Nueva versión {0} disponible
+495	La descarga llegó incompleta. Inténtalo de nuevo.
+496	Tienes la {0}. La actualización tarda menos de un minuto y conserva tu configuración.{1}
+499	{0}. MuniTools se cerrará y se abrirá de nuevo solo.
+500	(código 0x{0})
+501	Apunta
+502	Apunta a un servidor propio (WSUS): {0}
+503	Actualización automática desactivada por directiva
+504	Descargando: {0}
+505	Controlador del fabricante vía Windows Update
+506	Falló:
+507	Instalado
+508	Instalando: {0}
+510	No se encontró el servidor de actualizaciones (revisa proxy/DNS).
+511	Windows Update se interrumpió. Inténtalo de nuevo.
+512	El servicio Windows Update está desactivado.
+513	Una directiva bloquea el acceso a Windows Update
+514	Programa
+516	Sin conexión con los servidores de Microsoft (internet, proxy, fecha/hora incorrecta o bloqueo de DNS/hosts).
+517	El servicio {0} está desactivado
+519	Usa un servidor WSUS
+526	Cancelar
+533	Sí
+535	Acelerar (1 clic)
+536	Apps de Windows
+537	Archivos
+538	Actualizaciones
+539	Automatización
+540	Ventilador
+541	Cuida tu PC
+542	RENDIMIENTO Y ESPACIO
+543	Desinstalar
+544	Duplicados
+545	Energía y batería
+546	Espacio en disco
+547	Inicio de Windows
+548	Inicio
+549	Limpieza
+550	Mi PC
+552	Optimizar
+553	PROTECCIÓN
+554	Privacidad
+555	Procesos
+556	Red e internet
+557	Reparar y copia de seguridad
+558	Seguridad
+559	Sensores
+560	Servicios y tareas
+561	Acerca de y actualizaciones
+562	Prueba de estrés
+565	Abrir MuniTools
+567	Está aquí junto al reloj. Haz clic derecho para salir.
+568	MuniTools sigue ejecutándose
+569	MuniTools — atención
+570	Contraer o expandir
+571	Salir
+585	: dudas, sugerencias y licencia comercial
+586	Abrir página
+587	Abrir sitio
+588	Todavía no ha buscado.
+589	Descarga siempre desde los canales oficiales.
+590	Contacto
+591	Copyright © 2026 Paulo Munari. Uso personal y no comercial permitido (PolyForm Noncommercial 1.0.0). Para uso comercial, escribe a contato@paulomunari.com.br.
+592	Código fuente, versiones anteriores y reporte de problemas
+593	Descargas y enlaces
+594	Enviar correo
+595	Gratis para uso personal.
+596	Licencia
+597	No se pudo comprobar:
+598	MuniTools descarga la nueva versión desde GitHub y la instala encima, conservando tu configuración.
+599	Buscar actualización
+600	Buscar automáticamente al abrir
+601	Página de MuniTools
+602	Reportar un problema
+603	Sitio oficial
+604	Acerca de
+605	Una vez al día. Siempre pregunta antes de instalar.
+606	Usa LibreHardwareMonitor (MPL 2.0) para leer los sensores y el controlador PawnIO.
+607	Ver licencia
+608	Versión {0}   •   Cuida tu PC
+609	Versión {0} disponible.
+610	Versión, actualizaciones y dónde descargar MuniTools.
+611	Versiones
+612	Tienes la versión más reciente ({0}).
+613	Tienes la versión más reciente.
+614	paulomunari.com.br/MuniTools: pantallas, funciones y descarga
+615	paulomunari.com.br: descarga gratuita, novedades y otros proyectos
+616	Última comprobación: {0}.
+617	Tu red de seguridad: si algo no sale bien, puedes volver atrás.
+618	Acelerar ahora
+619	Acelerar mi PC
+620	Aplicar ajustes recomendados
+621	Listo
+622	Cuenta cuántos programas se abren junto con Windows. No desactiva nada por sí solo.
+623	Crear punto de restauración
+624	Desactiva anuncios, sugerencias y rastreo de Windows y acelera los menús. Todo se puede deshacer en la pantalla Optimizar.
+625	Hace en un clic lo que más ralentiza el PC, solo con ajustes seguros. Antes de todo se crea un punto de restauración para que puedas volver atrás.
+626	Ya estaban aplicados.
+627	Tarda de 2 a 5 minutos. Puedes seguir usando el PC mientras tanto.
+628	Limpiar archivos inútiles
+629	No se encontró ninguno.
+630	Noticias, El tiempo, Clipchamp, Solitario y otras que vienen con Windows. Se pueden reinstalar desde la Store.
+631	No se pudo leer.
+632	Windows no lo creó (puede que ya exista uno de hoy).
+633	Lo que se va a hacer
+634	¡Listo! Reinicia el PC para que todos los ajustes surtan efecto.
+635	¿Quieres más? Luego ejecuta la Prueba de estrés para revisar la refrigeración y mira Espacio en disco para ver qué ocupa tu SSD.
+636	Quitar apps innecesarias
+637	Temporales, Papelera, cachés de navegadores y restos de Windows Update.
+638	Revisar programas de inicio
+639	{0} ajuste(s) aplicado(s).
+640	{0} de {1} eliminado(s).
+641	{0} liberados.
+642	{0} programa(s): todo bien.
+643	{0} programas se inician con Windows. Desactiva los que no uses en la pantalla Inicio de Windows.
+644	Analizar
+645	Elimina archivos innecesarios de forma segura. No toca nada personal (documentos, fotos, contraseñas).
+646	Haz clic en Analizar
+647	Limpiar ahora
+648	Dónde está (detalles)
+649	Primero vemos cuánto espacio se puede liberar. No se elimina nada sin tu confirmación.
+650	Cierra los navegadores antes. Estos archivos se eliminan directamente (no van a la Papelera). Tus documentos, fotos y contraseñas no se tocan.
+651	¿Liberar {0}?
+652	Limpiando:
+653	Marca lo que quieres limpiar y haz clic en Limpiar ahora.
+654	¡Listo! {0} liberados
+655	Todo limpio.
+656	Comprobando:
+657	{0} archivos estaban en uso y se conservaron (normal). Reinicia y limpia de nuevo para quitar el resto.
+658	{0} liberados
+659	Se pueden liberar {0}
+660	Abrir en el Explorador
+661	Analizar una carpeta específica...
+662	Descubre qué está ocupando espacio. Haz clic en una carpeta para entrar.
+663	Espacio por tipo de archivo (avanzado)
+664	Archivos más grandes
+665	Mapa visual (clic entra en la carpeta, clic derecho vuelve)
+666	Mostrar en el Explorador
+667	Sugerencias para liberar espacio
+668	Volver
+669	Analizando {0} ...  {1} elementos leídos  ({2} s)
+670	Disco local
+671	{0} archivos
+672	{0} en {1} archivos
+673	{0} libres de {1}
+674	•   analizado en {0} s ({1})
+675	+ Añadir carpeta
+676	Encuentra archivos con contenido exactamente igual (aunque tengan nombres distintos). Por defecto conserva la copia más antigua y envía las demás a la Papelera.
+677	Archivos duplicados
+678	Desmarcar todo
+679	Ignorar menores de
+680	Ignorar carpetas de programación
+681	Marcar todas las copias
+682	Mover marcados a la Papelera
+683	Dónde buscar
+684	Detener
+685	Buscar duplicados
+686	bin, obj, node_modules, .git, packages...: las generan herramientas de desarrollo y se recrean en cada compilación. Borrarlas a mano puede romper proyectos.
+687	Añade al menos una carpeta.
+688	Búsqueda interrumpida.
+691	En {0} grupo(s) marcaste todas las copias. Deja al menos una sin marcar en cada grupo.
+692	Libera {0}. Se conserva una copia de cada archivo. Se pueden recuperar desde la Papelera.
+693	Mover a la Papelera
+694	¿Mover {0} archivo(s) a la Papelera?
+696	No se encontraron archivos duplicados. 🎉
+698	Una copia tiene que quedar
+700	{0}  {1} archivos vistos
+701	{0} archivo(s) movido(s) a la Papelera.
+702	{0} grupo(s) de archivos iguales.
+703	{0} marcado(s)  •  libera {1}
+704	La carpeta Descargas ya está organizada (no hay archivos sueltos).
+705	Abrir carpeta
+706	Algunos fallaron
+707	Borrar de forma segura
+708	Borrar instaladores
+709	Borrar para siempre
+710	Aplicaciones instaladas
+711	Aplicaciones que vienen con Windows o de la Microsoft Store. Muchas nadie las usa y solo ocupan espacio o se ejecutan en segundo plano.
+712	Archivos .exe y .msi descargados hace más de 30 días. El programa ya está instalado; el instalador solo ocupa espacio.
+713	Archivos grandes y olvidados
+714	Archivos a destruir
+715	Deshacer la última organización
+716	Deshecho
+717	Destructor de archivos
+718	Destruir
+719	¿Destruir {0} archivo(s)? Esto NO se puede deshacer y no van a la Papelera.
+720	Destruidos
+721	Descargas organizadas
+722	En los SSD (como el tuyo), el propio disco puede guardar copias internas. La garantía es total en discos duros y memorias USB; en SSD, es la mejor protección posible sin cifrado.
+723	Encuentra lo que ocupa espacio sin que lo sepas, ordena la carpeta Descargas y borra archivos confidenciales para siempre.
+724	Elegir archivos...
+725	Escribe datos aleatorios sobre el archivo antes de borrarlo, para que los programas de recuperación no puedan traerlo de vuelta. No pasa por la Papelera.
+726	Esencial
+727	Grandes y antiguos
+728	Instaladores antiguos
+729	Esto tarda unos segundos por aplicación...
+730	Listando aplicaciones de Windows...
+731	Más grandes que
+732	Mostrar solo las recomendadas para quitar
+733	Mueve cada archivo a una subcarpeta según su tipo: Imágenes, Videos, Documentos, Instaladores... No se borra nada y se puede deshacer.
+734	Mover
+735	Mover los {0} a la Papelera ({1})
+736	¿Mover {0} archivo(s) ({1}) a la Papelera? Aún podrás recuperarlos desde allí.
+737	¿Mover {0} instalador(es) antiguo(s) a la Papelera?
+738	Nada que quitar
+739	No se encontró nada con estos filtros.
+740	Necesaria para Windows o para instalar otros programas.
+741	No se encontraron apps innecesarias. Windows ya está ligero.
+742	Ningún instalador antiguo.
+743	No hay apps recomendadas para quitar.
+744	Windows no permitió quitar "{0}".
+745	Revisando la carpeta Descargas...
+746	¿Dónde buscar archivos grandes?
+747	Organizar Descargas
+748	Organizar ahora
+749	Se puede quitar
+750	Buscando archivos grandes...
+751	Buscar
+752	Buscar en:
+753	Listo
+754	Omitir AppData (datos de programas)
+755	Reinstalar
+756	Quitando apps
+757	Quitar
+758	Quitar apps
+759	Quitar todas las recomendadas

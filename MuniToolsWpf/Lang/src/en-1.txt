@@ -1,0 +1,545 @@
+0	Technical details
+1	Something went wrong
+2	ERROR:
+3	Running... this may take a few minutes.
+4	Couldn't do it
+5	Couldn't update
+9	Uninstall: {0}\nFolder: {1}\nRegistry: {2}\{3}
+10	MM/dd/yyyy
+23	Files you've already deleted.
+24	Temporary files
+25	Installed Windows updates
+29	NuGet HTTP cache
+30	Game and video cache (shaders)
+31	Page cache. Passwords and history stay.
+32	Page cache. You do NOT lose passwords, history or logins.
+33	npm cache
+34	pip cache
+37	Old Windows Update downloads. Windows downloads them again if needed.
+38	NuGet downloads (installed packages are not touched).
+42	Recycle Bin
+43	Recycle Bin on all drives
+44	Windows logs
+49	Image thumbnails
+52	Browsers (close them first)
+54	Downloaded Node packages. Downloaded again when needed.
+55	Downloaded Python packages.
+57	Developer (advanced)
+58	Photo previews in Explorer. Rebuilt automatically.
+59	Rebuilt the next time you open the game.
+60	Old setup logs.
+61	Old crash logs.
+62	Error reports
+64	System
+65	Leftovers programs leave behind. Safe to delete.
+68	Open BitLocker
+69	Remote access (RDP)
+70	Gigabit network adapter
+71	Before optimizing with MuniTools
+72	Antivirus
+73	Updated today.
+74	Video calls
+75	Weather
+77	User Account Control (UAC)
+78	Disk encryption (BitLocker)
+79	Camera
+80	Virus definitions
+81	Off. Recommended on laptops, which can be lost or stolen.
+86	Sound Recorder
+87	Secure Boot
+88	Installed Sample App
+89	On and asking for confirmation.
+90	On for all networks.
+91	Maps
+92	Microsoft Defender is active and protecting your PC.
+93	Browser
+94	Old file sharing protocol (SMBv1)
+95	Windows service
+96	Your router
+97	Cloud sync
+98	User
+100	(no extension)
+101	Hibernation file ({0}): turning off hibernation in Optimize frees this space.
+102	Docker disk at {0}: in Docker Desktop use "Clean / Purge data" or run 'docker system prune -a'.
+103	Virtual disk {0} ({1}): if it belongs to WSL, run 'wsl --shutdown' and compact it with Optimize-VHD.
+104	Your Downloads folder has {0}. Worth a look.
+106	{0} ({1}) in {2}: installer or archive, you may not need it anymore.
+107	{0} smaller files
+108	Comparing the start of each file...
+109	Confirming identical content...
+110	Listing files...
+111	Show {0} more copy(ies)
+112	MM/dd/yyyy HH:mm
+113	{0} copies  •  {1} each  •  {2} wasted
+118	Seek failed:
+119	Read failed:
+120	Invalid MFT.
+121	Root not found.
+122	No access to the volume (administrator required).
+123	Volume is not NTFS.
+124	Good
+125	Failed
+126	Slow
+127	no response
+128	Great
+129	•  {0}/{1} lost
+130	Real-time protection is OFF. Your PC is vulnerable.
+131	Open Windows Security
+132	Open UAC settings
+133	Antivirus (Microsoft Defender)
+134	Update now
+136	Off or not supported. Can be enabled in the BIOS (UEFI mode).
+137	Off on network: {0}.
+138	Off: Windows doesn't warn about suspicious programs.
+139	Off: programs can change the system without asking.
+140	Turn off SMBv1
+141	Turn off remote access
+143	Domain
+144	Dangerous download filter (SmartScreen)
+145	On. Protects against viruses that attack startup.
+146	On, but doesn't ask for confirmation.
+147	On. It was used by the WannaCry virus. Turning it off is recommended.
+148	On. Windows asks for permission before important changes.
+149	On: other people may try to access your PC over the network. Turn it off if you don't use it.
+150	Turn on firewall
+151	No scan recorded.
+152	Couldn't read the antivirus status.
+154	Private
+155	Real-time protection on.
+156	Public
+158	SSD health
+160	Only {0}% life left. Back up your files.
+161	Antivirus definitions
+162	Virus scan
+163	Quick scan
+167	{0} is active and protecting your PC.
+168	{0}% life left. All good.
+169	Last updated {0} day(s) ago.
+170	Last scan today.
+171	Last scan {0} day(s) ago.
+176	3.50 GHz
+177	39 °C   •   6% load
+178	4.18 GHz
+179	4.21 GHz
+180	4.44 GHz
+181	44 °C   •   18% load
+182	573.2 GB free
+183	7.5 GB used of 16.0 GB
+187	A few things to check
+190	CPU {0}   •   Cooler {1}
+191	Power draw
+192	Counters
+193	Fan control
+195	Data
+196	Disk {0}% used.
+197	Disk almost full ({0}% used). Use Cleanup or Disk space.
+199	Clocks
+201	Case #1
+202	Spinning slowly
+203	Spinning normally
+204	Reading sensors...
+206	Memory
+207	16 GB DDR4 memory
+208	Memory almost full ({0}%). Close some programs.
+210	Couldn't read the sensors
+211	Level
+212	Core 1
+213	Core 2
+214	GPU core
+215	Cores (Tctl/Tdie)
+216	The CPU cooler has STOPPED.
+217	STOPPED! Check the cooler
+219	Package
+220	Board doesn't report fans
+221	B550M motherboard
+222	Processor
+223	Processor is warm: {0} °C.
+224	Processor is hot: {0} °C. Check the cooler and thermal paste.
+225	1 TB NVMe SSD
+226	SSD has only {0}% life left. Back up your files.
+227	Security: {0} — {1}
+228	No reading: sensor driver missing
+229	Your PC needs attention
+232	Temperature
+233	CPU temperature and fans can't be read: install the sensor driver (button above).
+234	Temperatures
+235	Temperatures, cooler, memory and disk are normal.
+236	Voltages
+238	All good with your PC
+240	Load
+241	Load {0}%
+242	Load {0}%   •   4.21 GHz   •   {1} W
+244	Speed
+245	CPU fan not identified
+246	Fans
+247	Remaining life
+249	Graphics: 39 °C, 6% load
+250	Graphics: {0} °C, {1}% load
+253	of 931.5 GB on C:   •   SSD at 96% life   •   36 °C
+254	{0} GB used of {1} GB
+257	{0} item(s) to check:
+258	{0} free
+259	{0}% load
+260	•   SSD at {0}% life
+265	Disabling "{0}" may stop Windows from working properly. Are you sure?
+266	Disable anyway
+271	Starting
+274	Internal name: {0}\nExecutable: {1}
+275	Couldn't change it
+276	Didn't start
+277	Didn't stop
+278	Stopped
+279	Stopping
+281	Next:
+282	Root
+283	Running
+286	No description.
+287	Important Windows service
+290	Task: {0}\nRuns: {1}
+291	Third-party
+296	Last:
+297	Architecture
+298	Warning
+301	Faulty
+302	BIOS date
+303	Unknown
+304	Tip
+305	Disks and health
+307	Manufacturer
+308	System specs — generated by MuniTools
+309	Base clock
+310	IP {0}  •  MAC {1}
+311	Installed on
+312	Up for
+314	RAM
+315	Model
+316	PC name
+317	Cores / threads
+318	Module {0}
+319	Graphics card
+320	Motherboard
+322	Network
+323	Revision
+324	Healthy
+325	{0} free slot(s) left to add more memory.
+326	Socket
+327	Display
+329	Version
+330	SSD lifespan
+331	of {0} slots
+333	{0} (build {1})
+335	{0} day(s) and {1} h
+336	{0} in {1} module(s)
+337	{0} h {1} min
+338	{0}% left
+345	The block list came back incomplete. Try again later.
+347	Notepad
+348	Calculator
+349	Clipchamp (video editor)
+350	Archives
+351	Store purchases
+352	Windows Settings
+356	Manually disabled.
+358	Tips
+359	Unknown device
+360	Documents
+361	Corrupted or missing driver.
+363	Mail and Calendar
+364	Snipping Tool
+365	Movies & TV
+366	Photos
+368	Feedback Hub
+370	Pictures
+371	App Installer (winget)
+372	Installers
+374	Location
+377	Microphone
+385	Music
+386	Sticky Notes
+387	News
+388	Can't start. Usually the driver is wrong or corrupted.
+389	Wasn't detected correctly.
+390	Windows stopped the device because it reported a problem.
+391	The driver didn't load.
+392	Get Help
+393	Outlook (new)
+394	Other
+395	Solitaire
+397	Bing Search
+398	People
+400	Problem code {0}.
+401	Mixed Reality
+404	Clock
+408	No driver installed.
+414	Teams (personal)
+419	Phone Link
+420	3D Viewer
+421	Videos
+425	Xbox (legacy)
+428	Xbox speech-to-text
+429	Xbox UI
+430	Xbox sign-in
+443	{0}  freed {1}
+444	{0} processes
+445	Look and usage
+446	Microsoft Store apps don't keep running hidden.
+447	Apps don't use your profile to show ads.
+448	Right-click shows all options right away, without "Show more options".
+450	Performance
+451	Turn off Copilot
+452	Turn off advertising ID
+453	Turn off background game recording
+454	Turn off hibernation
+455	Turn off search indexing
+456	Turn off telemetry
+459	Stop Store apps in the background
+460	Frees a few GB (hiberfil.sys). Disables fast startup.
+461	Less disk usage. File search gets slower.
+462	Classic context menu (Win 11)
+463	Power mode: High performance
+464	Shows hidden folders like AppData.
+465	Show hidden files
+466	Show file extensions
+468	Couldn't do it:
+469	Game DVR records all the time and steals FPS.
+470	Windows stops sending usage data to Microsoft.
+471	Start menu search on this PC only
+472	Faster processor, but it runs hotter and uses more power.
+473	Removes the Copilot assistant from Windows.
+475	Service {0} → Disabled
+476	Removes ads from the Start menu, tips and apps that install themselves.
+478	Just you
+479	Takes Bing out of search. It gets faster.
+480	Remove Windows ads and suggestions
+481	All users
+482	All users (32-bit)
+483	You see whether it's .pdf, .exe etc. Helps avoid disguised viruses.
+489	Downloading update...
+490	Click OK to install.
+491	Later
+492	Download complete
+494	Version {0} available
+495	The download was incomplete. Please try again.
+496	You're on {0}. The update takes less than a minute and keeps your settings.{1}
+499	{0}. MuniTools will close and reopen by itself.
+500	(code 0x{0})
+501	Points
+502	Points to its own server (WSUS): {0}
+503	Automatic updates disabled by policy
+504	Downloading: {0}
+505	Driver provided by the manufacturer via Windows Update
+506	Failed:
+507	Installed
+508	Installing: {0}
+510	Couldn't find the update server (check proxy/DNS).
+511	Windows Update was interrupted. Please try again.
+512	The Windows Update service is disabled.
+513	A policy blocks access to Windows Update
+514	Program
+516	No connection to Microsoft servers (internet, proxy, wrong date/time or DNS/hosts blocking).
+517	Service {0} is disabled
+519	Uses a WSUS server
+526	Cancel
+533	Yes
+535	Speed up (1 click)
+536	Windows apps
+537	Files
+538	Updates
+539	Automation
+541	Take care of your PC
+542	PERFORMANCE AND SPACE
+543	Uninstall
+544	Duplicates
+545	Power and battery
+546	Disk space
+547	Startup
+548	Home
+549	Cleanup
+550	My PC
+552	Optimize
+553	PROTECTION
+554	Privacy
+555	Processes
+556	Network and internet
+557	Repair and backup
+558	Security
+559	Sensors
+560	Services and tasks
+561	About and updates
+562	Stress test
+565	Open MuniTools
+567	It's right here by the clock. Right-click to exit.
+568	MuniTools is still running
+569	MuniTools — attention
+570	Collapse or expand
+571	Exit
+585	: questions, suggestions and commercial licensing
+586	Open page
+587	Open website
+588	Hasn't checked yet.
+589	Always download from the official channels.
+590	Contact
+591	Copyright © 2026 Paulo Munari. Free for personal, non-commercial use (PolyForm Noncommercial 1.0.0). For commercial use, write to contato@paulomunari.com.br.
+592	Source code, previous versions and bug reports
+593	Downloads and links
+594	Send e-mail
+595	Free for personal use.
+596	License
+597	Couldn't check:
+598	MuniTools downloads the new version from GitHub and installs it over the current one, keeping your settings.
+599	Check for updates
+600	Check automatically on startup
+601	MuniTools page
+602	Report a problem
+603	Official website
+604	About
+605	Once a day. Always asks before installing.
+606	Uses LibreHardwareMonitor (MPL 2.0) to read the sensors, and the PawnIO driver.
+607	View license
+608	Version {0}   •   Take care of your PC
+609	Version {0} available.
+610	Version, updates and where to download MuniTools.
+611	Releases
+612	You're on the latest version ({0}).
+613	You're on the latest version.
+614	paulomunari.com.br/MuniTools: screens, features and download
+615	paulomunari.com.br: free download, news and other projects
+616	Last checked: {0}.
+617	Your safety net: if something goes wrong, you can go back.
+618	Speed up now
+619	Speed up my PC
+620	Apply recommended tweaks
+621	Done
+622	Counts how many programs start with Windows. Doesn't turn anything off by itself.
+623	Create restore point
+624	Turns off Windows ads, suggestions and tracking and speeds up menus. Everything can be undone on the Optimize screen.
+625	Does in one click what slows a PC down the most, using only safe tweaks. A restore point is created first so you can always go back.
+626	Already applied.
+627	Takes 2 to 5 minutes. You can keep using your PC meanwhile.
+628	Clean up junk files
+629	None found.
+630	News, Weather, Clipchamp, Solitaire and others that come with Windows. They can be reinstalled from the Store.
+631	Couldn't read it.
+632	Windows didn't create it (there may already be one from today).
+633	What will be done
+634	Done! Restart your PC for all tweaks to take effect.
+635	Want more? Then run the Stress test to check cooling, and use Disk space to find what's filling your SSD.
+636	Remove unnecessary apps
+637	Temp files, Recycle Bin, browser caches and Windows Update leftovers.
+638	Check startup programs
+639	{0} tweak(s) applied.
+640	{0} of {1} removed.
+641	{0} freed.
+642	{0} program(s): all good.
+643	{0} programs start with Windows. Turn off the ones you don't use on the Startup screen.
+644	Analyze
+645	Safely deletes unnecessary files. Nothing personal (documents, photos, passwords) is touched.
+646	Click Analyze
+647	Clean now
+648	Where it is (details)
+649	First we see how much space can be freed. Nothing is deleted without your confirmation.
+650	Close your browsers first. These files are deleted directly (they don't go to the Recycle Bin). Your documents, photos and passwords are not touched.
+651	Free up {0}?
+652	Cleaning:
+653	Check what you want to clean and click Clean now.
+654	Done! {0} freed
+655	All clean.
+656	Checking:
+657	{0} files were in use and were kept (normal). Restart and clean again to get the rest.
+658	{0} freed
+659	{0} can be freed
+660	Open in Explorer
+661	Analyze a specific folder...
+662	Find out what's taking up space. Click a folder to open it.
+663	Space by file type (advanced)
+664	Largest files
+665	Visual map (click opens a folder, right-click goes back)
+666	Show in Explorer
+667	Suggestions to free up space
+668	Back
+669	Analyzing {0} ...  {1} items read  ({2} s)
+670	Local disk
+671	{0} files
+672	{0} in {1} files
+673	{0} free of {1}
+674	•   analyzed in {0} s ({1})
+675	+ Add folder
+676	Finds files with exactly the same content (even with different names). By default it keeps the oldest copy and sends the others to the Recycle Bin.
+677	Duplicate files
+678	Uncheck all
+679	Ignore smaller than
+680	Ignore programming folders
+681	Check all copies
+682	Move checked to Recycle Bin
+683	Where to search
+684	Stop
+685	Find duplicates
+686	bin, obj, node_modules, .git, packages...: generated by development tools and recreated on every build. Deleting them by hand can break projects.
+687	Add at least one folder.
+688	Search stopped.
+693	Move to Recycle Bin
+694	Move {0} file(s) to the Recycle Bin?
+696	No duplicate files found. 🎉
+698	One copy has to stay
+691	In {0} group(s) you checked every copy. Leave at least one unchecked in each group.
+692	Frees {0}. One copy of each file is kept. You can recover them from the Recycle Bin.
+700	{0}  {1} files seen
+701	{0} file(s) moved to the Recycle Bin.
+702	{0} group(s) of identical files.
+703	{0} checked  •  frees {1}
+704	The Downloads folder is already organized (no loose files).
+705	Open folder
+706	Some failed
+707	Delete securely
+708	Delete installers
+709	Delete forever
+710	Installed apps
+711	Apps that come with Windows or from the Microsoft Store. Many go unused and just take up space or run in the background.
+712	.exe and .msi files downloaded more than 30 days ago. The program is already installed; the installer just takes up space.
+713	Big, forgotten files
+714	Files to destroy
+715	Undo last organization
+716	Undone
+717	File shredder
+718	Destroy
+719	Destroy {0} file(s)? This CANNOT be undone and they won't go to the Recycle Bin.
+720	Destroyed
+721	Downloads organized
+722	On SSDs (like yours), the drive itself may keep internal copies. The guarantee is complete on HDDs and USB drives; on SSDs, it's the best protection possible without encryption.
+723	Find what's taking up space without you knowing, tidy up the Downloads folder and delete sensitive files for good.
+724	Choose files...
+725	Writes random data over the file before deleting it, so recovery programs can't bring it back. Skips the Recycle Bin.
+726	Essential
+727	Big and old
+728	Old installers
+729	This takes a few seconds per app...
+730	Listing Windows apps...
+731	Larger than
+732	Show only the ones recommended for removal
+733	Moves each file into a subfolder by type: Pictures, Videos, Documents, Installers... Nothing is deleted, and it can be undone.
+734	Move
+735	Move all {0} to the Recycle Bin ({1})
+736	Move {0} file(s) ({1}) to the Recycle Bin? You can still recover them from there.
+737	Move {0} old installer(s) to the Recycle Bin?
+738	Nothing to remove
+739	Nothing found with these filters.
+740	Required by Windows or to install other programs.
+741	No unnecessary apps found. Windows is already lean.
+742	No old installers.
+743	No apps recommended for removal.
+744	Windows didn't allow removing "{0}".
+745	Looking at the Downloads folder...
+746	Where to look for big files?
+747	Organize Downloads
+748	Organize now
+749	Can be removed
+750	Searching for big files...
+751	Search
+752	Search in:
+753	Done
+754	Skip AppData (program data)
+755	Reinstall
+756	Removing apps
+757	Remove
+758	Remove apps
+759	Remove all recommended
