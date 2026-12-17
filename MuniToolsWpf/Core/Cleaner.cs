@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Enumeration;
 using System.Linq;
 using System.Runtime.InteropServices;
 
@@ -74,14 +75,15 @@ public static class Cleaner
         new() { Group = "Programador (avançado)", Name = "Cache HTTP do NuGet", Desc = "Downloads do NuGet (não mexe nos pacotes instalados).", Dirs = () => new[] { Path.Combine(Local, @"NuGet\v3-cache") } },
     };
 
+    static readonly EnumerationOptions Opts = new() { IgnoreInaccessible = true, RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint };
+
     static IEnumerable<string> Files(CleanItem it)
     {
-        var opts = new EnumerationOptions { IgnoreInaccessible = true, RecurseSubdirectories = true, AttributesToSkip = FileAttributes.ReparsePoint };
         foreach (var d in it.Dirs().Distinct())
         {
             if (!Directory.Exists(d)) continue;
             List<string> files;
-            try { files = Directory.EnumerateFiles(d, it.Pattern, opts).ToList(); } catch { continue; }
+            try { files = Directory.EnumerateFiles(d, it.Pattern, Opts).ToList(); } catch { continue; }
             foreach (var f in files) yield return f;
         }
     }
@@ -91,7 +93,18 @@ public static class Cleaner
         if (App.Demo) return Demo.CleanSize(it);
         if (it.RecycleBin) return RecycleSize();
         long s = 0;
-        foreach (var f in Files(it)) { try { s += new FileInfo(f).Length; } catch { } }
+        // o tamanho já vem na listagem da pasta: não precisa consultar arquivo por arquivo
+        foreach (var d in it.Dirs().Distinct())
+        {
+            if (!Directory.Exists(d)) continue;
+            try
+            {
+                var sizes = new FileSystemEnumerable<long>(d, (ref FileSystemEntry e) => e.Length, Opts)
+                { ShouldIncludePredicate = (ref FileSystemEntry e) => !e.IsDirectory && FileSystemName.MatchesSimpleExpression(it.Pattern, e.FileName) };
+                foreach (var len in sizes) s += len;
+            }
+            catch { }
+        }
         return s;
     }
 
