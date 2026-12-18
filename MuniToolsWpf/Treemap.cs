@@ -23,6 +23,9 @@ public class Treemap : FrameworkElement
 
     public void Show(DNode n) { _cur = n; InvalidateVisual(); }
 
+    /// Solta as pastas guardadas (fora da tela, o OnRender não roda para limpar a lista).
+    public void Clear() { _rects.Clear(); if (ToolTip is ToolTip t) t.Content = null; Show(null); }
+
     protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
     {
         var hit = Hit(e.GetPosition(this));

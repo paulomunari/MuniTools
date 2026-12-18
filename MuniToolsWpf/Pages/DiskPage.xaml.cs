@@ -19,6 +19,9 @@ public record FileVM(DNode Node, string Path, string SizeText);
 public partial class DiskPage : UserControl
 {
     DNode _cur;
+    bool _scanning;
+    // A análise de um disco inteiro ocupa muita memória: solta 5 minutos depois de sair da tela.
+    readonly DispatcherTimer _release = new() { Interval = TimeSpan.FromMinutes(5) };
 
     public DiskPage()
     {
@@ -30,6 +33,35 @@ public partial class DiskPage : UserControl
             return new DriveVM($"{label} ({d.Name.TrimEnd('\\')})", d.Name, pct, $"{Util.Size(d.TotalFreeSpace)} livres de {Util.Size(d.TotalSize)}");
         }).ToList();
         Map.Navigate += Show;
+        _release.Tick += (_, _) => Release();
+        IsVisibleChanged += (_, _) => { _release.Stop(); if (!IsVisible && !_scanning) _release.Start(); };
+    }
+
+    void Release()
+    {
+        _release.Stop();
+        if (!_scanning && !IsVisible) Clear();
+    }
+
+    /// Tira a análise da tela e da memória.
+    void Clear()
+    {
+        if (_cur == null) return;
+        var root = _cur; while (root.Parent != null) root = root.Parent;
+        _cur = null;
+        Rows.ItemsSource = null; BigFiles.ItemsSource = null; Exts.ItemsSource = null; Tips.ItemsSource = null;
+        Map.Clear();
+        Result.Visibility = Visibility.Collapsed;
+        // O WPF guarda as últimas listas exibidas, e elas apontam para a árvore inteira: é preciso desmontá-la.
+        // O GC.Collect é porque, com o programa parado, a limpeza automática demoraria a acontecer.
+        Task.Run(() => { Unlink(root); root = null; GC.Collect(); });
+    }
+
+    static void Unlink(DNode n)
+    {
+        foreach (var c in n.Children) Unlink(c);
+        n.Children = new();
+        n.Parent = null;
     }
 
     void ScanDrive(object s, RoutedEventArgs e) => _ = Scan((string)((Button)s).Tag);
@@ -42,14 +74,17 @@ public partial class DiskPage : UserControl
 
     async Task Scan(string path)
     {
+        Clear();
         Progress.Visibility = Visibility.Visible; Result.Visibility = Visibility.Collapsed;
-        IsEnabled = false;
+        IsEnabled = false; _scanning = true;
         var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
         var start = DateTime.Now;
         t.Tick += (_, _) => ProgressText.Text = $"Analisando {path} ...  {Interlocked.Read(ref DiskScanner.Counter):N0} itens lidos  ({(DateTime.Now - start).TotalSeconds:0} s)";
         t.Start();
-        var r = await Task.Run(() => DiskScanner.Scan(path));
-        t.Stop();
+        ScanResult r;
+        try { r = await Task.Run(() => DiskScanner.Scan(path)); }
+        finally { t.Stop(); _scanning = false; }
+        if (!IsVisible) _release.Start();
         IsEnabled = true;
         Progress.Visibility = Visibility.Collapsed; Result.Visibility = Visibility.Visible;
 
