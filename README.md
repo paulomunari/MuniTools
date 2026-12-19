@@ -70,7 +70,7 @@ Requisitos: Windows 10 (1809+) ou Windows 11, 64 bits. O programa pede permissã
 Precisa do [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
-.\build.ps1 -Version 1.1.0
+.\build.ps1 -Version 1.2.0
 ```
 
 Gera `dist\portable\MuniTools.exe` (portátil) e `dist\MuniTools-Setup-<versão>.exe` (instalador).
