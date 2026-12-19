@@ -52,6 +52,7 @@ Em vez de instalar quatro ou cinco programas diferentes (um para ver temperatura
 | <img src="docs/telas/repair.png" alt="Reparar e backup"> | <img src="docs/telas/privacy.png" alt="Privacidade"> |
 | <img src="docs/telas/boost.png" alt="Acelerar em 1 clique"> | <img src="docs/telas/net.png" alt="Rede e internet"> |
 
+| <img src="docs/telas/search.png" alt="Busca de recursos"> | <img src="docs/telas/sysinfo.png" alt="Meu PC"> |
 | <img src="docs/telas/about.png" alt="Sobre e atualizações"> | |
 
 <sub>Capturas feitas no modo demonstração, com dados de exemplo.</sub>
