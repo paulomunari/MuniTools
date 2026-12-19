@@ -96,7 +96,7 @@ O MuniTools procura versões novas sozinho (uma vez por dia, dá para desligar) 
 
 ## Licença
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md): uso, estudo e modificação livres para fins **não comerciais**. Vender, revender ou usar comercialmente exige autorização do autor ([contato@paulomunari.com.br](mailto:contato@paulomunari.com.br)). Componentes de terceiros em [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[PolyForm Internal Use 1.0.0](LICENSE.md): qualquer pessoa ou empresa pode usar e modificar, inclusive no trabalho. Não é permitido vender nem redistribuir cópias, originais ou modificadas. Sem garantia: o autor não responde por danos causados pelo uso. Resumo nos [termos de uso](https://paulomunari.com.br/termos/).
 
 ## Apoie
 

@@ -379,11 +379,11 @@
 588	Hasn't checked yet.
 589	Always download from the official channels.
 590	Contact
-591	Copyright © 2026 Paulo Munari. Free for personal, non-commercial use (PolyForm Noncommercial 1.0.0). For commercial use, write to contato@paulomunari.com.br.
+591	Copyright © 2026 Paulo Munari. Free to use and modify, including at companies (PolyForm Internal Use 1.0.0). Selling or redistributing is not allowed. No warranty: use at your own risk.
 592	Source code, previous versions and bug reports
 593	Downloads and links
 594	Send e-mail
-595	Free for personal use.
+595	Free, including at companies.
 596	License
 597	Couldn't check:
 598	MuniTools downloads the new version from GitHub and installs it over the current one, keeping your settings.

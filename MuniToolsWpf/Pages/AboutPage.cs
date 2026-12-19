@@ -25,7 +25,7 @@ public class AboutPage : UserControl
         name.Inlines.Add(new System.Windows.Documents.Run("Muni") { Foreground = (Brush)FindResource("Fg") });
         name.Inlines.Add(new System.Windows.Documents.Run("Tools") { Foreground = (Brush)FindResource("Accent") });
         var head = new Border { Style = (Style)FindResource("Card"),
-            Child = H(logo, V(name, T($"Versão {Updater.CurrentText}   •   Cuide do seu PC", "Sub"), T("Gratuito para uso pessoal.", "Sub"))) };
+            Child = H(logo, V(name, T($"Versão {Updater.CurrentText}   •   Cuide do seu PC", "Sub"), T("Gratuito, inclusive em empresas.", "Sub"))) };
         root.Children.Add(head);
 
         // ---- Atualizações ----
@@ -67,7 +67,7 @@ public class AboutPage : UserControl
             Btn("Relatar problema", (_, _) => Updater.Open(Updater.Repo + "/issues/new"), false, "")));
 
         // ---- Licença ----
-        root.Children.Add(Section("", "Licença", "Copyright © 2026 Paulo Munari. Uso pessoal e não comercial liberado (PolyForm Noncommercial 1.0.0). Para uso comercial, fale em contato@paulomunari.com.br.", out var lic, "SubFg",
+        root.Children.Add(Section("", "Licença", "Copyright © 2026 Paulo Munari. Uso e modificação liberados, inclusive em empresas (PolyForm Internal Use 1.0.0). Não é permitido vender nem redistribuir. Sem garantia: use por sua conta.", out var lic, "SubFg",
             Btn("Ver licença", (_, _) => Updater.Open(Updater.Repo + "/blob/main/LICENSE.md"))));
         lic.Children.Add(T("Usa LibreHardwareMonitor (MPL 2.0) para ler os sensores e o driver PawnIO.", "Sub"));
 

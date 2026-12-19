@@ -380,11 +380,11 @@
 588	Todavía no ha buscado.
 589	Descarga siempre desde los canales oficiales.
 590	Contacto
-591	Copyright © 2026 Paulo Munari. Uso personal y no comercial permitido (PolyForm Noncommercial 1.0.0). Para uso comercial, escribe a contato@paulomunari.com.br.
+591	Copyright © 2026 Paulo Munari. Uso y modificación permitidos, también en empresas (PolyForm Internal Use 1.0.0). No se permite vender ni redistribuir. Sin garantía: úsalo bajo tu responsabilidad.
 592	Código fuente, versiones anteriores y reporte de problemas
 593	Descargas y enlaces
 594	Enviar correo
-595	Gratis para uso personal.
+595	Gratis, incluso en empresas.
 596	Licencia
 597	No se pudo comprobar:
 598	MuniTools descarga la nueva versión desde GitHub y la instala encima, conservando tu configuración.
