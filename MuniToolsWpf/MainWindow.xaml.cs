@@ -188,6 +188,110 @@ public partial class MainWindow : Window
         }
     }
 
+    // ================= busca de recursos =================
+    List<FeatureSearch.Item> _found = new();
+    int _sel;
+
+    void FindChanged(object sender, TextChangedEventArgs e)
+    {
+        var q = Find.Text;
+        FindHint.Visibility = q.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        bool on = q.Trim().Length > 0;
+        Nav.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
+        Results.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        if (!on) { Results.Children.Clear(); _found.Clear(); return; }
+        _found = FeatureSearch.Find(q);
+        _sel = 0;
+        DrawResults();
+    }
+
+    void DrawResults()
+    {
+        Results.Children.Clear();
+        var sub = (System.Windows.Media.Brush)FindResource("SubFg");
+        if (_found.Count == 0)
+        {
+            Results.Children.Add(new TextBlock { Text = L.T("Nada encontrado. Tente outras palavras, como \"temperatura\" ou \"limpar\"."), Foreground = sub, FontSize = 12.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(24, 10, 18, 0) });
+            return;
+        }
+        for (int i = 0; i < _found.Count; i++)
+        {
+            var it = _found[i]; int idx = i;
+            var icon = new TextBlock { Text = it.Glyph, FontFamily = (System.Windows.Media.FontFamily)FindResource("Icons"), FontSize = 15, Foreground = (System.Windows.Media.Brush)FindResource("Accent"), Margin = new Thickness(0, 2, 12, 0), VerticalAlignment = VerticalAlignment.Top };
+            var title = new TextBlock { Text = it.TitleText, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Foreground = (System.Windows.Media.Brush)FindResource("Fg") };
+            var hint = new TextBlock { Text = it.HintText, FontSize = 12, Foreground = sub, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) };
+            var text = new StackPanel(); text.Children.Add(title); text.Children.Add(hint);
+            var dock = new DockPanel(); DockPanel.SetDock(icon, Dock.Left); dock.Children.Add(icon); dock.Children.Add(text);
+            var row = new Border { Child = dock, Padding = new Thickness(12, 9, 12, 9), Margin = new Thickness(10, 2, 10, 2), CornerRadius = new CornerRadius(6), Cursor = System.Windows.Input.Cursors.Hand,
+                                   Background = i == _sel ? (System.Windows.Media.Brush)FindResource("CardBg") : System.Windows.Media.Brushes.Transparent };
+            System.Windows.Automation.AutomationProperties.SetName(row, it.TitleText);
+            row.MouseEnter += (_, _) => { _sel = idx; Highlight(); };
+            row.MouseLeftButtonUp += (_, _) => OpenFound(idx);
+            Results.Children.Add(row);
+        }
+    }
+
+    void Highlight()
+    {
+        var on = (System.Windows.Media.Brush)FindResource("CardBg");
+        for (int i = 0; i < Results.Children.Count; i++)
+            if (Results.Children[i] is Border b) b.Background = i == _sel ? on : System.Windows.Media.Brushes.Transparent;
+        if (Results.Children.Count > _sel && Results.Children[_sel] is FrameworkElement fe) fe.BringIntoView();
+    }
+
+    void OpenFound(int i)
+    {
+        if (i < 0 || i >= _found.Count) return;
+        var it = _found[i];
+        Find.Text = "";
+        Navigate(it.Key);
+        Host.Focus();
+        if (it.Anchor != null) ScrollTo(L.T(it.Anchor));
+    }
+
+    /// Rola a tela até a seção do recurso. Algumas telas carregam os dados depois de abrir,
+    /// então tenta por alguns segundos.
+    void ScrollTo(string text)
+    {
+        var page = Host.Content; int tries = 0;
+        var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
+        t.Tick += (_, _) =>
+        {
+            if (Host.Content != page || ++tries > 40) { t.Stop(); return; }
+            var tb = FindText((DependencyObject)page, text);
+            if (tb == null) return;
+            t.Stop();
+            tb.BringIntoView(new Rect(0, -24, tb.ActualWidth, 320));
+        };
+        t.Start();
+    }
+
+    static TextBlock FindText(DependencyObject d, string text)
+    {
+        if (d is TextBlock tb && tb.IsVisible && tb.Text == text) return tb;
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(d); i++)
+            if (FindText(System.Windows.Media.VisualTreeHelper.GetChild(d, i), text) is { } r) return r;
+        return null;
+    }
+
+    void FindKey(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case System.Windows.Input.Key.Down when _found.Count > 0: _sel = (_sel + 1) % _found.Count; Highlight(); e.Handled = true; break;
+            case System.Windows.Input.Key.Up when _found.Count > 0: _sel = (_sel - 1 + _found.Count) % _found.Count; Highlight(); e.Handled = true; break;
+            case System.Windows.Input.Key.Enter: OpenFound(_sel); e.Handled = true; break;
+            case System.Windows.Input.Key.Escape: Find.Text = ""; e.Handled = true; break;
+        }
+    }
+
+    protected override void OnPreviewKeyDown(System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key == System.Windows.Input.Key.F && System.Windows.Input.Keyboard.Modifiers == System.Windows.Input.ModifierKeys.Control)
+        { Find.Focus(); Find.SelectAll(); e.Handled = true; return; }
+        base.OnPreviewKeyDown(e);
+    }
+
     void Go(object sender, RoutedEventArgs e) { if (IsLoaded || Host != null) Navigate(((RadioButton)sender).Uid); }
 
     public void Navigate(string key)
