@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -103,10 +104,35 @@ public static class Updater
 
     public static void Open(string url) { try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { } }
 
+    /// As notas da release vêm em Markdown. Na janela, viram texto simples: sem títulos (##),
+    /// negrito (**), código (`) e endereços de links, e com "•" nas listas.
+    /// Se passarem do limite, param na última linha inteira.
+    public static string PlainNotes(string md, int max = 900)
+    {
+        if (string.IsNullOrWhiteSpace(md)) return "";
+        var lines = new List<string>();
+        foreach (var raw in md.Replace("\r", "").Split('\n'))
+        {
+            var l = raw.Trim();
+            if (l.StartsWith('#')) continue;
+            l = System.Text.RegularExpressions.Regex.Replace(l, @"\[([^\]]+)\]\([^)]*\)", "$1");
+            l = l.Replace("**", "").Replace("__", "").Replace("`", "");
+            if (l.StartsWith("- ") || l.StartsWith("* ")) l = "• " + l[2..];
+            if (l.Length == 0 && (lines.Count == 0 || lines[^1].Length == 0)) continue;
+            lines.Add(l);
+        }
+        while (lines.Count > 0 && lines[^1].Length == 0) lines.RemoveAt(lines.Count - 1);
+        var text = string.Join("\n", lines);
+        if (text.Length <= max) return text;
+        var cut = text.LastIndexOf('\n', max);
+        return (cut > 0 ? text[..cut] : text[..max]).TrimEnd() + "\n…";
+    }
+
     /// Fluxo completo com as janelas do app: perguntar, baixar com progresso, instalar.
     public static async Task Offer(UpdateInfo u)
     {
-        var notes = string.IsNullOrWhiteSpace(u.Notes) ? "" : "\n\n" + (u.Notes.Length > 600 ? u.Notes[..600] + "…" : u.Notes);
+        var plain = PlainNotes(u.Notes);
+        var notes = plain.Length == 0 ? "" : "\n\n" + plain;
         if (!Dialog.Ask($"Nova versão {u.Version.ToString(3)} disponível", $"Você usa a versão {CurrentText}. A atualização leva menos de um minuto e mantém suas configurações.{notes}",
                 "Atualizar agora", "Depois", DlgKind.Question)) return;
         string file = null;
