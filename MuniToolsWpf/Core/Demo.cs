@@ -65,6 +65,34 @@ public static class Demo
         new("Sincronização de nuvem", @"C:\Program Files\Nuvem\nuvem.exe", 1, new(), new() { "13.107.42.12:443" }),
     };
 
+    /// Ficha do PC de exemplo (a mesma máquina que a tela Início mostra no modo demonstração).
+    public static List<InfoSection> SysInfo()
+    {
+        InfoSection S(string title, string glyph, string summary, params (string k, string v)[] rows)
+        {
+            var s = new InfoSection { Title = title, Glyph = glyph, Summary = summary };
+            foreach (var (k, v) in rows) s.Add(k, v);
+            return s;
+        }
+        return new()
+        {
+            S("Sistema", "\uE7F8", "Windows 11 Pro", ("Windows", "Windows 11 Pro"), ("Versão", "10.0.26100 (build 26100)"), ("Arquitetura", "64 bits"),
+              ("Nome do PC", "PC-EXEMPLO"), ("Instalado em", DateTime.Today.AddDays(-212).ToString("dd/MM/yyyy")), ("Ligado há", "3 h 12 min")),
+            S("Processador", "\uE950", "AMD Ryzen 5 5600 6-Core Processor", ("Modelo", "AMD Ryzen 5 5600 6-Core Processor"), ("Núcleos / threads", "6 / 12"),
+              ("Frequência base", "3,50 GHz"), ("Soquete", "AM4")),
+            S("Placa-mãe", "\uE964", "Fabricante Exemplo B550M", ("Fabricante", "Fabricante Exemplo"), ("Modelo", "B550M"), ("Revisão", "1.0"),
+              ("BIOS", "F15 (American Megatrends International, LLC.)"), ("Data da BIOS", "14/03/2025")),
+            S("Memória RAM", "\uEEA0", "16,0 GB em 2 pente(s) de 4 slots", ("Total", "16,0 GB em 2 pente(s) de 4 slots"),
+              ("DIMM 1", "8,0 GB  •  3200 MHz  •  Fabricante Exemplo DDR4-3200"), ("DIMM 2", "8,0 GB  •  3200 MHz  •  Fabricante Exemplo DDR4-3200"),
+              ("Dica", "Sobram 2 slot(s) livre(s) para ampliar a memória.")),
+            S("Placa de vídeo", "\uE7F4", "NVIDIA GeForce RTX 3060", ("Modelo", "NVIDIA GeForce RTX 3060"), ("Driver", "32.0.15.6094 (10/10/2025)"),
+              ("Tela", "1920 × 1080 a 144 Hz")),
+            S("Discos e saúde", "\uEDA2", "SSD NVMe 1 TB — Saudável", ("SSD NVMe 1 TB", "SSD NVMe  •  931,5 GB  •  Saudável"),
+              ("HD 2 TB", "HD SATA  •  1,8 TB  •  Saudável"), ("Vida útil do SSD", "96% restante")),
+            S("Rede", "\uE839", "Adaptador de rede Gigabit", ("Adaptador de rede Gigabit", "IP 192.168.0.10  •  MAC 00-11-22-33-44-55")),
+        };
+    }
+
     public static List<Adapter> Adapters() => new() { new("Ethernet", "Adaptador de rede Gigabit", "1.1.1.1, 1.0.0.1", false) };
 
     public static List<PingResult> Pings() => new()

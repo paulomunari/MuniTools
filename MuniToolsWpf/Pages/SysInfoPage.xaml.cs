@@ -12,7 +12,7 @@ public partial class SysInfoPage : UserControl
         Loaded += async (_, _) =>
         {
             if (_data != null) return;
-            _data = await Task.Run(SysInfo.Collect);
+            _data = App.Demo ? Demo.SysInfo() : await Task.Run(SysInfo.Collect);
             List.ItemsSource = _data; Busy.Visibility = Visibility.Collapsed;
         };
     }

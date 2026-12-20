@@ -64,10 +64,10 @@ public partial class MainWindow : Window
         Navigate("home");
         if (App.SelfTest) Loaded += async (_, _) =>
         {
-            var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "clean", "repair", "privacy", "tweaks", "net", "about", "home" } : null;
+            var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "clean", "repair", "privacy", "tweaks", "net", "about", "sysinfo", "search", "home" } : null;
             foreach (var k in keys ?? new[] { "security", "updates", "sensors", "disk", "clean", "uninstall", "tweaks", "startup", "net", "sysinfo", "dups", "services", "repair", "procs", "stress", "power", "files", "appx", "privacy", "auto", "boost", "about", "home" })
             {
-                try { Navigate(k); } catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {k}: {ex}\n"); }
+                try { if (k == "search") { Navigate("home"); Find.Text = L.Lang == "en" ? "check SSD health" : L.Lang == "es" ? "salud del disco" : "saúde do SSD"; } else { Find.Text = ""; Navigate(k); } } catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {k}: {ex}\n"); }
                 await System.Threading.Tasks.Task.Delay(k is "security" or "sysinfo" or "services" or "repair" or "appx" or "net" or "privacy" ? 7000 : 2500);
                 System.IO.File.AppendAllText(App.SelfTestLog, $"ok {k}\n");
                 try
