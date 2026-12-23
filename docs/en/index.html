@@ -88,9 +88,7 @@ gtag("js",new Date());gtag("config","G-0KH0N44Y2N",{anonymize_ip:true});
       "description": "Free Windows utility: 1-click optimization, temperature sensors, cleanup, disk analysis, security and updates.",
       "operatingSystem": "Windows",
       "applicationCategory": "UtilitiesApplication",
-      "softwareVersion": "1.2.0",
       "downloadUrl": "https://github.com/paulomunari/MuniTools/releases/latest",
-      "fileSize": "78MB",
       "inLanguage": ["pt-BR", "en", "es"],
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -322,7 +320,7 @@ gtag("js",new Date());gtag("config","G-0KH0N44Y2N",{anonymize_ip:true});
     <a class="btn primary" href="https://github.com/paulomunari/MuniTools/releases/latest/download/MuniTools-Setup.exe"><svg class="i"><use href="#i-down"/></svg>Free download for Windows</a>
     <a class="btn ghost" href="https://github.com/paulomunari/MuniTools">View on GitHub</a>
   </div>
-  <p class="meta">Version 1.2.0 · Windows 10 and 11 (64-bit) · 78 MB · updates itself</p>
+  <p class="meta"><span data-rel="Version {v} · "></span>Windows 10 and 11 (64-bit) · <span data-rel="{t} MB · "></span>updates itself</p>
   <div class="hero-shot"><img src="../telas/en/home.png" alt="MuniTools home screen with temperature, cooler, memory and disk" width="1280" height="820" fetchpriority="high"></div>
 </div></header>
 
@@ -399,7 +397,7 @@ gtag("js",new Date());gtag("config","G-0KH0N44Y2N",{anonymize_ip:true});
     <div class="card"><b>3</b>Done. New versions arrive on their own, always asking first.</div>
   </div>
   <div class="ctas">
-    <a class="btn primary" href="https://github.com/paulomunari/MuniTools/releases/latest/download/MuniTools-Setup.exe"><svg class="i"><use href="#i-down"/></svg>Download MuniTools 1.2.0</a>
+    <a class="btn primary" href="https://github.com/paulomunari/MuniTools/releases/latest/download/MuniTools-Setup.exe"><svg class="i"><use href="#i-down"/></svg><span>Download MuniTools<span data-rel=" {v}"></span></span></a>
     <a class="btn ghost" href="https://github.com/paulomunari/MuniTools/releases">All releases</a>
   </div>
 </div></section>
@@ -618,6 +616,20 @@ gtag("js",new Date());gtag("config","G-0KH0N44Y2N",{anonymize_ip:true});
   stage.addEventListener('pointerup', end);
   stage.addEventListener('pointercancel', end);
   window.addEventListener('resize', function () { if (dlg.open) reset(); });
+})();
+// ---------- versão e tamanho da última release (sem resposta, fica só o texto fixo) ----------
+(function () {
+  var els = document.querySelectorAll('[data-rel]'), k = 'release:paulomunari/MuniTools/MuniTools-Setup.exe';
+  function mostra(r) {
+    var t = (r.b / 1048576).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 });
+    els.forEach(function (el) { el.textContent = el.dataset.rel.replace('{v}', r.v).replace('{t}', t); });
+  }
+  try { var g = JSON.parse(sessionStorage.getItem(k)); if (g && g.v) { mostra(g); return; } } catch (e) {}
+  fetch('https://api.github.com/repos/paulomunari/MuniTools/releases/latest').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var a = d.assets.find(function (x) { return x.name === 'MuniTools-Setup.exe'; }), r = { v: d.tag_name.replace(/^v/, ''), b: a.size };
+    mostra(r);
+    try { sessionStorage.setItem(k, JSON.stringify(r)); } catch (e) {}
+  }).catch(function () {});
 })();
 </script>
 </body>
