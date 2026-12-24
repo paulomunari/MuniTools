@@ -8,13 +8,19 @@
     <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition/></Grid.ColumnDefinitions>
     <Border Background="{StaticResource Side}">
       <DockPanel>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="20,22,0,24">
+        <Grid DockPanel.Dock="Top" Margin="20,22,12,24">
+          <StackPanel Orientation="Horizontal">
           <Image Source="Assets/logo256.png" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"/>
           <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
             <TextBlock FontSize="20" FontWeight="SemiBold"><Run Text="Muni"/><Run Text="Tools" Foreground="{StaticResource Accent}"/></TextBlock>
             <TextBlock Text="Cuide do seu PC" Style="{StaticResource Sub}" Margin="0,-2,0,0"/>
           </StackPanel>
-        </StackPanel>
+          </StackPanel>
+          <!-- na altura do nome, para o texto de baixo poder usar a largura toda -->
+          <Button x:Name="HelpBtn" Style="{StaticResource Ghost}" Width="40" Height="40" Padding="0" Margin="0,-7,0,0" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Ajuda (F1)" Click="OpenHelp">
+            <TextBlock Text="&#xE897;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource SubFg}"/>
+          </Button>
+        </Grid>
         <Border DockPanel.Dock="Bottom" Margin="14" Padding="14,12" CornerRadius="8" Background="{StaticResource CardBg}">
           <Grid>
             <Grid.ColumnDefinitions><ColumnDefinition Width="26"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>

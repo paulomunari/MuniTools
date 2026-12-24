@@ -184,6 +184,11 @@ public static class FeatureSearch
           "idioma lingua ingles espanhol portugues versao sobre licenca munitools atualizar " +
           "language english spanish portuguese version about license munitools " +
           "idioma lengua ingles espanol portugues version acerca licencia"),
+        E("help", "\uE897", "Ajuda e novidades|Help and what's new|Ayuda y novedades",
+          "Como usar, o que mudou, onde ficam seus dados e relatar problema|How to use it, what changed, where your data is and report a problem|Cómo usarlo, qué cambió, dónde están tus datos y reportar un problema",
+          "ajuda novidades duvida tutorial relatar mudou " +
+          "help news changelog tutorial report bug feedback " +
+          "ayuda novedades duda tutorial reportar cambio"),
     };
 
     /// Minúsculas, sem acento e só letras e números ("Saúde do HD/SSD" → saude, do, hd, ssd).

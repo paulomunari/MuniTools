@@ -30,7 +30,8 @@ public class AboutPage : UserControl
 
         // ---- Atualizações ----
         _check = Btn("Procurar atualização", async (_, _) => await Check(true), true, "");
-        root.Children.Add(Section("", "Atualizações", "O MuniTools baixa a versão nova do GitHub e instala por cima, mantendo suas configurações.", out var up, "Accent", _check));
+        root.Children.Add(Section("", "Atualizações", "O MuniTools baixa a versão nova do GitHub e instala por cima, mantendo suas configurações.", out var up, "Accent",
+            Btn("Ver novidades", (_, _) => HelpWindow.Open(HelpWindow.WhatsNew)), _check));
         up.Children.Add(_status);
         var auto = Switch(AppSettings.I.AutoUpdate, v => { AppSettings.I.AutoUpdate = v; AppSettings.I.Save(); });
         up.Children.Add(Row(V(T("Procurar sozinho ao abrir"), T("Uma vez por dia. Sempre pergunta antes de instalar.", "Sub")), auto));
@@ -62,9 +63,9 @@ public class AboutPage : UserControl
         links.Children.Add(Row(V(T("Página do MuniTools"), T("paulomunari.com.br/MuniTools: telas, funções e download", "Sub")), Btn("Abrir página", (_, _) => Updater.Open(Updater.Page), false, "\uE8A7")));
         links.Children.Add(Row(V(T("Site oficial"), T("paulomunari.com.br: download gratuito, novidades e outros projetos", "Sub")), Btn("Abrir site", (_, _) => Updater.Open(Updater.Site), false, "")));
         links.Children.Add(Row(V(T("Contato"), T(Updater.Email + ": dúvidas, sugestões e licença comercial", "Sub")), Btn("Enviar e-mail", (_, _) => Updater.Open("mailto:" + Updater.Email), false, "\uE715")));
-        links.Children.Add(Row(V(T("GitHub"), T("Código-fonte, versões anteriores e relatar problemas", "Sub")),
-            Btn("Versões", (_, _) => Updater.Open(Updater.Repo + "/releases"), false, ""),
-            Btn("Relatar problema", (_, _) => Updater.Open(Updater.Repo + "/issues/new"), false, "")));
+        links.Children.Add(Row(V(T("GitHub"), T("Código-fonte e versões anteriores", "Sub")),
+            Btn("Versões", (_, _) => Updater.Open(Updater.Repo + "/releases"), false, "")));
+        links.Children.Add(Row(V(T("Relatar problema"), T("Abre uma página que monta a mensagem para enviar por e-mail ou pelo GitHub", "Sub")), Btn("Relatar", (_, _) => Updater.Open(Updater.ReportUrl), false, "")));
 
         // ---- Licença ----
         root.Children.Add(Section("", "Licença", "Copyright © 2026 Paulo Munari. Uso e modificação liberados, inclusive em empresas (PolyForm Internal Use 1.0.0). Não é permitido vender nem redistribuir. Sem garantia: use por sua conta.", out var lic, "SubFg",

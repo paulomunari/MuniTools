@@ -19,6 +19,8 @@ public static class Updater
     public const string Email = "contato@paulomunari.com.br";
     public const string Page = "https://paulomunari.com.br/MuniTools/";
     public const string Repo = "https://github.com/paulomunari/MuniTools";
+    /// Página que monta o relato. Só vão na URL o nome do programa, a versão e o idioma.
+    public static string ReportUrl => $"{Site}/relatar/?projeto=munitools&versao={CurrentText}&lang={L.Lang}";
     const string Api = "https://api.github.com/repos/paulomunari/MuniTools/releases/latest";
 
     public static Version Current => typeof(Updater).Assembly.GetName().Version ?? new Version(1, 0, 0);

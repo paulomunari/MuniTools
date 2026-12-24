@@ -28,5 +28,6 @@ public partial class HomePage : UserControl
     void QuickSecurity(object s, RoutedEventArgs e) => MainWindow.Instance.Navigate("security");
     void QuickUpdates(object s, RoutedEventArgs e) => MainWindow.Instance.Navigate("updates");
     void QuickStartup(object s, RoutedEventArgs e) => MainWindow.Instance.Navigate("startup");
+    void OpenData(object s, RoutedEventArgs e) => HelpWindow.Open(HelpWindow.Data);
     void OpenBoost(object s, RoutedEventArgs e) => MainWindow.Instance.Navigate("boost");
 }

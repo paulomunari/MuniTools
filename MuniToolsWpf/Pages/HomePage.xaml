@@ -5,7 +5,15 @@
   <ScrollViewer>
     <StackPanel Margin="32,28,20,28" MaxWidth="1320" HorizontalAlignment="Stretch">
       <TextBlock Text="Visão geral" Style="{StaticResource H1}"/>
-      <TextBlock Text="Um resumo do seu computador em tempo real." Style="{StaticResource Sub}" Margin="0,0,0,18"/>
+      <TextBlock Text="Um resumo do seu computador em tempo real." Style="{StaticResource Sub}" Margin="0,0,0,4"/>
+      <!-- Aviso dos dados -->
+      <WrapPanel Margin="0,0,0,10">
+        <TextBlock Text="&#xE72E;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource SubFg}" Margin="0,0,8,0"/>
+        <TextBlock Text="Suas configurações ficam só neste PC, e o MuniTools não envia seus arquivos para a internet." Style="{StaticResource Sub}" VerticalAlignment="Center"/>
+        <Button Style="{StaticResource Ghost}" Padding="8,6" Margin="0" Click="OpenData">
+          <TextBlock Text="Onde ficam meus dados" Foreground="{StaticResource Accent}" FontSize="12.5"/>
+        </Button>
+      </WrapPanel>
 
       <!-- Aviso do driver -->
       <Border Style="{StaticResource Card}" Background="#3A3220" Visibility="{Binding DriverMissing, Converter={StaticResource B2V}}">

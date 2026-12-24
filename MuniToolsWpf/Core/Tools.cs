@@ -609,12 +609,18 @@ public class AppSettings
     public bool AutoUpdate { get; set; } = true;
     public string Language { get; set; } = "auto";
     public DateTime LastUpdateCheck { get; set; }
+    public string LastSeenVersion { get; set; } = ""; // última versão com as novidades já vistas
     public List<string> CollapsedNav { get; set; } = new();
 
-    static string FilePath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MuniTools", "config.json");
+    public const string FolderText = @"%LocalAppData%\MuniTools";
+    public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MuniTools");
+    static string FilePath => Path.Combine(Folder, "config.json");
     static AppSettings _i;
     public static AppSettings I => _i ??= Load();
-    static AppSettings Load() { try { return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new(); } catch { return new(); } }
+    /// Já havia dados do MuniTools antes desta abertura, ou seja, não é o primeiro uso.
+    public static bool HadData { get; private set; }
+    static AppSettings Load() { try { HadData = Directory.Exists(Folder) && Directory.EnumerateFiles(Folder).Any(); } catch { }
+        try { return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new(); } catch { return new(); } }
     public void Save() { try { Directory.CreateDirectory(Path.GetDirectoryName(FilePath)); File.WriteAllText(FilePath, JsonSerializer.Serialize(this)); } catch { } }
 }
 

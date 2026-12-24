@@ -23,6 +23,7 @@ public partial class MainWindow : Window
         Instance = this;
         InitializeComponent();
         DataContext = SensorService.I;
+        System.Windows.Automation.AutomationProperties.SetName(HelpBtn, L.T("Ajuda"));
         SourceInitialized += (_, _) =>
         {
             var h = new WindowInteropHelper(this).Handle; int on = 1;
@@ -57,11 +58,12 @@ public partial class MainWindow : Window
             ContentRendered += async (_, _) =>
             {
                 await System.Threading.Tasks.Task.Delay(8000);
-                try { var u = await Updater.Check(); if (u != null && IsVisible) await Updater.Offer(u); } catch { }
+                try { var u = await Updater.Check(); while (HelpWindow.IsOpen) await System.Threading.Tasks.Task.Delay(1000); if (u != null && IsVisible) await Updater.Offer(u); } catch { }
             };
         if (!App.Demo) _ = System.Threading.Tasks.Task.Delay(4000).ContinueWith(_ => SensorService.I.SetSecurity(Security.Run()));
         SetupNavGroups();
         Navigate("home");
+        if (News.Pending()) Activated += QueueNews;
         if (App.SelfTest) Loaded += async (_, _) =>
         {
             var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "clean", "repair", "privacy", "tweaks", "net", "about", "sysinfo", "search", "home" } : null;
@@ -70,14 +72,19 @@ public partial class MainWindow : Window
                 try { if (k == "search") { Navigate("home"); Find.Text = L.Lang == "en" ? "check SSD health" : L.Lang == "es" ? "salud del disco" : "saúde do SSD"; } else { Find.Text = ""; Navigate(k); } } catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {k}: {ex}\n"); }
                 await System.Threading.Tasks.Task.Delay(k is "security" or "sysinfo" or "services" or "repair" or "appx" or "net" or "privacy" ? 7000 : 2500);
                 System.IO.File.AppendAllText(App.SelfTestLog, $"ok {k}\n");
+                Shot(this, k);
+            }
+            if (!News.HasCurrent) System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO novidades: falta a versão {Updater.CurrentText} em Core/News.cs\n");
+            foreach (var (name, part, onlyNews) in new[] { ("help_howto", HelpWindow.HowTo, false), ("help_news", HelpWindow.WhatsNew, false), ("help_data", HelpWindow.Data, false), ("help_report", HelpWindow.Report, false), ("news", HelpWindow.WhatsNew, true) })
+            {
                 try
                 {
-                    var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)ActualWidth, (int)ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
-                    var dv = new System.Windows.Media.DrawingVisual(); using (var dc = dv.RenderOpen()) dc.DrawRectangle(Background, null, new Rect(0, 0, ActualWidth, ActualHeight)); bmp.Render(dv); bmp.Render((System.Windows.Media.Visual)Content);
-                    var enc = new System.Windows.Media.Imaging.PngBitmapEncoder(); enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
-                    using var fs = System.IO.File.Create(System.IO.Path.Combine(System.AppContext.BaseDirectory, $"shot_{k}.png")); enc.Save(fs);
+                    var h = new HelpWindow(this, part, onlyNews); h.Show();
+                    await System.Threading.Tasks.Task.Delay(800);
+                    Shot(h, name, this); h.Close();
+                    System.IO.File.AppendAllText(App.SelfTestLog, $"ok {name}\n");
                 }
-                catch { }
+                catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {name}: {ex}\n"); }
             }
             if (App.Demo) { L.DumpMissing(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(App.SelfTestLog)!, "missing-" + L.Lang + ".txt")); Close(); return; }
             await System.Threading.Tasks.Task.Run(() => {
@@ -118,6 +125,38 @@ public partial class MainWindow : Window
             L.DumpMissing(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(App.SelfTestLog)!, "missing-" + L.Lang + ".txt"));
             Close();
         };
+    }
+
+    /// Para o modo de teste: salva a imagem da janela (com a de trás, se houver) ao lado do programa.
+    static void Shot(Window w, string name, Window behind = null)
+    {
+        try
+        {
+            var size = new Rect(0, 0, w.ActualWidth, w.ActualHeight);
+            var bmp = new System.Windows.Media.Imaging.RenderTargetBitmap((int)size.Width, (int)size.Height, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+            var dv = new System.Windows.Media.DrawingVisual(); using (var dc = dv.RenderOpen()) dc.DrawRectangle((behind ?? w).Background, null, size); bmp.Render(dv);
+            if (behind != null) bmp.Render((System.Windows.Media.Visual)behind.Content);
+            bmp.Render((System.Windows.Media.Visual)w.Content);
+            var enc = new System.Windows.Media.Imaging.PngBitmapEncoder(); enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
+            using var fs = System.IO.File.Create(System.IO.Path.Combine(System.AppContext.BaseDirectory, $"shot_{name}.png")); enc.Save(fs);
+        }
+        catch { }
+    }
+
+    // ================= ajuda e novidades =================
+    void OpenHelp(object sender, RoutedEventArgs e) { HelpWindow.Open(); HelpBtn.Focus(); }
+
+    void QueueNews(object sender, EventArgs e) => Dispatcher.BeginInvoke(ShowNews, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+
+    /// Mostra as novidades uma vez, só com a janela aberta e em uso. Se ela estiver na bandeja,
+    /// minimizada, atrás de outro programa ou com outro aviso na frente, espera a próxima vez que for ativada.
+    void ShowNews()
+    {
+        if (!IsActive || !IsVisible || WindowState == WindowState.Minimized || !News.Pending()) return;
+        if (Application.Current.Windows.OfType<Window>().Any(w => w != this && w.IsVisible)) return;
+        Activated -= QueueNews;
+        News.MarkSeen();
+        HelpWindow.Open(HelpWindow.WhatsNew, true);
     }
 
     static System.Drawing.Icon AppIcon()
@@ -244,6 +283,7 @@ public partial class MainWindow : Window
         if (i < 0 || i >= _found.Count) return;
         var it = _found[i];
         Find.Text = "";
+        if (it.Key == "help") { HelpWindow.Open(); return; }
         Navigate(it.Key);
         Host.Focus();
         if (it.Anchor != null) ScrollTo(L.T(it.Anchor));
@@ -289,6 +329,7 @@ public partial class MainWindow : Window
     {
         if (e.Key == System.Windows.Input.Key.F && System.Windows.Input.Keyboard.Modifiers == System.Windows.Input.ModifierKeys.Control)
         { Find.Focus(); Find.SelectAll(); e.Handled = true; return; }
+        if (e.Key == System.Windows.Input.Key.F1) { HelpWindow.Open(); e.Handled = true; return; }
         base.OnPreviewKeyDown(e);
     }
 
