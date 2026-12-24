@@ -1,7 +1,7 @@
 ﻿# Compila o MuniTools e gera:
 #   dist\portable\MuniTools.exe        -> versão portátil (não precisa instalar nada, nem o .NET)
 #   dist\MuniTools-Setup-<versão>.exe  -> instalador/desinstalador com o visual do programa
-# Uso:  .\build.ps1   (usa a <Version> do MuniTools.csproj)   ou   .\build.ps1 -Version 1.2.0
+# Uso:  .\build.ps1   (usa a <Version> do MuniTools.csproj)   ou   .\build.ps1 -Version 1.3.0
 param([string]$Version = "")
 if (-not $Version) { $Version = ([xml](Get-Content "$PSScriptRoot\MuniToolsWpf\MuniTools.csproj")).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1 }
 $ErrorActionPreference = "Stop"

@@ -11,6 +11,11 @@ public static class News
 
     public static readonly Entry[] All =
     {
+        new("1.3.0", new(2026, 12, 23), new[]
+        {
+            "Botão \"?\" (ou F1) com ajuda: como usar, novidades, onde ficam seus dados e como relatar um problema.",
+            "Depois de atualizar, o MuniTools mostra uma vez o que mudou.",
+        }),
         new("1.2.0", new(2026, 12, 19), new[]
         {
             "Busca no menu (Ctrl+F): escreva o que você quer, como \"PC esquentando\", e vá direto à tela certa.",
