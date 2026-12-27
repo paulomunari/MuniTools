@@ -19,7 +19,7 @@ public class HelpWindow : Window
 
     public static bool IsOpen => Application.Current.Windows.OfType<HelpWindow>().Any();
 
-    /// Abre a ajuda numa das partes. Com onlyNews, mostra só as novidades e o botão "Entendi".
+    /// Abre a ajuda numa das partes. Com onlyNews, mostra só as novidades da versão instalada e o botão "Entendi".
     public static void Open(int part = HowTo, bool onlyNews = false)
     {
         if (!IsOpen) new HelpWindow(MainWindow.Instance, part, onlyNews).ShowDialog();
@@ -57,7 +57,7 @@ public class HelpWindow : Window
             ok.HorizontalAlignment = HorizontalAlignment.Right; ok.Margin = new Thickness(0); ok.MinWidth = 110; ok.IsDefault = true;
             var foot = new Border { Background = B("Side"), CornerRadius = new CornerRadius(0, 0, 12, 12), Padding = new Thickness(20, 14, 20, 14), Child = ok };
             DockPanel.SetDock(foot, Dock.Bottom); root.Children.Add(foot);
-            body.Content = NewsPart();
+            body.Content = NewsPart(true);
             Loaded += (_, _) => ok.Focus();
         }
         else
@@ -118,10 +118,11 @@ public class HelpWindow : Window
         return sp;
     }
 
-    static UIElement NewsPart()
+    /// Com onlyCurrent (janela que abre depois de atualizar), só a versão instalada; na ajuda, todas.
+    static UIElement NewsPart(bool onlyCurrent = false)
     {
         var sp = new StackPanel();
-        foreach (var e in News.All)
+        foreach (var e in News.All.Where(e => !onlyCurrent || e.Version == Updater.CurrentText))
         {
             var ver = T("Versão " + e.Version, "H2");
             var date = T(e.Date.ToString("d"), "Sub", m: new Thickness(10, 0, 0, 0)); date.VerticalAlignment = VerticalAlignment.Center;
