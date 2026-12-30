@@ -13,7 +13,7 @@ public static class News
     {
         new("1.3.0", new(2026, 12, 23), new[]
         {
-            "Botão \"?\" (ou F1) com ajuda: como usar, novidades, onde ficam seus dados e como relatar um problema.",
+            "Ajuda (F1): como usar, novidades, onde ficam seus dados e como relatar um problema.",
             "Depois de atualizar, o MuniTools mostra uma vez o que mudou.",
         }),
         new("1.2.0", new(2026, 12, 19), new[]

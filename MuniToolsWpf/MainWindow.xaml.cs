@@ -23,7 +23,6 @@ public partial class MainWindow : Window
         Instance = this;
         InitializeComponent();
         DataContext = SensorService.I;
-        System.Windows.Automation.AutomationProperties.SetName(HelpBtn, L.T("Ajuda"));
         SourceInitialized += (_, _) =>
         {
             var h = new WindowInteropHelper(this).Handle; int on = 1;
@@ -46,7 +45,7 @@ public partial class MainWindow : Window
         };
         SensorService.I.TempLimit = AppSettings.I.TempLimit;
         SensorService.I.AlertsEnabled = AppSettings.I.Alerts;
-        _ = System.Threading.Tasks.Task.Run(Auto.RefreshPaths);
+        if (!App.SelfTest && !App.Demo) _ = System.Threading.Tasks.Task.Run(Auto.RefreshPaths);
         SensorService.I.Alert += msg => _tray.ShowBalloonTip(8000, L.T("MuniTools — atenção"), L.T(msg), System.Windows.Forms.ToolTipIcon.Warning);
         Closed += (_, _) => { _tray.Visible = false; _tray.Dispose(); SensorService.I.Stop(); };
 
@@ -58,7 +57,7 @@ public partial class MainWindow : Window
             ContentRendered += async (_, _) =>
             {
                 await System.Threading.Tasks.Task.Delay(8000);
-                try { var u = await Updater.Check(); while (HelpWindow.IsOpen) await System.Threading.Tasks.Task.Delay(1000); if (u != null && IsVisible) await Updater.Offer(u); } catch { }
+                try { var u = await Updater.Check(); while (NewsWindow.IsOpen) await System.Threading.Tasks.Task.Delay(1000); if (u != null && IsVisible) await Updater.Offer(u); } catch { }
             };
         if (!App.Demo) _ = System.Threading.Tasks.Task.Delay(4000).ContinueWith(_ => SensorService.I.SetSecurity(Security.Run()));
         SetupNavGroups();
@@ -67,6 +66,8 @@ public partial class MainWindow : Window
         if (App.SelfTest) Loaded += async (_, _) =>
         {
             var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "clean", "repair", "privacy", "tweaks", "net", "about", "sysinfo", "search", "home" } : null;
+            var only = Environment.GetEnvironmentVariable("MT_TELAS"); // só algumas telas, ex.: MT_TELAS=clean,files
+            if (!string.IsNullOrEmpty(only)) keys = only.Split(',');
             foreach (var k in keys ?? new[] { "security", "updates", "sensors", "disk", "clean", "uninstall", "tweaks", "startup", "net", "sysinfo", "dups", "services", "repair", "procs", "stress", "power", "files", "appx", "privacy", "auto", "boost", "about", "home" })
             {
                 try { if (k == "search") { Navigate("home"); Find.Text = L.Lang == "en" ? "check SSD health" : L.Lang == "es" ? "salud del disco" : "saúde do SSD"; } else { Find.Text = ""; Navigate(k); } } catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {k}: {ex}\n"); }
@@ -75,13 +76,14 @@ public partial class MainWindow : Window
                 Shot(this, k);
             }
             if (!News.HasCurrent) System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO novidades: falta a versão {Updater.CurrentText} em Core/News.cs\n");
-            foreach (var (name, part, onlyNews) in new[] { ("help_howto", HelpWindow.HowTo, false), ("help_news", HelpWindow.WhatsNew, false), ("help_data", HelpWindow.Data, false), ("help_report", HelpWindow.Report, false), ("news", HelpWindow.WhatsNew, true) })
+            foreach (var (name, part) in new[] { ("help_howto", Pages.AboutPage.HowTo), ("help_news", Pages.AboutPage.WhatsNew), ("help_data", Pages.AboutPage.Data), ("help_report", Pages.AboutPage.Report), ("news", -1) })
             {
                 try
                 {
-                    var h = new HelpWindow(this, part, onlyNews); h.Show();
+                    var h = part < 0 ? new NewsWindow(this) : null;
+                    if (h != null) h.Show(); else OpenHelp(part);
                     await System.Threading.Tasks.Task.Delay(800);
-                    Shot(h, name, this); h.Close();
+                    if (h != null) { Shot(h, name, this); h.Close(); } else Shot(this, name);
                     System.IO.File.AppendAllText(App.SelfTestLog, $"ok {name}\n");
                 }
                 catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {name}: {ex}\n"); }
@@ -144,7 +146,8 @@ public partial class MainWindow : Window
     }
 
     // ================= ajuda e novidades =================
-    void OpenHelp(object sender, RoutedEventArgs e) { HelpWindow.Open(); HelpBtn.Focus(); }
+    /// Abre a tela Sobre e ajuda numa das abas.
+    public void OpenHelp(int part = Pages.AboutPage.HowTo) => Page<Pages.AboutPage>("about").ShowTab(part);
 
     void QueueNews(object sender, EventArgs e) => Dispatcher.BeginInvoke(ShowNews, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
 
@@ -156,7 +159,7 @@ public partial class MainWindow : Window
         if (Application.Current.Windows.OfType<Window>().Any(w => w != this && w.IsVisible)) return;
         Activated -= QueueNews;
         News.MarkSeen();
-        HelpWindow.Open(HelpWindow.WhatsNew, true);
+        NewsWindow.Open();
     }
 
     static System.Drawing.Icon AppIcon()
@@ -283,7 +286,7 @@ public partial class MainWindow : Window
         if (i < 0 || i >= _found.Count) return;
         var it = _found[i];
         Find.Text = "";
-        if (it.Key == "help") { HelpWindow.Open(); return; }
+        if (it.Key == "help") { OpenHelp(); return; }
         Navigate(it.Key);
         Host.Focus();
         if (it.Anchor != null) ScrollTo(L.T(it.Anchor));
@@ -329,7 +332,7 @@ public partial class MainWindow : Window
     {
         if (e.Key == System.Windows.Input.Key.F && System.Windows.Input.Keyboard.Modifiers == System.Windows.Input.ModifierKeys.Control)
         { Find.Focus(); Find.SelectAll(); e.Handled = true; return; }
-        if (e.Key == System.Windows.Input.Key.F1) { HelpWindow.Open(); e.Handled = true; return; }
+        if (e.Key == System.Windows.Input.Key.F1) { OpenHelp(); e.Handled = true; return; }
         base.OnPreviewKeyDown(e);
     }
 

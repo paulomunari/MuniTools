@@ -53,7 +53,7 @@ Em vez de instalar quatro ou cinco programas diferentes (um para ver temperatura
 | <img src="docs/telas/boost.png" alt="Acelerar em 1 clique"> | <img src="docs/telas/net.png" alt="Rede e internet"> |
 
 | <img src="docs/telas/search.png" alt="Busca de recursos"> | <img src="docs/telas/sysinfo.png" alt="Meu PC"> |
-| <img src="docs/telas/about.png" alt="Sobre e atualizações"> | |
+| <img src="docs/telas/about.png" alt="Sobre e ajuda"> | |
 
 <sub>Capturas feitas no modo demonstração, com dados de exemplo.</sub>
 
@@ -80,12 +80,12 @@ Gera `dist\portable\MuniTools.exe` (portátil) e `dist\MuniTools-Setup-<versão>
 
 O programa e a página do projeto estão em português (Brasil), inglês e espanhol.
 
-- **Programa:** segue o idioma do Windows (português, espanhol ou, nos demais, inglês). Dá para trocar na tela **Sobre e atualizações** → **Idioma**.
+- **Programa:** segue o idioma do Windows (português, espanhol ou, nos demais, inglês). Dá para trocar na tela **Sobre e ajuda** → **Idioma**.
 - **Página:** [Português](https://paulomunari.com.br/MuniTools/) · [English](https://paulomunari.com.br/MuniTools/en/) · [Español](https://paulomunari.com.br/MuniTools/es/)
 
 ## Atualizações
 
-O MuniTools procura versões novas sozinho (uma vez por dia, dá para desligar) e sempre pergunta antes de instalar. Também dá para procurar na tela **Sobre e atualizações**.
+O MuniTools procura versões novas sozinho (uma vez por dia, dá para desligar) e sempre pergunta antes de instalar. Também dá para procurar na tela **Sobre e ajuda**.
 
 ## Onde baixar
 

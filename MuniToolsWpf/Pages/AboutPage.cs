@@ -12,11 +12,30 @@ public class AboutPage : UserControl
 {
     readonly TextBlock _status = T("", "Sub");
     readonly Button _check;
+    readonly Border _tabs;
+    public const int HowTo = 1, WhatsNew = 2, Data = 3, Report = 4;
+
+    /// Troca a aba e põe o foco nela, para o teclado continuar dali.
+    public void ShowTab(int i)
+    {
+        var tab = (RadioButton)((StackPanel)_tabs.Child).Children[i]; tab.IsChecked = true;
+        Dispatcher.BeginInvoke(() => tab.Focus(), System.Windows.Threading.DispatcherPriority.Input);
+    }
+
+    static Border Card(UIElement part) => new() { Style = S("Card"), Padding = new Thickness(24, 20, 24, 20), Child = part };
+
     UpdateInfo _found;
 
     public AboutPage()
     {
-        Content = Page("Sobre", "Versão, atualizações e onde baixar o MuniTools.", out var root);
+        Content = Page("Sobre e ajuda", "Versão, idioma, como usar o MuniTools e onde ficam seus dados.", out var page);
+        var root = new StackPanel(); var host = new ContentControl { Content = root, Focusable = false };
+        _tabs = Tabs(new[] { "Sobre", "Como usar", "Novidades", "Meus dados", "Relatar problema" }, i =>
+        {
+            host.Content = i switch { HowTo => Card(HelpParts.HowTo()), WhatsNew => Card(HelpParts.News()), Data => Card(HelpParts.Data()), Report => Card(HelpParts.Report()), _ => root };
+            (Content as ScrollViewer)?.ScrollToTop();
+        });
+        page.Children.Add(_tabs); page.Children.Add(host);
 
         // ---- Cabeçalho com logo ----
         var logo = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/Assets/logo256.png")), Width = 64, Height = 64, Margin = new Thickness(0, 0, 18, 0) };
@@ -30,8 +49,7 @@ public class AboutPage : UserControl
 
         // ---- Atualizações ----
         _check = Btn("Procurar atualização", async (_, _) => await Check(true), true, "");
-        root.Children.Add(Section("", "Atualizações", "O MuniTools baixa a versão nova do GitHub e instala por cima, mantendo suas configurações.", out var up, "Accent",
-            Btn("Ver novidades", (_, _) => HelpWindow.Open(HelpWindow.WhatsNew)), _check));
+        root.Children.Add(Section("", "Atualizações", "O MuniTools baixa a versão nova do GitHub e instala por cima, mantendo suas configurações.", out var up, "Accent", _check));
         up.Children.Add(_status);
         var auto = Switch(AppSettings.I.AutoUpdate, v => { AppSettings.I.AutoUpdate = v; AppSettings.I.Save(); });
         up.Children.Add(Row(V(T("Procurar sozinho ao abrir"), T("Uma vez por dia. Sempre pergunta antes de instalar.", "Sub")), auto));
@@ -65,7 +83,6 @@ public class AboutPage : UserControl
         links.Children.Add(Row(V(T("Contato"), T(Updater.Email + ": dúvidas, sugestões e licença comercial", "Sub")), Btn("Enviar e-mail", (_, _) => Updater.Open("mailto:" + Updater.Email), false, "\uE715")));
         links.Children.Add(Row(V(T("GitHub"), T("Código-fonte e versões anteriores", "Sub")),
             Btn("Versões", (_, _) => Updater.Open(Updater.Repo + "/releases"), false, "")));
-        links.Children.Add(Row(V(T("Relatar problema"), T("Abre uma página que monta a mensagem para enviar por e-mail ou pelo GitHub", "Sub")), Btn("Relatar", (_, _) => Updater.Open(Updater.ReportUrl), false, "")));
 
         // ---- Licença ----
         root.Children.Add(Section("", "Licença", "Copyright © 2026 Paulo Munari. Uso e modificação liberados, inclusive em empresas (PolyForm Internal Use 1.0.0). Não é permitido vender nem redistribuir. Sem garantia: use por sua conta.", out var lic, "SubFg",

@@ -16,10 +16,6 @@
             <TextBlock Text="Cuide do seu PC" Style="{StaticResource Sub}" Margin="0,-2,0,0"/>
           </StackPanel>
           </StackPanel>
-          <!-- na altura do nome, para o texto de baixo poder usar a largura toda -->
-          <Button x:Name="HelpBtn" Style="{StaticResource Ghost}" Width="40" Height="40" Padding="0" Margin="0,-7,0,0" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Ajuda (F1)" Click="OpenHelp">
-            <TextBlock Text="&#xE897;" Style="{StaticResource Icon}" FontSize="18" Foreground="{StaticResource SubFg}"/>
-          </Button>
         </Grid>
         <Border DockPanel.Dock="Bottom" Margin="14" Padding="14,12" CornerRadius="8" Background="{StaticResource CardBg}">
           <Grid>
@@ -73,7 +69,7 @@
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE839;" Content="Rede e internet" GroupName="n" Checked="Go" Uid="net"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE7F8;" Content="Meu PC" GroupName="n" Checked="Go" Uid="sysinfo"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE823;" Content="Automação" GroupName="n" Checked="Go" Uid="auto"/>
-          <RadioButton Style="{StaticResource Nav}" Tag="&#xE946;" Content="Sobre e atualizações" GroupName="n" Checked="Go" Uid="about"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE946;" Content="Sobre e ajuda" ToolTip="Ajuda (F1)" GroupName="n" Checked="Go" Uid="about"/>
         </StackPanel>
         </Grid>
         </ScrollViewer>
