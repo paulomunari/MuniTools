@@ -13,7 +13,7 @@ namespace MuniTools;
 
 public class AppItem : Obs
 {
-    ImageSource _icon; bool _iconLoaded;
+    ImageSource _icon; bool _iconLoaded, _sel;
     public string Name { get; init; }
     public string Publisher { get; init; }
     public string Version { get; init; }
@@ -28,6 +28,8 @@ public class AppItem : Obs
     public string RegPath { get; init; }
     public RegistryHive Hive { get; init; }
     public RegistryView View { get; init; }
+    public bool Selected { get => _sel; set => Set(ref _sel, value); }
+    public string Key => $"{Hive}|{View}|{RegPath}|{Name}";
     public string SubLine => string.Join("   •   ", new[] { Publisher, Version, InstalledText }.Where(s => !string.IsNullOrWhiteSpace(s)));
     public string Tech => $"Desinstalar: {Uninstall}\nPasta: {(string.IsNullOrEmpty(Location) ? "—" : Location)}\nRegistro: {(Hive == RegistryHive.CurrentUser ? "HKCU" : "HKLM")}\\{RegPath}";
 
@@ -60,8 +62,34 @@ public class AppItem : Obs
     }
 }
 
+public enum UninstallState { Removed, StillInstalled, Failed, NotStarted }
+public record UninstallResult(AppItem App, UninstallState State, string Error, List<string> Left);
+
 public static class Apps
 {
+    /// Desinstala um por vez. stop só é consultado entre um programa e outro, e as sobras só são procuradas se o programa saiu mesmo.
+    public static List<UninstallResult> RunMany(IReadOnlyList<AppItem> apps, Action<AppItem> run, Func<AppItem, bool> still,
+        Func<AppItem, List<string>> leftovers, Func<bool> stop, Action<int> progress)
+    {
+        var done = new List<UninstallResult>(); var none = new List<string>();
+        for (int i = 0; i < apps.Count; i++)
+        {
+            var a = apps[i];
+            if (stop()) { done.Add(new(a, UninstallState.NotStarted, null, none)); continue; }
+            progress(i);
+            try
+            {
+                if (still(a)) run(a); // pode já ter saído junto com o anterior
+                if (still(a)) { done.Add(new(a, UninstallState.StillInstalled, null, none)); continue; }
+            }
+            catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223) { done.Add(new(a, UninstallState.StillInstalled, null, none)); continue; } // cancelado pelo usuário
+            catch (Exception ex) { done.Add(new(a, UninstallState.Failed, ex.Message, none)); continue; }
+            List<string> left; try { left = leftovers(a); } catch { left = none; }
+            done.Add(new(a, UninstallState.Removed, null, left));
+        }
+        return done;
+    }
+
     public static List<AppItem> Load()
     {
         var list = new List<AppItem>();
@@ -178,8 +206,30 @@ public static class Apps
             }
         // Nunca sugerir pastas raiz do sistema
         var protectedDirs = bases.Select(x => x.TrimEnd('\\')).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        return found.Select(f => f.TrimEnd('\\')).Where(f => !protectedDirs.Contains(f)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        // nem pastas onde outro programa continua instalado
+        var inUse = Load().Where(x => x.Key != a.Key && !string.IsNullOrWhiteSpace(x.Location)).Select(x => x.Location.Trim().Trim('"')).ToList();
+        return found.Select(Full).Where(f => f != null && !protectedDirs.Contains(f) && !IsShared(f) && !HoldsAny(f, inUse)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
+
+    static string Full(string d) { try { return Path.GetFullPath(d).TrimEnd('\\'); } catch { return null; } }
+
+    /// Pastas do Windows e da pessoa, que nunca são sobra de um programa: alguns instaladores anotam Documentos ou System32 como a pasta deles.
+    public static bool IsShared(string dir)
+    {
+        static string F(Environment.SpecialFolder f) => Environment.GetFolderPath(f);
+        var profile = F(Environment.SpecialFolder.UserProfile);
+        var known = Enum.GetValues<Environment.SpecialFolder>().Distinct().Select(F)
+            .Concat(new[] { "Downloads", "Saved Games", "Contacts", "Links", "Searches", "3D Objects", "OneDrive", @"AppData\LocalLow", @"AppData\Local\Temp", @"AppData\Local\Packages", @"AppData\Local\Programs", @"AppData\Local\Microsoft", @"AppData\Roaming\Microsoft" }.Select(x => Path.Combine(profile, x)))
+            .Concat(new[] { Path.Combine(F(Environment.SpecialFolder.CommonApplicationData), "Microsoft"), Path.Combine(F(Environment.SpecialFolder.ProgramFiles), "WindowsApps"), Path.GetTempPath() })
+            .Where(x => !string.IsNullOrEmpty(x));
+        // nada de dentro do Windows ou dos arquivos comuns; das outras, só a própria pasta ou uma que a contenha
+        var whole = new[] { F(Environment.SpecialFolder.Windows), F(Environment.SpecialFolder.CommonProgramFiles), F(Environment.SpecialFolder.CommonProgramFilesX86) }.Where(x => x.Length > 0);
+        return dir.Length <= 3 || HoldsAny(dir, known) || whole.Any(w => HoldsAny(w, new[] { dir }));
+    }
+
+    /// A pasta é, ou contém, alguma das outras?
+    public static bool HoldsAny(string dir, IEnumerable<string> others) =>
+        others.Any(o => (o.Replace('/', '\\').TrimEnd('\\') + "\\").StartsWith(dir.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase));
 
     public static void ToRecycleBin(string dir) =>
         Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(dir, Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs, Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);

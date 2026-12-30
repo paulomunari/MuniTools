@@ -9,6 +9,10 @@ public interface IReloadable { Task Reload(); }
 public partial class App : Application
 {
     public static bool SelfTest, Demo;
+    /// O programa vai fechar de qualquer jeito (Windows desligando ou reinício pedido): não perguntar nem ir para a bandeja.
+    public static bool Ending;
+    public static void Quit() { Ending = true; Current.Shutdown(); }
+    protected override void OnSessionEnding(SessionEndingCancelEventArgs e) { Ending = true; base.OnSessionEnding(e); }
     public static string SelfTestLog => System.IO.Path.Combine(System.AppContext.BaseDirectory, "selftest.log");
     protected override void OnStartup(StartupEventArgs e)
     {

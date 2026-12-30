@@ -18,6 +18,7 @@ public class BoostPage : UserControl
 
     readonly List<Step> _steps;
     readonly Button _go;
+    readonly SelectionBar _bar = new() { Margin = new Thickness(6, 10, 0, 0) };
     readonly TextBlock _summary = T("", "H2", m: new Thickness(0, 4, 0, 0));
     bool _running;
 
@@ -68,6 +69,7 @@ public class BoostPage : UserControl
             s.Box = new CheckBox { IsChecked = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 14, 0) };
             s.Icon = Ui.Icon(s.Glyph, 18, "Accent"); s.Icon.Width = 28;
             s.Status = T("", "Sub", wrap: false); s.Status.VerticalAlignment = VerticalAlignment.Center; s.Status.MaxWidth = 420;
+            s.Box.Click += (_, _) => _bar.Clicked(s);
             var left = new DockPanel();
             DockPanel.SetDock(s.Box, Dock.Left); left.Children.Add(s.Box);
             DockPanel.SetDock(s.Icon, Dock.Left); left.Children.Add(s.Icon);
@@ -79,7 +81,9 @@ public class BoostPage : UserControl
         var head = new DockPanel();
         DockPanel.SetDock(_go, Dock.Right); head.Children.Add(_go);
         head.Children.Add(V(T("O que vai ser feito", "H2"), T("Leva de 2 a 5 minutos. Pode continuar usando o PC enquanto isso.", "Sub")));
-        root.Children.Add(new Border { Style = S("Card"), Child = V(head, card, _summary) });
+        root.Children.Add(new Border { Style = S("Card"), Child = V(head, _bar, card, _summary) });
+        _bar.Setup(() => _steps, s => ((Step)s).Box.IsChecked == true, (s, v) => ((Step)s).Box.IsChecked = v, _ => true,
+            changed: () => _go.IsEnabled = !_running && _steps.Any(s => s.Box.IsChecked == true));
         root.Children.Add(T("Quer mais? Depois rode o Teste de estresse para conferir o resfriamento e veja Espaço em disco para achar o que está ocupando o SSD.", "Sub", m: new Thickness(4, 4, 0, 0)));
     }
 
@@ -105,7 +109,9 @@ public class BoostPage : UserControl
         if (_running) return;
         var todo = _steps.Where(s => s.Box.IsChecked == true).ToList();
         if (todo.Count == 0) return;
+        using var work = Work.Begin();
         _running = true; _go.IsEnabled = false; _go.Content = "Acelerando...";
+        _bar.IsEnabled = false;
         foreach (var s in _steps) s.Box.IsEnabled = false;
         _summary.Text = "";
         foreach (var s in todo)
@@ -113,12 +119,13 @@ public class BoostPage : UserControl
             s.Status.Text = "Fazendo..."; s.Status.Foreground = B("Accent"); s.Icon.Text = "";
             try
             {
-                var r = await s.Run();
+                string r;
+                if (App.Demo) { await Task.Delay(500); r = "Concluído"; } else r = await s.Run();
                 s.Status.Text = r; s.Status.Foreground = B("Good"); s.Icon.Text = ""; s.Icon.Foreground = B("Good");
             }
             catch (Exception ex) { s.Status.Text = "Falhou: " + ex.Message; s.Status.Foreground = B("Warn"); s.Icon.Text = ""; s.Icon.Foreground = B("Warn"); }
         }
-        AppSettings.I.BoostDone = true; AppSettings.I.Save();
+        if (!App.Demo) { AppSettings.I.BoostDone = true; AppSettings.I.Save(); }
         _summary.Text = "Pronto! Reinicie o PC para todos os ajustes fazerem efeito.";
         _summary.Foreground = B("Good");
         _go.Content = "Concluído"; _running = false;

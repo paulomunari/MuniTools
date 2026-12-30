@@ -69,8 +69,9 @@ public class AboutPage : UserControl
             AppSettings.I.Language = code; AppSettings.I.Save();
             if (Dialog.Ask("Reiniciar o MuniTools?", "O idioma muda depois de reiniciar o MuniTools. Reiniciar agora?", "Reiniciar agora", "Depois"))
             {
+                if (Work.Blocked()) return;
                 try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = true }); } catch { return; }
-                Application.Current.Shutdown();
+                App.Quit();
             }
         };
         root.Children.Add(Section("\uF2B7", "Idioma", "Português, inglês ou espanhol. No automático, segue o idioma do Windows.", out var lg, "Accent"));

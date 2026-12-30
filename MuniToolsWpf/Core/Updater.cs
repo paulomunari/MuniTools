@@ -98,10 +98,11 @@ public static class Updater
     /// Confere de novo, porque o arquivo ficou na pasta temporária enquanto a janela esperava o OK.
     public static void Apply(string setup, UpdateInfo u)
     {
+        if (Work.Blocked()) return;
         using var locked = OpenVerified(setup, u);
         bool installed = Installer.InstalledDir() != null;
         Process.Start(new ProcessStartInfo(setup, installed ? "--update" : "") { UseShellExecute = true });
-        System.Windows.Application.Current.Shutdown();
+        App.Quit();
     }
 
     public static void Open(string url) { try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { } }

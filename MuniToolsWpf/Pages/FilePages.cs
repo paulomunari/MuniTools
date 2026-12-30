@@ -27,7 +27,45 @@ public class FilesPage : UserControl
         foreach (var t in _tabs) root.Children.Add(t);
         _tabs[1].Visibility = _tabs[2].Visibility = Visibility.Collapsed;
         BuildLarge(); BuildOrganize(); BuildShred();
+        if (App.Demo) Loaded += (_, _) => { if (_large.Count == 0) ScanLarge(_largeGo, null); };
     }
+
+    /// Linha com caixa de marcação ligada a FileEntry.Selected e à barra da lista.
+    static Border FileRow(FileEntry fe, string detail, SelectionBar bar)
+    {
+        var cb = new CheckBox { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
+        cb.SetBinding(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, new Binding(nameof(FileEntry.Selected)) { Source = fe, Mode = BindingMode.TwoWay });
+        cb.Click += (_, _) => bar.Clicked(fe);
+        var size = T(Util.Size(fe.Size), "H2", wrap: false); size.Width = 90;
+        var left = new DockPanel(); DockPanel.SetDock(cb, Dock.Left); left.Children.Add(cb); DockPanel.SetDock(size, Dock.Left); left.Children.Add(size);
+        left.Children.Add(V(T(fe.Name, wrap: false), T(detail, "Sub", wrap: false)));
+        return Row(left, Btn("Abrir pasta", (_, _) => Util.OpenInExplorer(fe.Path), false));
+    }
+
+    static void Setup(SelectionBar bar, Func<List<FileEntry>> list, Action changed) =>
+        bar.Setup(() => list(), f => ((FileEntry)f).Selected, (f, v) => ((FileEntry)f).Selected = v, size: f => ((FileEntry)f).Size, changed: changed);
+
+    /// Resultado de mandar arquivos para a Lixeira: só comemora se todos foram.
+    static void Report(int ok, int total)
+    {
+        if (ok == total) Dialog.Show("Pronto", $"{ok} arquivo(s) foram para a Lixeira. Esvazie a Lixeira para liberar o espaço.", DlgKind.Success);
+        else Dialog.Show("Alguns arquivos ficaram", $"{ok} de {total} foram para a Lixeira. Os outros continuam no lugar: podem estar abertos em algum programa. Feche-o e tente de novo.", DlgKind.Warning);
+    }
+
+    static FileEntry DemoFile(string path, double mb, int days, bool sel = false) =>
+        new() { Path = @"C:\Users\Usuario\" + path, Size = (long)(mb * 1048576), Modified = DateTime.Today.AddDays(-days), Selected = sel };
+
+    static List<FileEntry> DemoLarge() => new()
+    {
+        DemoFile(@"Videos\aniversario-4k.mp4", 8420, 512), DemoFile(@"Downloads\sistema-antigo.iso", 5630, 803), DemoFile(@"Documents\Backup\backup-notebook.zip", 3275, 690),
+        DemoFile(@"Videos\gravacao-de-tela.mkv", 1890, 64), DemoFile(@"Downloads\curso-completo.zip", 1240, 377), DemoFile(@"Desktop\projeto-video.mov", 760, 21),
+    };
+
+    static List<FileEntry> DemoInstallers() => new()
+    { DemoFile(@"Downloads\editor-de-fotos-setup.exe", 412, 95, true), DemoFile(@"Downloads\player-de-musica.msi", 118, 210, true), DemoFile(@"Downloads\leitor-de-pdf.exe", 64, 48, true) };
+
+    static Dictionary<string, List<string>> DemoPlan() => new[] { ("Imagens", 24), ("Documentos", 17), ("Instaladores", 9), ("Compactados", 6), ("Vídeos", 3) }
+        .ToDictionary(x => x.Item1, x => Enumerable.Repeat("", x.Item2).ToList());
 
     // ---------- Grandes e antigos ----------
     string _root = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -36,20 +74,23 @@ public class FilesPage : UserControl
     readonly CheckBox _appData = new() { Content = "Pular AppData (dados de programas)", IsChecked = true, Margin = new Thickness(16, 0, 0, 0) };
     readonly StackPanel _largeList = new();
     readonly TextBlock _largeSum = T("", "H2");
+    readonly SelectionBar _largeBar = new() { Margin = new Thickness(-10, 6, 0, 0) }, _instBar = new() { Margin = new Thickness(-10, 8, 0, 0) };
     Button _largeDel;
     List<FileEntry> _large = new();
     Border _largeCard;
+    Button _largeGo;
     CancellationTokenSource _largeCts;
 
     void BuildLarge()
     {
         foreach (var (t, v) in new[] { ("100 MB", 100L << 20), ("500 MB", 500L << 20), ("1 GB", 1L << 30), ("5 GB", 5L << 30) }) _min.Items.Add(new ComboBoxItem { Content = t, Tag = v });
         _min.SelectedIndex = 1;
-        var folderText = T(_root, "Sub", wrap: false);
+        var folderText = T(Demo.MaskIf(_root), "Sub", wrap: false);
         var pick = Btn("Trocar pasta", (_, _) => { var f = PickFolder("Onde procurar arquivos grandes?"); if (f != null) { _root = f; folderText.Text = f; } });
         pick.Margin = new Thickness(12, 0, 0, 0); pick.Padding = new Thickness(12, 5, 12, 5); folderText.VerticalAlignment = VerticalAlignment.Center;
         var scan = Btn("Procurar", ScanLarge, true, "");
         var sec = Section("", "Arquivos grandes e esquecidos", "Vídeos, ISOs, backups antigos e instaladores que ficaram para trás.", out var body, "Accent", scan);
+        _largeGo = scan;
         var lbl = T("Procurar em: ", "Sub"); lbl.VerticalAlignment = VerticalAlignment.Center;
         body.Children.Add(H(lbl, folderText, pick));
         ((FrameworkElement)body.Children[^1]).Margin = new Thickness(0, 10, 0, 0);
@@ -60,7 +101,8 @@ public class FilesPage : UserControl
         _tabs[0].Children.Add(sec);
 
         _largeDel = Btn("Mover marcados para a Lixeira", DeleteLarge, true); _largeDel.IsEnabled = false;
-        var bar = new DockPanel(); DockPanel.SetDock(_largeDel, Dock.Right); bar.Children.Add(_largeDel); bar.Children.Add(_largeSum);
+        var bar = new DockPanel(); DockPanel.SetDock(_largeDel, Dock.Right); bar.Children.Add(_largeDel); bar.Children.Add(V(_largeSum, _largeBar));
+        Setup(_largeBar, () => _large, UpdateLarge);
         _largeCard = new Border { Style = S("Card"), Child = V(bar, _largeList), Visibility = Visibility.Collapsed };
         _tabs[0].Children.Add(_largeCard);
     }
@@ -70,31 +112,24 @@ public class FilesPage : UserControl
         if (_largeCts != null) { _largeCts.Cancel(); return; }
         _largeCts = new CancellationTokenSource();
         var b = (Button)s; b.Content = "Parar"; _largeCard.Visibility = Visibility.Visible; _largeSum.Text = "";
+        _large = new(); _largeBar.Refresh(); UpdateLarge(); _largeSum.Text = "";
         _largeList.Children.Clear(); _largeList.Children.Add(Loader("Procurando arquivos grandes..."));
         long min = (long)((ComboBoxItem)_min.SelectedItem).Tag; bool old = _old.IsChecked == true, skip = _appData.IsChecked == true; var root = _root; var ct = _largeCts.Token;
-        try { _large = await Task.Run(() => Files.Large(root, min, old, skip, ct)); } catch (OperationCanceledException) { _large = new(); }
+        Exception error = null;
+        try { _large = App.Demo ? DemoLarge() : await Task.Run(() => Files.Large(root, min, old, skip, ct)); } catch (OperationCanceledException) { _large = new(); }
+        catch (Exception ex) { _large = new(); error = ex; }
         _largeCts = null; b.Content = "Procurar";
         _largeList.Children.Clear();
-        if (_large.Count == 0) { _largeSum.Text = "Nada encontrado com esses filtros."; return; }
-        foreach (var f in _large)
-        {
-            var fe = f;
-            var cb = new CheckBox { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
-            cb.SetBinding(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, new Binding(nameof(FileEntry.Selected)) { Source = fe, Mode = BindingMode.TwoWay });
-            cb.Checked += (_, _) => UpdateLarge(); cb.Unchecked += (_, _) => UpdateLarge();
-            var size = T(Util.Size(fe.Size), "H2", wrap: false); size.Width = 90;
-            var left = new DockPanel(); DockPanel.SetDock(cb, Dock.Left); left.Children.Add(cb); DockPanel.SetDock(size, Dock.Left); left.Children.Add(size);
-            left.Children.Add(V(T(fe.Name, wrap: false), T($"{Path.GetDirectoryName(fe.Path)}   •   modificado em {fe.Modified:dd/MM/yyyy}", "Sub", wrap: false)));
-            _largeList.Children.Add(Row(left, Btn("Abrir pasta", (_, _) => Util.OpenInExplorer(fe.Path), false)));
-        }
-        UpdateLarge();
+        foreach (var f in _large) _largeList.Children.Add(FileRow(f, $"{Path.GetDirectoryName(f.Path)}   •   modificado em {f.Modified:dd/MM/yyyy}", _largeBar));
+        _largeBar.Refresh(); UpdateLarge();
+        if (error != null) { _largeSum.Text = error is DirectoryNotFoundException ? "A pasta não existe mais ou o disco foi retirado. Escolha outra." : "Não foi possível terminar a busca. Tente de novo."; _largeSum.ToolTip = error.Message; }
+        else _largeSum.ToolTip = null;
     }
 
     void UpdateLarge()
     {
-        var sel = _large.Where(f => f.Selected).ToList();
-        _largeSum.Text = sel.Count == 0 ? $"{_large.Count} arquivo(s), {Util.Size(_large.Sum(f => f.Size))} no total. Marque o que quer apagar." : $"{sel.Count} marcado(s)  •  libera {Util.Size(sel.Sum(f => f.Size))}";
-        _largeDel.IsEnabled = sel.Count > 0;
+        _largeSum.Text = _large.Count == 0 ? "Nada encontrado com esses filtros." : $"{_large.Count} arquivo(s), {Util.Size(_large.Sum(f => f.Size))} no total. Marque o que quer apagar.";
+        _largeDel.IsEnabled = _large.Any(f => f.Selected);
     }
 
     async void DeleteLarge(object s, RoutedEventArgs e)
@@ -102,9 +137,10 @@ public class FilesPage : UserControl
         var sel = _large.Where(f => f.Selected).ToList();
         if (!Dialog.Ask("Mover para a Lixeira", $"Mover {sel.Count} arquivo(s) ({Util.Size(sel.Sum(f => f.Size))}) para a Lixeira? Você ainda pode recuperá-los de lá.", "Mover", "Cancelar", DlgKind.Question,
             sel.Take(8).Select(f => f.Path).ToList())) return;
-        int n = await Task.Run(() => Files.ToRecycleBin(sel.Select(f => f.Path)));
-        Dialog.Show("Pronto", $"{n} arquivo(s) foram para a Lixeira. Esvazie a Lixeira para liberar o espaço.", DlgKind.Success);
-        ScanLarge(new Button(), null);
+        _largeDel.IsEnabled = false;
+        int n = App.Demo ? sel.Count : await Task.Run(() => Files.ToRecycleBin(sel.Select(f => f.Path)));
+        Report(n, sel.Count);
+        if (_largeCts == null) ScanLarge(_largeGo, null);
     }
 
     // ---------- Organizar Downloads ----------
@@ -119,7 +155,7 @@ public class FilesPage : UserControl
         body.Children.Add(_orgPreview);
         _undo = Btn("Desfazer última organização", async (_, _) =>
         {
-            int n = await Task.Run(Files.Undo);
+            int n = App.Demo ? 0 : await Task.Run(Files.Undo);
             Dialog.Show("Desfeito", $"{n} arquivo(s) voltaram para onde estavam.", DlgKind.Success);
             await LoadOrganize();
         });
@@ -133,9 +169,9 @@ public class FilesPage : UserControl
     async Task LoadOrganize()
     {
         _orgPreview.Children.Clear(); _orgPreview.Children.Add(Loader("Olhando a pasta Downloads..."));
-        var (plan, inst) = await Task.Run(() => (Files.Plan(), Files.OldInstallers()));
+        var (plan, inst) = App.Demo ? (DemoPlan(), DemoInstallers()) : await Task.Run(() => (Files.Plan(), Files.OldInstallers()));
         _orgPreview.Children.Clear();
-        _undo.Visibility = Files.CanUndo ? Visibility.Visible : Visibility.Collapsed;
+        _undo.Visibility = !App.Demo && Files.CanUndo ? Visibility.Visible : Visibility.Collapsed;
         if (plan.Count == 0) _orgPreview.Children.Add(T("A pasta Downloads já está organizada (não há arquivos soltos).", "Sub", m: new Thickness(0, 8, 0, 0)));
         else
         {
@@ -148,24 +184,26 @@ public class FilesPage : UserControl
 
         _installers.Children.Clear();
         if (inst.Count == 0) { _installers.Children.Add(T("Nenhum instalador antigo.", "Sub", m: new Thickness(0, 8, 0, 0))); return; }
-        foreach (var f in inst.Take(30))
+        Button del = null;
+        void Update() => del.IsEnabled = inst.Any(i => i.Selected);
+        del = Btn("Mover marcados para a Lixeira", async (_, _) =>
         {
-            var fe = f;
-            _installers.Children.Add(Row(V(T(fe.Name, wrap: false), T($"{Util.Size(fe.Size)}   •   baixado em {fe.Modified:dd/MM/yyyy}", "Sub")), Btn("Abrir pasta", (_, _) => Util.OpenInExplorer(fe.Path))));
-        }
-        var del = Btn($"Mover os {inst.Count} para a Lixeira ({Util.Size(inst.Sum(i => i.Size))})", async (_, _) =>
-        {
-            if (!Dialog.Ask("Apagar instaladores", $"Mover {inst.Count} instalador(es) antigos para a Lixeira?", "Mover", "Cancelar", DlgKind.Question)) return;
-            await Task.Run(() => Files.ToRecycleBin(inst.Select(i => i.Path)));
+            var sel = inst.Where(i => i.Selected).ToList();
+            if (!Dialog.Ask("Apagar instaladores", $"Mover {sel.Count} arquivo(s) ({Util.Size(sel.Sum(i => i.Size))}) para a Lixeira? Você ainda pode recuperá-los de lá.", "Mover", "Cancelar", DlgKind.Question,
+                sel.Take(15).Select(i => i.Name))) return;
+            del.IsEnabled = false;
+            Report(App.Demo ? sel.Count : await Task.Run(() => Files.ToRecycleBin(sel.Select(i => i.Path))), sel.Count);
             await LoadOrganize();
         }, true);
-        del.Margin = new Thickness(0, 10, 0, 0); del.HorizontalAlignment = HorizontalAlignment.Left;
-        _installers.Children.Add(del);
+        Setup(_instBar, () => inst, Update); Update();
+        var top = new DockPanel(); DockPanel.SetDock(del, Dock.Right); top.Children.Add(del); top.Children.Add(_instBar);
+        _installers.Children.Add(top);
+        foreach (var f in inst) _installers.Children.Add(FileRow(f, $"baixado em {f.Modified:dd/MM/yyyy}", _instBar));
     }
 
     async void Organize(object s, RoutedEventArgs e)
     {
-        var (moved, failed) = await Task.Run(Files.Organize);
+        var (moved, failed) = App.Demo ? (0, 0) : await Task.Run(Files.Organize);
         Dialog.Show("Downloads organizados", $"{moved} arquivo(s) foram para subpastas." + (failed > 0 ? $"\n{failed} não puderam ser movidos (provavelmente estão abertos)." : ""), DlgKind.Success);
         await LoadOrganize();
     }
@@ -180,7 +218,9 @@ public class FilesPage : UserControl
         _shredBtn = Btn("Apagar para sempre", Shred, true, ""); _shredBtn.IsEnabled = false;
         var sec = Section("", "Destruidor de arquivos", "Escreve dados aleatórios por cima do arquivo antes de apagar, para que programas de recuperação não consigam trazê-lo de volta. Não passa pela Lixeira.",
             out var body, "Bad", Btn("Escolher arquivos...", Pick, false, ""), _shredBtn);
-        body.Children.Add(Row(H(Icon("", 14, "Warn"), T("  Em SSDs (como o seu Kingston), o próprio disco pode guardar cópias internas. A garantia é total em HDs e pendrives; em SSD, é a melhor proteção possível sem criptografia.", "Sub"))));
+        var warn = new DockPanel(); warn.Children.Add(Icon("", 14, "Warn")); // DockPanel: o texto quebra linha em vez de ser cortado
+        warn.Children.Add(T("Em SSDs, o próprio disco pode guardar cópias internas. A garantia é total em HDs e pendrives; em SSD, é a melhor proteção possível sem criptografia.", "Sub", m: new Thickness(10, 0, 0, 0)));
+        body.Children.Add(Row(warn));
         body.Children.Add(_shredList);
         _tabs[2].Children.Add(sec);
     }
@@ -211,8 +251,8 @@ public class FilesPage : UserControl
         if (!Dialog.Ask("Apagar para sempre", $"Destruir {_shred.Count} arquivo(s)? Isso NÃO pode ser desfeito e eles não vão para a Lixeira.", "Destruir", "Cancelar", DlgKind.Danger,
             _shred.Take(8).ToList())) return;
         var list = _shred.ToList();
-        int ok = await Task.Run(() => list.Count(Files.Shred));
-        _shred.RemoveAll(f => !File.Exists(f));
+        int ok = App.Demo ? list.Count : await Task.Run(() => list.Count(Files.Shred));
+        _shred.RemoveAll(f => App.Demo || !File.Exists(f));
         RefreshShred();
         Dialog.Show(ok == list.Count ? "Destruídos" : "Alguns falharam", ok == list.Count ? $"{ok} arquivo(s) apagados de forma definitiva." : $"{ok} de {list.Count} destruídos. Os outros estão abertos em algum programa.",
             ok == list.Count ? DlgKind.Success : DlgKind.Warning);
@@ -224,32 +264,74 @@ public class AppxPage : UserControl
 {
     readonly StackPanel _list = new();
     readonly CheckBox _onlyBloat = new() { Content = "Mostrar só os recomendados para remover", IsChecked = true };
-    List<AppxItem> _all;
-    bool _loaded;
+    readonly SelectionBar _bar = new();
+    readonly TextBlock _hidden = T("", "Sub", fg: "Warn", m: new Thickness(10, 2, 0, 0));
+    readonly HashSet<AppxItem> _sel = new();
+    readonly Dictionary<AppxItem, CheckBox> _boxes = new();
+    readonly Button _removeSel;
+    List<AppxItem> _all, _show = new();
+    bool _loaded, _running;
 
     public AppxPage()
     {
         Content = Page("Apps do Windows", "Aplicativos que já vêm com o Windows ou da Microsoft Store. Muitos ninguém usa e só ocupam espaço ou rodam em segundo plano.", out var root);
         _onlyBloat.Checked += (_, _) => Render(); _onlyBloat.Unchecked += (_, _) => Render();
-        var removeAll = Btn("Remover todos os recomendados", RemoveAll, true);
+        _removeSel = Btn("Remover marcados", RemoveMarked, true); _removeSel.IsEnabled = false;
         root.Children.Add(Section("", "Aplicativos instalados", "Remover é seguro: qualquer um pode ser instalado de novo pela Microsoft Store. Os essenciais (Store, winget, Edge) ficam protegidos.",
-            out var body, "Accent", removeAll));
+            out var body, "Accent", _removeSel));
         body.Children.Add(new Border { Margin = new Thickness(0, 10, 0, 0), Child = _onlyBloat });
+        _hidden.Visibility = Visibility.Collapsed;
+        body.Children.Add(V(_bar, _hidden)); ((FrameworkElement)body.Children[^1]).Margin = new Thickness(-10, 8, 0, 0);
+        _bar.Setup(() => _show, a => _sel.Contains(a), (a, v) => Mark((AppxItem)a, v), a => ((AppxItem)a).Bloat, a => CanRemove((AppxItem)a), changed: Marks);
         root.Children.Add(_list);
         Loaded += async (_, _) =>
         {
             if (_loaded) return; _loaded = true;
             _list.Children.Add(Loader("Listando aplicativos do Windows..."));
-            _all = await Task.Run(Appx.Load);
+            _all = App.Demo ? DemoApps() : await Task.Run(Appx.Load);
             Render();
         };
+    }
+
+    static bool CanRemove(AppxItem a) => !a.Essential && !a.Removed;
+    void Mark(AppxItem a, bool on)
+    {
+        if (on && CanRemove(a)) _sel.Add(a); else _sel.Remove(a);
+        if (_boxes.TryGetValue(a, out var b)) { b.IsChecked = _sel.Contains(a); b.IsEnabled = CanRemove(a); }
+    }
+
+    void Marks()
+    {
+        int hidden = _sel.Count(a => !_show.Contains(a));
+        _removeSel.IsEnabled = _sel.Count > 0 && !_running;
+        _hidden.Visibility = hidden > 0 ? Visibility.Visible : Visibility.Collapsed;
+        _hidden.Text = L.N(hidden, "Mais {0} marcado, escondido pelo filtro", "Mais {0} marcados, escondidos pelo filtro");
+    }
+
+    static List<AppxItem> DemoApps()
+    {
+        AppxItem A(string friendly, string name, bool bloat = false, bool essential = false) => new() { Friendly = friendly, Name = name, Full = name, Family = name, Bloat = bloat, Essential = essential };
+        return new()
+        {
+            A("Clima", "Microsoft.BingWeather", true), A("Clipchamp (editor de vídeo)", "Clipchamp.Clipchamp", true), A("Dicas", "Microsoft.Getstarted", true), A("Hub de Comentários", "Microsoft.WindowsFeedbackHub", true),
+            A("Mapas", "Microsoft.WindowsMaps", true), A("Notícias", "Microsoft.BingNews", true), A("Paciência (Solitaire)", "Microsoft.MicrosoftSolitaireCollection", true),
+            A("Bloco de Notas", "Microsoft.WindowsNotepad", essential: true), A("Calculadora", "Microsoft.WindowsCalculator"), A("Fotos", "Microsoft.Windows.Photos"), A("Microsoft Store", "Microsoft.WindowsStore", essential: true),
+        };
+    }
+
+    static bool RemoveOne(AppxItem a)
+    {
+        if (a.Essential) return false;
+        if (App.Demo) { Thread.Sleep(300); return true; }
+        try { return Appx.Remove(a); } catch { return false; }
     }
 
     void Render()
     {
         if (_all == null) return;
-        _list.Children.Clear();
-        var show = _all.Where(a => _onlyBloat.IsChecked != true || a.Bloat).ToList();
+        _list.Children.Clear(); _boxes.Clear();
+        var show = _show = _all.Where(a => _onlyBloat.IsChecked != true || a.Bloat).ToList();
+        _bar.Refresh(); Marks();
         if (show.Count == 0) { _list.Children.Add(new Border { Style = S("Card"), Child = T("Nenhum app desnecessário encontrado. O Windows já está enxuto.", fg: "Good") }); return; }
         foreach (var a in show)
         {
@@ -264,31 +346,48 @@ public class AppxPage : UserControl
                     var b = Btn("Remover", async (s, _) =>
                     {
                         ((Button)s).IsEnabled = false; ((Button)s).Content = "Removendo...";
-                        app.Removed = await Task.Run(() => Appx.Remove(app));
+                        app.Removed = await Task.Run(() => RemoveOne(app));
                         if (!app.Removed) Dialog.Show("Não foi possível", $"O Windows não deixou remover \"{app.Friendly}\".", DlgKind.Warning);
-                        SetStatus();
+                        SetStatus(); Mark(app, _sel.Contains(app)); _bar.Refresh(); Marks();
                     });
                     if (app.Essential) { b.IsEnabled = false; b.ToolTip = "Necessário para o Windows ou para instalar outros programas."; }
                     status.Content = b;
                 }
             }
             SetStatus();
-            var row = Row(V(name, T(app.Name, "Sub", wrap: false)), status);
+            var box = new CheckBox { IsChecked = _sel.Contains(app), IsEnabled = CanRemove(app), Margin = new Thickness(0, 0, 14, 0) };
+            box.Click += (_, _) => { Mark(app, box.IsChecked == true); _bar.Clicked(app); };
+            _boxes[app] = box;
+            var left = new DockPanel(); DockPanel.SetDock(box, Dock.Left); left.Children.Add(box); left.Children.Add(V(name, T(app.Name, "Sub", wrap: false)));
+            var row = Row(left, status);
             row.Background = B("CardBg"); row.Margin = new Thickness(0, 0, 12, 6);
             _list.Children.Add(row);
         }
     }
 
-    async void RemoveAll(object s, RoutedEventArgs e)
+    async void RemoveMarked(object s, RoutedEventArgs e)
     {
-        if (_all == null) return;
-        var bloat = _all.Where(a => a.Bloat && !a.Removed).ToList();
-        if (bloat.Count == 0) { Dialog.Show("Nada a remover", "Não há apps recomendados para remover.", DlgKind.Info); return; }
-        if (!Dialog.Ask("Remover apps", $"Remover {bloat.Count} aplicativo(s)? Dá para reinstalar qualquer um pela Microsoft Store.", "Remover", "Cancelar", DlgKind.Question,
-            bloat.Select(b => b.Friendly).ToList())) return;
-        int ok = await Dialog.Progress("Removendo apps", "Isso leva alguns segundos por aplicativo...",
-            () => Task.Run(() => bloat.Count(a => a.Removed = Appx.Remove(a))),
-            n => ("Pronto", $"{n} de {bloat.Count} aplicativo(s) removidos.", DlgKind.Success));
-        Render();
+        if (_all == null || _running) return;
+        var sel = _all.Where(a => _sel.Contains(a) && CanRemove(a)).ToList();
+        if (sel.Count == 0) return;
+        if (!Dialog.Ask("Remover apps", $"Remover {sel.Count} aplicativo(s)? Dá para reinstalar qualquer um pela Microsoft Store.", "Remover", "Cancelar", DlgKind.Question,
+            sel.Select(a => _show.Contains(a) ? L.T(a.Friendly) : $"{L.T(a.Friendly)}  (escondido pelo filtro)").ToList())) return;
+        using var work = Work.Begin();
+        _running = true; IsHitTestVisible = false; Marks();
+        try
+        {
+            await Dialog.Progress("Removendo apps", "Isso leva alguns segundos por aplicativo...",
+                () => Task.Run(() => sel.Where(a => !RemoveOne(a)).ToList()),
+                failed =>
+                {
+                    foreach (var a in sel.Except(failed)) { a.Removed = true; _sel.Remove(a); }
+                    Render();
+                    int ok = sel.Count - failed.Count;
+                    var msg = L.T($"{ok} de {sel.Count} aplicativo(s) removidos.");
+                    if (failed.Count > 0) msg += "\n" + L.T("O Windows não deixou remover:") + "\n" + string.Join("\n", failed.Select(a => "•  " + L.T(a.Friendly)));
+                    return (failed.Count == 0 ? "Pronto" : "Alguns apps ficaram", msg, failed.Count == 0 ? DlgKind.Success : DlgKind.Warning);
+                });
+        }
+        finally { _running = false; IsHitTestVisible = true; Marks(); }
     }
 }

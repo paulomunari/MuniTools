@@ -35,7 +35,8 @@ public static class Driver
 
     public static void RestartApp()
     {
+        if (Work.Blocked()) return;
         Process.Start(new ProcessStartInfo(Environment.ProcessPath) { UseShellExecute = true });
-        System.Windows.Application.Current.Shutdown();
+        App.Quit();
     }
 }

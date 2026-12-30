@@ -13,7 +13,17 @@ public partial class MainWindow : Window
     readonly Dictionary<string, UserControl> _pages = new();
     readonly System.Windows.Forms.NotifyIcon _tray;
     public static MainWindow Instance { get; private set; }
-    bool _exit, _hintShown;
+    bool _exit, _hintShown, _asking, _sure;
+    void AskExit()
+    {
+        try
+        {
+            ShowFromTray();
+            if (!Dialog.Ask("Sair com algo em andamento?", "Uma operação ainda não terminou. Se você sair, ela pode ficar pela metade ou continuar sozinha, e o resultado não aparece.", "Sair mesmo assim", "Ficar", DlgKind.Warning)) return;
+            _sure = _exit = true; Close();
+        }
+        finally { _asking = false; }
+    }
     void ShowFromTray() { Show(); ShowInTaskbar = true; WindowState = WindowState.Normal; Activate(); }
 
     [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int attr, ref int v, int size);
@@ -37,6 +47,15 @@ public partial class MainWindow : Window
         _tray.ContextMenuStrip = menu;
         Closing += (_, e) =>
         {
+            if (App.Ending) return; // o Windows está desligando ou o próprio programa vai reiniciar
+            // sair no meio cortaria uma cópia ou deixaria um instalador rodando sozinho.
+            // O WPF não deixa mostrar a janela enquanto ela fecha: cancela e pergunta em seguida
+            if ((_exit || !AppSettings.I.CloseToTray) && !App.SelfTest && !_sure && Work.Busy)
+            {
+                e.Cancel = true; _exit = false;
+                if (!_asking) { _asking = true; Dispatcher.BeginInvoke(AskExit); }
+                return;
+            }
             if (!_exit && !App.SelfTest && AppSettings.I.CloseToTray)
             {
                 e.Cancel = true; Hide();
@@ -65,7 +84,7 @@ public partial class MainWindow : Window
         if (News.Pending()) Activated += QueueNews;
         if (App.SelfTest) Loaded += async (_, _) =>
         {
-            var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "clean", "repair", "privacy", "tweaks", "net", "about", "sysinfo", "search", "home" } : null;
+            var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "uninstall", "clean", "repair", "privacy", "tweaks", "net", "about", "sysinfo", "search", "home" } : null;
             var only = Environment.GetEnvironmentVariable("MT_TELAS"); // só algumas telas, ex.: MT_TELAS=clean,files
             if (!string.IsNullOrEmpty(only)) keys = only.Split(',');
             foreach (var k in keys ?? new[] { "security", "updates", "sensors", "disk", "clean", "uninstall", "tweaks", "startup", "net", "sysinfo", "dups", "services", "repair", "procs", "stress", "power", "files", "appx", "privacy", "auto", "boost", "about", "home" })
