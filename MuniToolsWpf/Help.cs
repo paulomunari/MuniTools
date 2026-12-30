@@ -22,7 +22,7 @@ public class NewsWindow : Window
         Title = "Novidades do MuniTools";
         WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
         ResizeMode = ResizeMode.NoResize; ShowInTaskbar = false; WindowStartupLocation = WindowStartupLocation.Manual;
-        FontFamily = owner.FontFamily; FontSize = owner.FontSize;
+        Foreground = B("Fg"); FontFamily = owner.FontFamily; FontSize = owner.FontSize;
         Owner = owner;
         var area = (FrameworkElement)owner.Content;
         var pos = PresentationSource.FromVisual(area).CompositionTarget.TransformFromDevice.Transform(area.PointToScreen(new Point()));

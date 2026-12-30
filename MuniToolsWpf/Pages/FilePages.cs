@@ -20,7 +20,7 @@ public class FilesPage : UserControl
     {
         Content = Page("Arquivos", "Encontre o que está ocupando espaço sem você saber, arrume a pasta Downloads e apague arquivos sigilosos de vez.", out var root);
         root.Children.Add(Tabs(new[] { "Grandes e antigos", "Organizar Downloads", "Apagar com segurança" }, i =>
-        {
+        { Motion.Enter(_tabs[i], 6, 150);
             for (int k = 0; k < _tabs.Length; k++) _tabs[k].Visibility = k == i ? Visibility.Visible : Visibility.Collapsed;
             if (i == 1) _ = LoadOrganize();
         }));

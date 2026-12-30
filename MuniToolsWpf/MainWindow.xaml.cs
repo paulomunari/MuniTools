@@ -14,6 +14,13 @@ public partial class MainWindow : Window
     readonly System.Windows.Forms.NotifyIcon _tray;
     public static MainWindow Instance { get; private set; }
     bool _exit, _hintShown, _asking, _sure;
+    /// Atalhos da bandeja, com o ícone e o nome que a tela tem no menu lateral.
+    internal TrayMenu BuildTrayMenu()
+    {
+        var links = new[] { "boost", "clean", "updates", "about" }.Select(k => Nav.Children.OfType<RadioButton>().First(r => r.Uid == k)).Select(r => (r.Uid, (string)r.Tag, L.T((string)r.Content))).ToArray();
+        return new TrayMenu(ShowFromTray, links, k => { ShowFromTray(); Navigate(k); }, () => { _exit = true; Close(); }, () => SensorService.I.SideStatus ?? "MuniTools");
+    }
+
     void AskExit()
     {
         try
@@ -35,16 +42,13 @@ public partial class MainWindow : Window
         DataContext = SensorService.I;
         SourceInitialized += (_, _) =>
         {
-            var h = new WindowInteropHelper(this).Handle; int on = 1;
-            DwmSetWindowAttribute(h, 20, ref on, 4); // barra de título escura
+            void Bar() { int dark = Theme.Light ? 0 : 1; DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 20, ref dark, 4); } // barra de título no tema
+            Bar(); Theme.Changed += Bar;
         };
 
         _tray = new System.Windows.Forms.NotifyIcon { Icon = AppIcon(), Visible = true, Text = "MuniTools" };
-        _tray.DoubleClick += (_, _) => ShowFromTray();
-        var menu = new System.Windows.Forms.ContextMenuStrip();
-        menu.Items.Add(L.T("Abrir MuniTools"), null, (_, _) => ShowFromTray());
-        menu.Items.Add(L.T("Sair"), null, (_, _) => { _exit = true; Close(); });
-        _tray.ContextMenuStrip = menu;
+        _tray.MouseClick += (_, e) => { if (e.Button == System.Windows.Forms.MouseButtons.Left) ShowFromTray(); };
+        _tray.ContextMenuStrip = BuildTrayMenu();
         Closing += (_, e) =>
         {
             if (App.Ending) return; // o Windows está desligando ou o próprio programa vai reiniciar
@@ -89,7 +93,7 @@ public partial class MainWindow : Window
             if (!string.IsNullOrEmpty(only)) keys = only.Split(',');
             foreach (var k in keys ?? new[] { "security", "updates", "sensors", "disk", "clean", "uninstall", "tweaks", "startup", "net", "sysinfo", "dups", "services", "repair", "procs", "stress", "power", "files", "appx", "privacy", "auto", "boost", "about", "home" })
             {
-                try { if (k == "search") { Navigate("home"); Find.Text = L.Lang == "en" ? "check SSD health" : L.Lang == "es" ? "salud del disco" : "saúde do SSD"; } else { Find.Text = ""; Navigate(k); } } catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {k}: {ex}\n"); }
+                try { if (k == "tema") Theme.Set(Theme.Light ? Theme.Dark : Theme.LightMode); else if (k == "search") { Navigate("home"); Find.Text = L.Lang == "en" ? "check SSD health" : L.Lang == "es" ? "salud del disco" : "saúde do SSD"; } else { Find.Text = ""; Navigate(k); } } catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {k}: {ex}\n"); }
                 await System.Threading.Tasks.Task.Delay(k is "security" or "sysinfo" or "services" or "repair" or "appx" or "net" or "privacy" ? 7000 : 2500);
                 System.IO.File.AppendAllText(App.SelfTestLog, $"ok {k}\n");
                 Shot(this, k);
@@ -232,8 +236,10 @@ public partial class MainWindow : Window
             Nav.Children.Insert(idx, row);
             void Apply(bool collapsed)
             {
+                bool opening = !collapsed && items.Any(r => r.Visibility == Visibility.Collapsed);
                 chev.Text = collapsed ? "\uE70D" : "\uE70E";
                 foreach (var r in items) r.Visibility = collapsed && r.IsChecked != true ? Visibility.Collapsed : Visibility.Visible;
+                if (opening && IsLoaded) foreach (var r in items) Motion.Enter(r, -6, 150);
             }
             _apply[hdr] = Apply;
             Apply(!App.Demo && AppSettings.I.CollapsedNav.Contains(name));
@@ -373,7 +379,9 @@ public partial class MainWindow : Window
             };
             _pages[key] = p;
         }
+        bool other = Host.Content != p;
         Host.Content = p;
+        if (other) Motion.Enter(Host);
         var rb = Nav.Children.OfType<RadioButton>().FirstOrDefault(r => r.Uid == key);
         if (rb != null && rb.IsChecked != true) rb.IsChecked = true;
         if (_groups.Count > 0) RevealInNav(key);

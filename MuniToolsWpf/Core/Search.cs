@@ -184,6 +184,11 @@ public static class FeatureSearch
           "idioma lingua ingles espanhol portugues versao sobre licenca munitools atualizar " +
           "language english spanish portuguese version about license munitools " +
           "idioma lengua ingles espanol portugues version acerca licencia"),
+        E("about", "\uE790", "Tema claro ou escuro|Light or dark theme|Tema claro u oscuro",
+          "Mudar as cores do programa, em Sobre e ajuda|Change the program colors, in About and help|Cambiar los colores del programa, en Acerca de y ayuda",
+          "tema claro escuro modo noturno cores aparencia fundo branco preto " +
+          "theme light dark mode colors appearance white black " +
+          "tema claro oscuro modo nocturno colores apariencia fondo blanco negro", "Tema"),
         E("help", "\uE897", "Ajuda e novidades|Help and what's new|Ayuda y novedades",
           "Como usar, o que mudou, onde ficam seus dados e relatar problema|How to use it, what changed, where your data is and report a problem|Cómo usarlo, qué cambió, dónde están tus datos y reportar un problema",
           "ajuda novidades duvida tutorial relatar mudou " +

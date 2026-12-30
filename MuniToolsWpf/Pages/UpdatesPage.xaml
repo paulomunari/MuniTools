@@ -26,7 +26,7 @@
       <TextBlock Text="Manter tudo atualizado é a proteção mais importante contra vírus e falhas. Tudo vem de fontes oficiais." Style="{StaticResource Sub}" Margin="0,0,0,18"/>
 
       <!-- Aviso: Windows Update desativado -->
-      <Border x:Name="BlockCard" Style="{StaticResource Card}" Background="#3A3220" Visibility="Collapsed">
+      <Border x:Name="BlockCard" Style="{StaticResource Card}" Background="{StaticResource WarnBg}" Visibility="Collapsed">
         <DockPanel>
           <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="24" Foreground="{StaticResource Warn}" Margin="0,0,16,0"/>
           <StackPanel>

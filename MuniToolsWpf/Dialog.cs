@@ -26,7 +26,7 @@ public class Dialog : Window
 
     Dialog(string title, string message, DlgKind kind, IEnumerable<string> items)
     {
-        WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
+        WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent; Foreground = Ui.B("Fg");
         ResizeMode = ResizeMode.NoResize; SizeToContent = SizeToContent.WidthAndHeight; ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner; Topmost = Application.Current.MainWindow == null;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI"); FontSize = 13.5;

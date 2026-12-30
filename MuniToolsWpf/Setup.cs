@@ -123,7 +123,7 @@ public class SetupWindow : Window
         _uninstall = uninstall;
         Title = uninstall ? "Desinstalar MuniTools" : "Instalar MuniTools";
         Width = 620; Height = 440; ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent;
+        WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent; Foreground = B("Fg");
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI"); FontSize = 13.5;
         try { Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/app.ico")); } catch { }
 

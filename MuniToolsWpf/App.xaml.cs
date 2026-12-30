@@ -50,6 +50,8 @@ public partial class App : Application
             ShutdownMode = ShutdownMode.OnMainWindowClose;
             MainWindow = new SetupWindow(false); MainWindow.Show(); return;
         }
+        int ti = System.Array.IndexOf(e.Args, "--tema");
+        Theme.Init(ti >= 0 && ti + 1 < e.Args.Length ? e.Args[ti + 1] : null);
         var w = new MainWindow();
         if (System.Array.IndexOf(e.Args, "--tray") >= 0) { w.ShowInTaskbar = false; w.WindowState = WindowState.Minimized; w.Show(); w.Hide(); }
         else w.Show();

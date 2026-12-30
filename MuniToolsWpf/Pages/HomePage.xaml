@@ -16,7 +16,7 @@
       </WrapPanel>
 
       <!-- Aviso do driver -->
-      <Border Style="{StaticResource Card}" Background="#3A3220" Visibility="{Binding DriverMissing, Converter={StaticResource B2V}}">
+      <Border Style="{StaticResource Card}" Background="{StaticResource WarnBg}" Visibility="{Binding DriverMissing, Converter={StaticResource B2V}}">
         <DockPanel>
           <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="26" Foreground="{StaticResource Warn}" Margin="0,0,16,0"/>
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
@@ -31,7 +31,7 @@
       </Border>
 
       <!-- Primeiro uso -->
-      <Border x:Name="BoostBanner" Style="{StaticResource Card}" Background="#1E2F4D">
+      <Border x:Name="BoostBanner" Style="{StaticResource Card}" Background="{StaticResource AccentBg}">
         <DockPanel>
           <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="OpenBoost" VerticalAlignment="Center" Padding="20,9">
             <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE945;" Style="{StaticResource Icon}" Foreground="White" Margin="0,0,8,0"/><TextBlock Text="Acelerar agora"/></StackPanel>
@@ -126,7 +126,7 @@
       <Border Style="{StaticResource Card}">
         <StackPanel>
           <TextBlock Text="O que você quer fazer?" Style="{StaticResource H2}" Margin="0,0,0,12"/>
-          <WrapPanel ItemWidth="236">
+          <UniformGrid Columns="3" Margin="0,0,-10,-10">
             <Button Style="{StaticResource Primary}" Click="QuickClean" Margin="0,0,10,10" HorizontalAlignment="Stretch">
               <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" Foreground="White" Margin="0,0,8,0"/><TextBlock Text="Liberar espaço" Foreground="White"/></StackPanel>
             </Button>
@@ -145,7 +145,7 @@
             <Button Click="QuickStartup" Margin="0,0,10,10" HorizontalAlignment="Stretch">
               <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE7E8;" Style="{StaticResource Icon}" Margin="0,0,8,0"/><TextBlock Text="Ligar mais rápido"/></StackPanel>
             </Button>
-          </WrapPanel>
+          </UniformGrid>
         </StackPanel>
       </Border>
     </StackPanel>

@@ -4,27 +4,35 @@
              xmlns:local="clr-namespace:MuniTools"
             >
   <Application.Resources>
-    <SolidColorBrush x:Key="Bg" Color="#1B1C21"/>
-    <SolidColorBrush x:Key="Side" Color="#141519"/>
-    <SolidColorBrush x:Key="CardBg" Color="#24262D"/>
-    <SolidColorBrush x:Key="CardHover" Color="#2E3139"/>
-    <SolidColorBrush x:Key="Line" Color="#363943"/>
-    <SolidColorBrush x:Key="Fg" Color="#ECECEF"/>
-    <SolidColorBrush x:Key="SubFg" Color="#9A9FAB"/>
-    <SolidColorBrush x:Key="Accent" Color="#4C8DFF"/>
-    <SolidColorBrush x:Key="Good" Color="#3DD68C"/>
-    <SolidColorBrush x:Key="Warn" Color="#F5C04A"/>
-    <SolidColorBrush x:Key="Bad" Color="#FF5C5C"/>
+    <SolidColorBrush x:Key="Bg" Color="{Binding [Bg], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="Side" Color="{Binding [Side], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="CardBg" Color="{Binding [CardBg], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="CardHover" Color="{Binding [CardHover], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="Line" Color="{Binding [Line], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="Fg" Color="{Binding [Fg], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="SubFg" Color="{Binding [SubFg], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="Accent" Color="{Binding [Accent], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="Good" Color="{Binding [Good], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="Warn" Color="{Binding [Warn], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="Bad" Color="{Binding [Bad], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="LineHover" Color="{Binding [LineHover], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="Thumb" Color="{Binding [Thumb], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="WarnBg" Color="{Binding [WarnBg], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="AccentBg" Color="{Binding [AccentBg], Source={x:Static local:Palette.I}}"/>
+    <SolidColorBrush x:Key="GoodBg" Color="{Binding [GoodBg], Source={x:Static local:Palette.I}}"/>
     <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
     <BooleanToVisibilityConverter x:Key="B2V"/>
     <local:NotNullToVis x:Key="NotNull"/>
 
-    <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Fg}"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <!-- o texto herda a cor de quem o contém: a janela, ou o botão azul com letra branca -->
+    <Style TargetType="RadioButton"><Setter Property="Foreground" Value="{StaticResource Fg}"/></Style>
+    <Style TargetType="ListBox"><Setter Property="Foreground" Value="{StaticResource Fg}"/></Style>
+    <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
     <Style x:Key="H1" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontSize" Value="26"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,4"/></Style>
     <Style x:Key="H2" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
     <Style x:Key="Sub" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Foreground" Value="{StaticResource SubFg}"/><Setter Property="FontSize" Value="12.5"/></Style>
     <Style x:Key="Big" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontSize" Value="32"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,6,0,2"/></Style>
-    <Style x:Key="Icon" TargetType="TextBlock"><Setter Property="FontFamily" Value="{StaticResource Icons}"/><Setter Property="Foreground" Value="{StaticResource Fg}"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+    <Style x:Key="Icon" TargetType="TextBlock"><Setter Property="FontFamily" Value="{StaticResource Icons}"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
 
     <Style x:Key="Card" TargetType="Border">
       <Setter Property="Background" Value="{StaticResource CardBg}"/><Setter Property="CornerRadius" Value="10"/>
@@ -106,7 +114,30 @@
           <Grid>
             <Border x:Name="PART_Track" CornerRadius="4" Background="{StaticResource Line}"/>
             <Border x:Name="PART_Indicator" CornerRadius="4" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
+            <!-- sem porcentagem conhecida: um trecho claro passa pela barra -->
+            <Border x:Name="flow" CornerRadius="4" Background="{TemplateBinding Foreground}" Visibility="Collapsed">
+              <Border.OpacityMask>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                  <LinearGradientBrush.RelativeTransform><TranslateTransform X="-0.7"/></LinearGradientBrush.RelativeTransform>
+                  <GradientStop Offset="0.3" Color="#00FFFFFF"/><GradientStop Offset="0.45" Color="#FFFFFFFF"/><GradientStop Offset="0.55" Color="#FFFFFFFF"/><GradientStop Offset="0.7" Color="#00FFFFFF"/>
+                </LinearGradientBrush>
+              </Border.OpacityMask>
+            </Border>
           </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsIndeterminate" Value="True">
+              <Setter TargetName="PART_Indicator" Property="Visibility" Value="Collapsed"/><Setter TargetName="flow" Property="Visibility" Value="Visible"/>
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions><Condition Property="IsIndeterminate" Value="True"/><Condition Property="IsVisible" Value="True"/></MultiTrigger.Conditions>
+              <MultiTrigger.EnterActions>
+                <BeginStoryboard x:Name="run"><Storyboard RepeatBehavior="Forever" Timeline.DesiredFrameRate="30">
+                  <DoubleAnimation Storyboard.TargetName="flow" Storyboard.TargetProperty="(UIElement.OpacityMask).(Brush.RelativeTransform).(TranslateTransform.X)" From="-0.7" To="0.7" Duration="0:0:1.6"/>
+                </Storyboard></BeginStoryboard>
+              </MultiTrigger.EnterActions>
+              <MultiTrigger.ExitActions><StopStoryboard BeginStoryboardName="run"/></MultiTrigger.ExitActions>
+            </MultiTrigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value></Setter>
     </Style>
@@ -142,7 +173,7 @@
           <Border x:Name="bd" CornerRadius="4" Padding="10,6" Background="Transparent"><ContentPresenter/></Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="True"><Setter TargetName="bd" Property="Background" Value="{StaticResource Line}"/></Trigger>
-            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="bd" Property="Background" Value="{StaticResource Accent}"/></Trigger>
+            <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="bd" Property="Background" Value="{StaticResource Accent}"/><Setter Property="Foreground" Value="White"/></Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value></Setter>
@@ -157,7 +188,7 @@
                 <Border x:Name="bd" Background="{StaticResource Line}" CornerRadius="6">
                   <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Icons}" FontSize="10" Foreground="{StaticResource SubFg}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
                 </Border>
-                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#41454F"/></Trigger></ControlTemplate.Triggers>
+                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="{StaticResource LineHover}"/></Trigger></ControlTemplate.Triggers>
               </ControlTemplate></ToggleButton.Template>
             </ToggleButton>
             <ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
@@ -202,7 +233,7 @@
             <Track x:Name="PART_Track" IsDirectionReversed="True">
               <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb">
                 <Border x:Name="t" CornerRadius="4" Background="{StaticResource Line}" Margin="2"/>
-                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Background" Value="#555A66"/></Trigger></ControlTemplate.Triggers>
+                <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="t" Property="Background" Value="{StaticResource Thumb}"/></Trigger></ControlTemplate.Triggers>
               </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
             </Track>
           </Grid>

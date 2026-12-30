@@ -136,7 +136,7 @@ public static class Ui
         _tab = (ControlTemplate)System.Windows.Markup.XamlReader.Parse(@"
 <ControlTemplate TargetType='RadioButton' xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
   <Border x:Name='b' CornerRadius='6' Padding='16,7' Background='Transparent'><ContentPresenter/></Border>
-  <ControlTemplate.Triggers><Trigger Property='IsChecked' Value='True'><Setter TargetName='b' Property='Background' Value='#4C8DFF'/></Trigger></ControlTemplate.Triggers>
+  <ControlTemplate.Triggers><Trigger Property='IsChecked' Value='True'><Setter TargetName='b' Property='Background' Value='{DynamicResource Accent}'/><Setter TargetName='b' Property='TextElement.Foreground' Value='White'/></Trigger></ControlTemplate.Triggers>
 </ControlTemplate>");
         return _tab;
     }

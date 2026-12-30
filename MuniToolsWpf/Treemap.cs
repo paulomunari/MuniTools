@@ -43,7 +43,7 @@ public class Treemap : FrameworkElement
     protected override void OnRender(DrawingContext dc)
     {
         _rects.Clear();
-        dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(20, 21, 25)), null, new Rect(RenderSize));
+        dc.DrawRectangle(Ui.B("Side"), null, new Rect(RenderSize));
         if (_cur != null) Layout(dc, _cur, new Rect(0, 0, ActualWidth, ActualHeight), 0, -1);
     }
 
@@ -65,7 +65,7 @@ public class Treemap : FrameworkElement
             if (c.IsGroup) k *= 0.6;
             var fill = new LinearGradientBrush(Color.FromRgb((byte)(col.R * k), (byte)(col.G * k), (byte)(col.B * k)),
                                                Color.FromRgb((byte)(col.R * k * 0.7), (byte)(col.G * k * 0.7), (byte)(col.B * k * 0.7)), 45);
-            dc.DrawRectangle(fill, new Pen(new SolidColorBrush(Color.FromRgb(20, 21, 25)), 1), r);
+            dc.DrawRectangle(fill, new Pen(Ui.B("Side"), 1), r);
             _rects.Add((r, c));
             if (r.Width > 70 && r.Height > 18)
             {

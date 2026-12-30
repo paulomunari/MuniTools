@@ -33,7 +33,7 @@ public class AboutPage : UserControl
         _tabs = Tabs(new[] { "Sobre", "Como usar", "Novidades", "Meus dados", "Relatar problema" }, i =>
         {
             host.Content = i switch { HowTo => Card(HelpParts.HowTo()), WhatsNew => Card(HelpParts.News()), Data => Card(HelpParts.Data()), Report => Card(HelpParts.Report()), _ => root };
-            (Content as ScrollViewer)?.ScrollToTop();
+            (Content as ScrollViewer)?.ScrollToTop(); Motion.Enter(host, 6, 150);
         });
         page.Children.Add(_tabs); page.Children.Add(host);
 
@@ -76,6 +76,15 @@ public class AboutPage : UserControl
         };
         root.Children.Add(Section("\uF2B7", "Idioma", "Português, inglês ou espanhol. No automático, segue o idioma do Windows.", out var lg, "Accent"));
         lg.Children.Add(Row(V(T("Idioma do programa"), T("Vale para todas as telas.", "Sub")), lang));
+
+        // ---- Tema ----
+        var modes = new[] { Theme.Dark, Theme.LightMode, Theme.Auto };
+        var pick = Tabs(new[] { "Escuro", "Claro", "Automático (Windows)" }, i => { if (Theme.Mode != modes[i]) Theme.Set(modes[i]); });
+        pick.Background = B("Bg"); pick.Margin = new Thickness(0, 12, 0, 0);
+        void Mark() { ((RadioButton)((StackPanel)pick.Child).Children[Math.Max(0, Array.IndexOf(modes, Theme.Mode))]).IsChecked = true; }
+        Mark(); Theme.Changed += Mark; // o menu da bandeja também troca o tema
+        root.Children.Add(Section("\uE790", "Tema", "Escuro, claro ou igual ao do Windows. Muda na hora, em todas as telas.", out var th, "Accent"));
+        th.Children.Add(pick);
 
         // ---- Links ----
         root.Children.Add(Section("", "Downloads e links", "Baixe sempre pelos canais oficiais.", out var links, "Good"));

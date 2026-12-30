@@ -1134,5 +1134,11 @@
  "Não foi possível terminar a busca. Tente de novo.": "The search could not be completed. Try again.",
  "A pasta não existe mais ou o disco foi retirado. Escolha outra.": "The folder no longer exists or the disk was removed. Choose another one.",
  "Versão, idioma, como usar o MuniTools e onde ficam seus dados.": "Version, language, how to use MuniTools and where your data is kept.",
- "Versões anteriores": "Previous versions"
+ "Versões anteriores": "Previous versions",
+ "Tema": "Theme",
+ "Escuro": "Dark",
+ "Claro": "Light",
+ "Escuro, claro ou igual ao do Windows. Muda na hora, em todas as telas.": "Dark, light or the same as Windows. Changes right away, on every screen.",
+ "Usar tema claro": "Use light theme",
+ "Usar tema escuro": "Use dark theme"
 }

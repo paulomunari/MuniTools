@@ -608,6 +608,7 @@ public class AppSettings
     public bool BoostDone { get; set; }
     public bool AutoUpdate { get; set; } = true;
     public string Language { get; set; } = "auto";
+    public string Theme { get; set; } = "escuro"; // escuro, claro ou auto
     public DateTime LastUpdateCheck { get; set; }
     public string LastSeenVersion { get; set; } = ""; // última versão com as novidades já vistas
     public List<string> CollapsedNav { get; set; } = new();

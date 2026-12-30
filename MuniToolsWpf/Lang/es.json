@@ -1138,5 +1138,11 @@
  "Não foi possível terminar a busca. Tente de novo.": "No se pudo terminar la búsqueda. Inténtalo de nuevo.",
  "A pasta não existe mais ou o disco foi retirado. Escolha outra.": "La carpeta ya no existe o se retiró el disco. Elige otra.",
  "Versão, idioma, como usar o MuniTools e onde ficam seus dados.": "Versión, idioma, cómo usar MuniTools y dónde están tus datos.",
- "Versões anteriores": "Versiones anteriores"
+ "Versões anteriores": "Versiones anteriores",
+ "Tema": "Tema",
+ "Escuro": "Oscuro",
+ "Claro": "Claro",
+ "Escuro, claro ou igual ao do Windows. Muda na hora, em todas as telas.": "Oscuro, claro o igual al de Windows. Cambia al instante, en todas las pantallas.",
+ "Usar tema claro": "Usar tema claro",
+ "Usar tema escuro": "Usar tema oscuro"
 }

@@ -34,7 +34,7 @@
                 <StackPanel>
                   <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"/>
-                    <Border Background="#1F3A2C" CornerRadius="4" Padding="7,1" Margin="10,0,0,0" VerticalAlignment="Center"
+                    <Border Background="{StaticResource GoodBg}" CornerRadius="4" Padding="7,1" Margin="10,0,0,0" VerticalAlignment="Center"
                             Visibility="{Binding Recommended, Converter={StaticResource B2V}}">
                       <TextBlock Text="Recomendado" FontSize="11" Foreground="{StaticResource Good}"/>
                     </Border>
