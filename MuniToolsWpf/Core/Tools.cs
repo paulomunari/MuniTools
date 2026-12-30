@@ -612,6 +612,7 @@ public class AppSettings
     public DateTime LastUpdateCheck { get; set; }
     public string LastSeenVersion { get; set; } = ""; // última versão com as novidades já vistas
     public List<string> CollapsedNav { get; set; } = new();
+    public Dictionary<string, int> ScanSeconds { get; set; } = new(); // quanto cada verificação levou neste PC
 
     public const string FolderText = @"%LocalAppData%\MuniTools";
     public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MuniTools");

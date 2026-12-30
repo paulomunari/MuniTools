@@ -17,7 +17,7 @@ public partial class MainWindow : Window
     /// Atalhos da bandeja, com o ícone e o nome que a tela tem no menu lateral.
     internal TrayMenu BuildTrayMenu()
     {
-        var links = new[] { "boost", "clean", "updates", "about" }.Select(k => Nav.Children.OfType<RadioButton>().First(r => r.Uid == k)).Select(r => (r.Uid, (string)r.Tag, L.T((string)r.Content))).ToArray();
+        var links = new[] { "boost", "clean", "updates", "scan", "about" }.Select(k => Nav.Children.OfType<RadioButton>().First(r => r.Uid == k)).Select(r => (r.Uid, (string)r.Tag, L.T((string)r.Content))).ToArray();
         return new TrayMenu(ShowFromTray, links, k => { ShowFromTray(); Navigate(k); }, () => { _exit = true; Close(); }, () => SensorService.I.SideStatus ?? "MuniTools");
     }
 
@@ -52,7 +52,7 @@ public partial class MainWindow : Window
         Closing += (_, e) =>
         {
             if (App.Ending) return; // o Windows está desligando ou o próprio programa vai reiniciar
-            // sair no meio cortaria uma cópia ou deixaria um instalador rodando sozinho.
+            // sair no meio cortaria uma cópia ou deixaria o SFC ou um instalador rodando sozinho.
             // O WPF não deixa mostrar a janela enquanto ela fecha: cancela e pergunta em seguida
             if ((_exit || !AppSettings.I.CloseToTray) && !App.SelfTest && !_sure && Work.Busy)
             {
@@ -88,10 +88,10 @@ public partial class MainWindow : Window
         if (News.Pending()) Activated += QueueNews;
         if (App.SelfTest) Loaded += async (_, _) =>
         {
-            var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "uninstall", "clean", "repair", "privacy", "tweaks", "net", "about", "sysinfo", "search", "home" } : null;
+            var keys = App.Demo ? new[] { "home", "boost", "sensors", "stress", "security", "scan", "updates", "uninstall", "clean", "repair", "privacy", "tweaks", "net", "about", "sysinfo", "search", "home" } : null;
             var only = Environment.GetEnvironmentVariable("MT_TELAS"); // só algumas telas, ex.: MT_TELAS=clean,files
             if (!string.IsNullOrEmpty(only)) keys = only.Split(',');
-            foreach (var k in keys ?? new[] { "security", "updates", "sensors", "disk", "clean", "uninstall", "tweaks", "startup", "net", "sysinfo", "dups", "services", "repair", "procs", "stress", "power", "files", "appx", "privacy", "auto", "boost", "about", "home" })
+            foreach (var k in keys ?? new[] { "security", "updates", "sensors", "disk", "clean", "uninstall", "tweaks", "startup", "net", "sysinfo", "dups", "services", "repair", "procs", "stress", "power", "files", "appx", "privacy", "auto", "boost", "scan", "about", "home" })
             {
                 try { if (k == "tema") Theme.Set(Theme.Light ? Theme.Dark : Theme.LightMode); else if (k == "search") { Navigate("home"); Find.Text = L.Lang == "en" ? "check SSD health" : L.Lang == "es" ? "salud del disco" : "saúde do SSD"; } else { Find.Text = ""; Navigate(k); } } catch (Exception ex) { System.IO.File.AppendAllText(App.SelfTestLog, $"ERRO {k}: {ex}\n"); }
                 await System.Threading.Tasks.Task.Delay(k is "security" or "sysinfo" or "services" or "repair" or "appx" or "net" or "privacy" ? 7000 : 2500);
@@ -375,7 +375,7 @@ public partial class MainWindow : Window
                 "updates" => new Pages.UpdatesPage(), "uninstall" => new Pages.UninstallPage(), "net" => new Pages.NetPage(),
                 "sysinfo" => new Pages.SysInfoPage(), "dups" => new Pages.DupPage(), "services" => new Pages.ServicesPage(),
                 "repair" => new Pages.RepairPage(), "procs" => new Pages.ProcPage(), "stress" => new Pages.StressPage(), "power" => new Pages.PowerPage(),
-                "files" => new Pages.FilesPage(), "appx" => new Pages.AppxPage(), "privacy" => new Pages.PrivacyPage(), "auto" => new Pages.AutoPage(), "boost" => new Pages.BoostPage(), "about" => new Pages.AboutPage(), _ => new Pages.StartupPage()
+                "files" => new Pages.FilesPage(), "appx" => new Pages.AppxPage(), "privacy" => new Pages.PrivacyPage(), "auto" => new Pages.AutoPage(), "boost" => new Pages.BoostPage(), "scan" => new Pages.ScanPage(), "about" => new Pages.AboutPage(), _ => new Pages.StartupPage()
             };
             _pages[key] = p;
         }

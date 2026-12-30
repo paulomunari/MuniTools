@@ -50,6 +50,7 @@
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE895;" Content="Atualizações" GroupName="n" Checked="Go" Uid="updates"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE72E;" Content="Privacidade" GroupName="n" Checked="Go" Uid="privacy"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE90F;" Content="Reparar e backup" GroupName="n" Checked="Go" Uid="repair"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE9D5;" Content="Verificação completa" GroupName="n" Checked="Go" Uid="scan"/>
           <TextBlock Text="MONITORAR" Style="{StaticResource Sub}" FontSize="11" Margin="24,14,0,4"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE9D9;" Content="Sensores" GroupName="n" Checked="Go" Uid="sensors"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE7C4;" Content="Processos" GroupName="n" Checked="Go" Uid="procs"/>

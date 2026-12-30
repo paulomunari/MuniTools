@@ -94,6 +94,16 @@ public static class Ui
             var r = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(16, 0, 0, 0) };
             foreach (var e in right) if (e != null) r.Children.Add(e);
             DockPanel.SetDock(r, Dock.Right); dock.Children.Add(r);
+            // com pouca largura, os botões vão para baixo do texto em vez de espremê-lo
+            dock.SizeChanged += (_, e) =>
+            {
+                if (!e.WidthChanged) return;
+                double w = 0; foreach (UIElement c in r.Children) { if (c.Visibility == Visibility.Visible) w += c.DesiredSize.Width; }
+                bool below = e.NewSize.Width - 72 - w < 330;
+                if (below == (DockPanel.GetDock(r) == Dock.Bottom)) return;
+                DockPanel.SetDock(r, below ? Dock.Bottom : Dock.Right);
+                r.HorizontalAlignment = below ? HorizontalAlignment.Left : HorizontalAlignment.Right; r.Margin = below ? new Thickness(0, 12, 0, 0) : new Thickness(16, 0, 0, 0);
+            };
         }
         var head = V(T(title, "H2"), desc == null ? null : T(desc, "Sub", m: new Thickness(0, 2, 0, 0)));
         head.VerticalAlignment = VerticalAlignment.Center;

@@ -49,6 +49,11 @@ public static class FeatureSearch
           "seguranca protecao protegido antivirus virus defender firewall uac bitlocker smartscreen rdp smb secure boot hacker invadido malware " +
           "security protection protected antivirus virus firewall hacked malware threat " +
           "seguridad proteccion protegido antivirus virus amenaza hackeado"),
+        E("scan", "\uE9D5", "Verificação completa|Full check|Verificación completa",
+          "Vírus, imagem do Windows, arquivos do sistema e erros no disco, numa só tela|Viruses, Windows image, system files and disk errors, on one screen|Virus, imagen de Windows, archivos del sistema y errores del disco, en una sola pantalla",
+          "verificar verificacao escanear scanear scan completo virus malware defender offline sfc dism chkdsk cmd prompt erros disco corrompido agendar reparo " +
+          "check scan full virus malware defender offline command prompt errors disk corrupted schedule repair " +
+          "revisar revision escanear analizar completo virus defender errores disco danado programar reparacion"),
         E("updates", "\uE895", "Atualizações do Windows e programas|Windows and app updates|Actualizaciones de Windows y programas",
           "Windows Update, drivers e versões novas dos programas instalados|Windows Update, drivers and new versions of installed apps|Windows Update, controladores y versiones nuevas de los programas",
           "atualizacao atualizacoes atualizar windows update driver drivers programas desatualizado versao nova winget " +

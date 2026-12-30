@@ -3,12 +3,12 @@ using System.Threading;
 
 namespace MuniTools;
 
-/// Operações que não devem ser cortadas no meio (instalar, desinstalar, limpar).
+/// Operações que não devem ser cortadas no meio (instalar, desinstalar, limpar, reparar).
 /// Quem começa uma guarda o resultado de Begin até terminar; ao sair, o programa pergunta antes.
 public static class Work
 {
     static int _count;
-    public static bool Busy => Volatile.Read(ref _count) > 0;
+    public static bool Busy => Volatile.Read(ref _count) > 0 || Scans.Busy;
 
     public static IDisposable Begin() { Interlocked.Increment(ref _count); return new Token(); }
 

@@ -11,7 +11,8 @@ namespace MuniTools;
 public static class Security
 {
     static object Reg(string key, string name) { try { return Registry.LocalMachine.OpenSubKey(key)?.GetValue(name); } catch { return null; } }
-    static string MpCmd => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Windows Defender\MpCmdRun.exe");
+    /// Roda o Defender e avisa se ele não terminou bem (código diferente de 0).
+    static Task Defender(string args, string error) => Task.Run(() => { using var work = Work.Begin(); if (Util.Run(Scans.MpCmd() ?? throw new Exception(error), args) != 0) throw new Exception(error); });
 
     public static List<CheckItem> Run()
     {
@@ -68,7 +69,7 @@ public static class Security
                 Detail = sigAge == 0 ? "Atualizadas hoje." : $"Última atualização há {sigAge} dia(s).",
                 Tech = "MpCmdRun -SignatureUpdate",
                 ActionText = "Atualizar agora",
-                Action = () => Task.Run(() => Util.Run(MpCmd, "-SignatureUpdate"))
+                Action = () => Defender("-SignatureUpdate", "O Defender não conseguiu atualizar as vacinas. Confira a internet e tente de novo.")
             });
             list.Add(new CheckItem
             {
@@ -77,7 +78,7 @@ public static class Security
                 Detail = scanAge == uint.MaxValue || scanAge > 3650 ? "Nenhuma verificação registrada." : scanAge == 0 ? "Última verificação hoje." : $"Última verificação há {scanAge} dia(s).",
                 Tech = "MpCmdRun -Scan -ScanType 1",
                 ActionText = "Verificação rápida",
-                Action = () => Task.Run(() => Util.Run(MpCmd, "-Scan -ScanType 1"))
+                Action = () => Defender("-Scan -ScanType 1", "O Defender achou algo não resolvido ou não terminou a verificação. Abra a Segurança do Windows para ver o que houve.")
             });
         }
 
