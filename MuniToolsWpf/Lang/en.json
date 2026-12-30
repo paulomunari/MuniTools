@@ -1288,10 +1288,14 @@
  "Consertado": "Repaired",
  "O Defender não conseguiu atualizar as vacinas. Confira a internet e tente de novo.": "Defender could not update its virus definitions. Check your internet connection and try again.",
  "O Defender achou algo não resolvido ou não terminou a verificação. Abra a Segurança do Windows para ver o que houve.": "Defender found something unresolved or did not finish the scan. Open Windows Security to see what happened.",
+ "Etapa 1 de 2: conferindo e consertando a imagem do Windows (DISM)...": "Step 1 of 2: checking and repairing the Windows image (DISM)...",
  "Já existe uma verificação rodando": "A check is already running",
  "Espere ela terminar, ou pare na tela em que ela começou.": "Wait for it to finish, or stop it on the screen where it started.",
  "Código {0}": "Code {0}",
  "{0} partes conferidas": "{0} parts checked",
  "falta cerca de {0}": "about {0} left",
- "da última vez levou {0}": "last time it took {0}"
+ "da última vez levou {0}": "last time it took {0}",
+ "Reparo completo (DISM e SFC): 5 a 40 min. Confere tudo e, se precisar, baixa arquivos da Microsoft.": "Full repair (DISM and SFC): 5 to 40 min. Checks everything and, if needed, downloads files from Microsoft.",
+ "Verificação rápida (SFC): 2 a 15 min. Confere os arquivos do sistema e troca os corrompidos.": "Quick check (SFC): 2 to 15 min. Checks system files and replaces corrupted ones.",
+ "Verificar disco (chkdsk): 2 a 10 min. Procura erros no sistema de arquivos, sem reiniciar.": "Check disk (chkdsk): 2 to 10 min. Looks for file system errors, without restarting."
 }

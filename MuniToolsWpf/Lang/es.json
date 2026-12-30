@@ -1292,10 +1292,14 @@
  "Consertado": "Reparado",
  "O Defender não conseguiu atualizar as vacinas. Confira a internet e tente de novo.": "Defender no pudo actualizar las definiciones de virus. Revisa la conexión a internet e inténtalo de nuevo.",
  "O Defender achou algo não resolvido ou não terminou a verificação. Abra a Segurança do Windows para ver o que houve.": "Defender encontró algo sin resolver o no terminó el análisis. Abre Seguridad de Windows para ver qué pasó.",
+ "Etapa 1 de 2: conferindo e consertando a imagem do Windows (DISM)...": "Paso 1 de 2: revisando y reparando la imagen de Windows (DISM)...",
  "Já existe uma verificação rodando": "Ya hay una revisión en curso",
  "Espere ela terminar, ou pare na tela em que ela começou.": "Espera a que termine o detenla en la pantalla donde empezó.",
  "Código {0}": "Código {0}",
  "{0} partes conferidas": "{0} partes revisadas",
  "falta cerca de {0}": "faltan unos {0}",
- "da última vez levou {0}": "la última vez tardó {0}"
+ "da última vez levou {0}": "la última vez tardó {0}",
+ "Reparo completo (DISM e SFC): 5 a 40 min. Confere tudo e, se precisar, baixa arquivos da Microsoft.": "Reparación completa (DISM y SFC): 5 a 40 min. Revisa todo y, si hace falta, descarga archivos de Microsoft.",
+ "Verificação rápida (SFC): 2 a 15 min. Confere os arquivos do sistema e troca os corrompidos.": "Análisis rápido (SFC): 2 a 15 min. Revisa los archivos del sistema y reemplaza los dañados.",
+ "Verificar disco (chkdsk): 2 a 10 min. Procura erros no sistema de arquivos, sem reiniciar.": "Comprobar disco (chkdsk): 2 a 10 min. Busca errores en el sistema de archivos, sin reiniciar."
 }
