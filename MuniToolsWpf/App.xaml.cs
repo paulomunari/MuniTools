@@ -13,6 +13,7 @@ public partial class App : Application
     public static bool Ending;
     public static void Quit() { Ending = true; Current.Shutdown(); }
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e) { Ending = true; base.OnSessionEnding(e); }
+    protected override void OnExit(ExitEventArgs e) { if (!Demo && !SelfTest && Scans.IsAdmin) WuPolicy.RestorePending(); base.OnExit(e); }
     public static string SelfTestLog => System.IO.Path.Combine(System.AppContext.BaseDirectory, "selftest.log");
     protected override void OnStartup(StartupEventArgs e)
     {

@@ -25,6 +25,7 @@ public partial class UpdatesPage : UserControl
         {
             var b = await Task.Run(WindowsUpdate.Blockers);
             Blockers.ItemsSource = b;
+            if (b.Count > 0 && await Task.Run(WuPolicy.Managed)) BlockText.Text = "Este PC é gerenciado por uma empresa ou escola, e o MuniTools não muda as políticas dela. Se a procura falhar, fale com quem cuida do PC.";
             BlockCard.Visibility = b.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         };
     }
@@ -33,7 +34,12 @@ public partial class UpdatesPage : UserControl
     static T WithWu<T>(Func<T> work)
     {
         var restore = WindowsUpdate.Unblock();
-        try { return work(); } finally { restore(); }
+        try
+        {
+            try { return work(); }
+            catch (Exception ex) when ((uint)ex.HResult == 0x8024500C && !WuPolicy.Managed()) { WindowsUpdate.Retry(); return work(); }
+        }
+        finally { restore(); }
     }
 
     async void WuSearch(object s, RoutedEventArgs e)

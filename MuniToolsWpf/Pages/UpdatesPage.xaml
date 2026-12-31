@@ -31,7 +31,7 @@
           <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="24" Foreground="{StaticResource Warn}" Margin="0,0,16,0"/>
           <StackPanel>
             <TextBlock Text="O Windows Update está desativado neste PC" Style="{StaticResource H2}"/>
-            <TextBlock Style="{StaticResource Sub}" Text="Sem problema: ao procurar ou instalar, o MuniTools liga o Windows Update só durante a operação e desliga de novo no final, deixando tudo como você configurou."/>
+            <TextBlock x:Name="BlockText" Style="{StaticResource Sub}" Text="Sem problema: ao procurar ou instalar, o MuniTools liga o Windows Update só durante a operação e desliga de novo no final, deixando tudo como você configurou."/>
             <Expander Header="O que está bloqueando (técnico)">
               <ItemsControl x:Name="Blockers" Margin="0,6,0,0">
                 <ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding StringFormat=•  {0}}" Style="{StaticResource Sub}" FontFamily="Consolas"/></DataTemplate></ItemsControl.ItemTemplate>

@@ -68,7 +68,7 @@ public partial class MainWindow : Window
         };
         SensorService.I.TempLimit = AppSettings.I.TempLimit;
         SensorService.I.AlertsEnabled = AppSettings.I.Alerts;
-        if (!App.SelfTest && !App.Demo) _ = System.Threading.Tasks.Task.Run(Auto.RefreshPaths);
+        if (!App.SelfTest && !App.Demo) _ = System.Threading.Tasks.Task.Run(() => { Auto.RefreshPaths(); if (Scans.IsAdmin) WuPolicy.RestorePending(); }); // se fechou no meio de uma atualização
         SensorService.I.Alert += msg => _tray.ShowBalloonTip(8000, L.T("MuniTools — atenção"), L.T(msg), System.Windows.Forms.ToolTipIcon.Warning);
         Closed += (_, _) => { _tray.Visible = false; _tray.Dispose(); SensorService.I.Stop(); };
 

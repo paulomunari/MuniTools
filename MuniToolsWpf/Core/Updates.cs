@@ -31,7 +31,10 @@ public static class WindowsUpdate
     static dynamic Session => _session ??= Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.Session"));
 
     static readonly string[] Svcs = { "wuauserv", "BITS", "UsoSvc", "cryptsvc" };
-    const string Pol = @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate";
+    const string Pol = WuPolicy.Pol;
+
+    /// Política que proíbe falar com os servidores da Microsoft. O Unblock a suspende durante a operação.
+    public static bool Offline() { using var p = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(Pol); return p?.GetValue("DoNotConnectToWindowsUpdateInternetLocations") is int v && v == 1; }
 
     /// Explica o que está bloqueando o Windows Update (vazio = nada).
     public static List<string> Blockers()
@@ -46,6 +49,7 @@ public static class WindowsUpdate
         {
             if (p?.GetValue("DisableWindowsUpdateAccess") is int d && d == 1) list.Add("Política bloqueia o acesso ao Windows Update");
             if (p?.GetValue("WUServer") is string w && w.Length > 0) list.Add($"Aponta para servidor próprio (WSUS): {w}");
+            if (Offline()) list.Add("Política impede a conexão com os servidores da Microsoft");
             using var au = p?.OpenSubKey("AU");
             if (au?.GetValue("NoAutoUpdate") is int n && n == 1) list.Add("Atualização automática desligada por política");
             if (au?.GetValue("UseWUServer") is int u && u == 1 && !list.Any(x => x.StartsWith("Aponta"))) list.Add("Usa servidor WSUS");
@@ -57,6 +61,16 @@ public static class WindowsUpdate
     public static Action Unblock()
     {
         var restore = new List<Action>();
+        // o serviço lê as políticas ao iniciar: precisa parar depois de suspender e depois de religar
+        try
+        {
+            if (!WuPolicy.Managed() && WuPolicy.Suspend(Microsoft.Win32.Registry.LocalMachine))
+            {
+                StopService("wuauserv");
+                restore.Add(() => { WuPolicy.RestorePending(); StopService("wuauserv"); });
+            }
+        }
+        catch { WuPolicy.RestorePending(); }
         foreach (var s in Svcs)
         {
             try
@@ -78,18 +92,25 @@ public static class WindowsUpdate
             }
             catch { }
         }
-        // Política que bloqueia o acesso: desliga temporariamente
+        return () => { foreach (var r in restore) { try { r(); } catch { } } };
+    }
+
+    /// A recusa por política pode vir de uma leitura antiga do serviço: suspende de novo, reinicia o serviço e abre outra sessão.
+    public static void Retry()
+    {
+        WuPolicy.Suspend(Microsoft.Win32.Registry.LocalMachine);
+        StopService("wuauserv"); _session = null; System.Threading.Thread.Sleep(2000);
+    }
+
+    static void StopService(string name)
+    {
         try
         {
-            using var p = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(Pol, true);
-            if (p?.GetValue("DisableWindowsUpdateAccess") is int d && d == 1)
-            {
-                p.SetValue("DisableWindowsUpdateAccess", 0, Microsoft.Win32.RegistryValueKind.DWord);
-                restore.Add(() => { using var r = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(Pol, true); r?.SetValue("DisableWindowsUpdateAccess", 1, Microsoft.Win32.RegistryValueKind.DWord); });
-            }
+            using var sc = new System.ServiceProcess.ServiceController(name);
+            if (sc.Status == System.ServiceProcess.ServiceControllerStatus.Stopped) return;
+            sc.Stop(); sc.WaitForStatus(System.ServiceProcess.ServiceControllerStatus.Stopped, TimeSpan.FromSeconds(20));
         }
         catch { }
-        return () => { foreach (var r in restore) { try { r(); } catch { } } };
     }
 
     public static List<UpdateItem> Search()
@@ -106,7 +127,7 @@ public static class WindowsUpdate
             bool driver = (int)u.Type == 2;
             string sev = u.MsrcSeverity as string;
             string title = u.Title;
-            bool sec = !string.IsNullOrEmpty(sev) || title.Contains("Segurança", StringComparison.OrdinalIgnoreCase) || title.Contains("Security", StringComparison.OrdinalIgnoreCase)
+            bool sec = !string.IsNullOrEmpty(sev) || title.Contains("Segurança", StringComparison.OrdinalIgnoreCase) || title.Contains("Security", StringComparison.OrdinalIgnoreCase) || title.Contains("Seguridad", StringComparison.OrdinalIgnoreCase)
                        || title.Contains("Defender", StringComparison.OrdinalIgnoreCase) || title.Contains("KB2267602");
             decimal size = 0; try { size = (decimal)u.MaxDownloadSize; } catch { }
             list.Add(new UpdateItem
@@ -129,6 +150,7 @@ public static class WindowsUpdate
             0x80072EE6 or 0x80072EE7 or 0x80072EFD or 0x80072EFE or 0x80072F8F => "Sem conexão com os servidores da Microsoft (internet, proxy, data/hora errada ou bloqueio de DNS/hosts).",
             0x8024402C => "Não conseguiu encontrar o servidor de atualizações (verifique proxy/DNS).",
             0x80070422 => "O serviço Windows Update está desativado.",
+            0x8024500C => "Uma política deste PC impede a conexão com os servidores do Windows Update.",
             0x8024001E => "O Windows Update foi interrompido. Tente de novo.",
             _ => ex.Message
         } + $"  (código 0x{hr:X8})";
