@@ -1,26 +1,49 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace MuniTools;
 
 public class UpdateItem : Obs
 {
-    bool _checked = true; string _status;
+    bool _checked = true, _selectable = true, _asking, _rec; string _status, _statusDetail, _tech, _brush = "Accent";
     public string Title { get; init; }
-    public string Kind { get; init; }       // Segurança, Driver, Windows, Programa
+    public string Kind { get; init; }       // Segurança, Driver, Windows, Opcional, Programa
     public string Glyph { get; init; }
     public string SizeText { get; init; }
-    public string Detail { get; init; }
-    public bool IsChecked { get => _checked; set => Set(ref _checked, value); }
+    public long Size { get; init; }
+    string _detail;
+    public string Detail { get => _detail ?? VersionText; init => _detail = value; }
+    /// Indicado para a maioria: segurança e Windows não opcional; nos programas, os de versão atual conhecida.
+    public bool Recommended { get => PackageId == null ? _rec : Current != null && _selectable; init => _rec = value; }
+    public bool IsChecked { get => _checked; set => Set(ref _checked, value && _selectable); }
+    /// false = só informativo (Scoop) ou já instalado: a caixa some e o item não entra na seleção.
+    public bool Selectable { get => _selectable; set { Set(ref _selectable, value); if (!value) IsChecked = false; } }
     public string Status { get => _status; set => Set(ref _status, value); }
+    public string StatusDetail { get => _statusDetail; set => Set(ref _statusDetail, value); }
+    public string StatusTech { get => _tech; set => Set(ref _tech, value); }
+    public System.Windows.Media.Brush StatusBrush => Ui.B(_brush);
+    /// good, bad e warn escolhem a cor da situação; as demais ficam na cor de destaque.
+    public void SetStatus(string text, string color = "Accent", string detail = null, string tech = null)
+    { _brush = color; Raise(nameof(StatusBrush)); StatusTech = tech; StatusDetail = detail; Status = text; }
     internal dynamic Com;                    // IUpdate do Windows Update
-    internal string WingetId;
+
+    // Programas
+    public string PackageId { get; init; }
+    public string Source { get; init; }      // winget, msstore, choco, scoop
+    public string SourceText { get; init; }
+    public string Current { get; init; }     // null = versão atual desconhecida
+    public string Available { get; init; }
+    public string Command { get; init; }     // para copiar, quando o MuniTools não atualiza sozinho
+    public string Extra { get; set; }
+    public List<string> Keys { get; } = new();  // identificação em cada fonte, usada nos ignorados
+    public List<string> Also { get; } = new();  // pacotes que vão no mesmo comando
+    /// Etiqueta ao lado do nome: a fonte, nos programas; o tipo, no Windows Update.
+    public string Tag => SourceText ?? Kind;
+    public bool CanIgnore => PackageId != null;
+    public string OnlyVersionText => $"Só a versão {Available}";
+    public bool Asking { get => _asking; set => Set(ref _asking, value); }
+    string VersionText => (Current == null ? $"Versão atual desconhecida, nova: {Available}" : $"{Current}  →  {Available}") + (Extra == null ? "" : "  •  " + Extra);
 }
 
 /// Windows Update (inclui drivers) pela API oficial do Windows (WUA).
@@ -130,17 +153,31 @@ public static class WindowsUpdate
             bool sec = !string.IsNullOrEmpty(sev) || title.Contains("Segurança", StringComparison.OrdinalIgnoreCase) || title.Contains("Security", StringComparison.OrdinalIgnoreCase) || title.Contains("Seguridad", StringComparison.OrdinalIgnoreCase)
                        || title.Contains("Defender", StringComparison.OrdinalIgnoreCase) || title.Contains("KB2267602");
             decimal size = 0; try { size = (decimal)u.MaxDownloadSize; } catch { }
+            // BrowseOnly = opcional; AutoSelectOnWebSites = o próprio Windows Update marcaria. Nem toda versão responde.
+            bool optional = false, auto = true;
+            try { optional = (bool)u.BrowseOnly; } catch { }
+            try { auto = (bool)u.AutoSelectOnWebSites; } catch { }
+            bool rec = !driver && !optional && (sec || auto);
             list.Add(new UpdateItem
             {
-                Title = title, Com = u,
-                Kind = driver ? "Driver" : sec ? "Segurança" : "Windows",
+                Title = title, Com = u, Recommended = rec, IsChecked = rec,
+                Kind = driver ? "Driver" : optional || !rec ? "Opcional" : sec ? "Segurança" : "Windows",
                 Glyph = driver ? "\uE964" : sec ? "\uE83D" : "\uE895",
-                SizeText = size > 0 ? Util.Size((long)size) : "",
+                Size = (long)size, SizeText = size > 0 ? Util.Size((long)size) : "",
                 Detail = driver ? "Driver fornecido pelo fabricante via Windows Update" : (string)u.Description
             });
         }
-        return list.OrderBy(i => i.Kind == "Segurança" ? 0 : i.Kind == "Windows" ? 1 : 2).ToList();
+        return list.OrderBy(i => i.Kind == "Segurança" ? 0 : i.Kind == "Windows" ? 1 : i.Kind == "Driver" ? 2 : 3).ToList();
     }
+
+    /// Dados fictícios do modo demonstração.
+    public static List<UpdateItem> DemoItems() => new()
+    {
+        new() { Title = "2026-12 Atualização Cumulativa do Windows 11 (KB5099999)", Kind = "Segurança", Glyph = "\uE83D", Size = 734003200, SizeText = Util.Size(734003200), Recommended = true, Detail = "Corrige problemas de segurança do Windows." },
+        new() { Title = "Atualização de Inteligência de Segurança do Microsoft Defender", Kind = "Segurança", Glyph = "\uE83D", Size = 12582912, SizeText = Util.Size(12582912), Recommended = true, Detail = "Definições novas do antivírus do Windows." },
+        new() { Title = "Realtek Audio 6.0.9700.1", Kind = "Driver", Glyph = "\uE964", Size = 47185920, SizeText = Util.Size(47185920), IsChecked = false, Detail = "Driver fornecido pelo fabricante via Windows Update" },
+        new() { Title = "2026-12 Prévia do .NET Framework (KB5088888)", Kind = "Opcional", Glyph = "\uE895", Size = 73400320, SizeText = Util.Size(73400320), IsChecked = false, Detail = "Prévia das correções do próximo mês." },
+    };
 
     public static string ErrorText(Exception ex)
     {
@@ -163,7 +200,7 @@ public static class WindowsUpdate
         foreach (var it in items)
         {
             progress($"Baixando: {it.Title}");
-            it.Status = "Baixando...";
+            it.SetStatus("Baixando...");
             try
             {
                 dynamic coll = Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.UpdateColl"));
@@ -171,109 +208,25 @@ public static class WindowsUpdate
                 coll.Add(it.Com);
                 dynamic dl = Session.CreateUpdateDownloader(); dl.Updates = coll; dl.Download();
                 progress($"Instalando: {it.Title}");
-                it.Status = "Instalando...";
+                it.SetStatus("Instalando...");
                 dynamic inst = Session.CreateUpdateInstaller(); inst.Updates = coll;
                 dynamic r = inst.Install();
                 int code = (int)r.ResultCode;
-                if (code == 2 || code == 3) { ok++; it.Status = "Instalado"; } else { fail++; it.Status = "Falhou"; }
-                reboot |= (bool)r.RebootRequired;
+                bool again = (bool)r.RebootRequired;
+                if (code == 2 || code == 3)
+                {
+                    ok++; it.Selectable = false;
+                    if (again) it.SetStatus("Precisa reiniciar", "Warn", "Reinicie o PC para concluir."); else it.SetStatus("Instalado", "Good");
+                }
+                else
+                {
+                    fail++; int hr = 0; try { hr = (int)r.GetUpdateResult(0).HResult; } catch { }
+                    it.SetStatus("Falhou", "Bad", "O Windows Update não conseguiu instalar. Reinicie o PC e tente de novo.", $"0x{hr:X8}");
+                }
+                reboot |= again;
             }
-            catch (Exception ex) { fail++; it.Status = "Falhou: " + ErrorText(ex); }
+            catch (Exception ex) { fail++; it.SetStatus("Falhou", "Bad", ErrorText(ex)); }
         }
         return (ok, fail, reboot);
-    }
-}
-
-/// Atualização de programas pelo winget (gerenciador oficial da Microsoft).
-public static class Winget
-{
-    public static string Path
-    {
-        get
-        {
-            var p = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\WindowsApps\winget.exe");
-            if (File.Exists(p)) return p;
-            foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';'))
-            {
-                try { var c = System.IO.Path.Combine(dir, "winget.exe"); if (File.Exists(c)) return c; } catch { }
-            }
-            return null;
-        }
-    }
-    public static bool Available => Path != null;
-
-    static string Run(string args, int timeoutMs = 180000)
-    {
-        var psi = new ProcessStartInfo(Path, args)
-        {
-            UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true,
-            StandardOutputEncoding = Encoding.UTF8
-        };
-        using var p = Process.Start(psi);
-        var outTask = p.StandardOutput.ReadToEndAsync();
-        p.WaitForExit(timeoutMs);
-        return outTask.Result;
-    }
-
-    public static List<UpdateItem> Outdated()
-    {
-        var text = Run("upgrade --include-unknown --accept-source-agreements --disable-interactivity");
-        var lines = text.Replace("\r\n", "\n").Split('\n').Select(l => l.Contains('\r') ? l[(l.LastIndexOf('\r') + 1)..] : l).ToList();
-        int sep = lines.FindIndex(l => l.StartsWith("---"));
-        var list = new List<UpdateItem>();
-        if (sep < 1) return list;
-        var header = lines[sep - 1];
-        var starts = Regex.Matches(header, @"\S+").Select(m => m.Index).ToList();
-        if (starts.Count < 4) return list;
-        for (int i = sep + 1; i < lines.Count; i++)
-        {
-            var l = lines[i];
-            if (l.Length < starts[3] || !char.IsWhiteSpace(l[starts[1] - 1])) break;
-            string Col(int c) => c + 1 < starts.Count ? Sub(l, starts[c], starts[c + 1]) : Sub(l, starts[c], l.Length);
-            var name = Col(0); var id = Col(1); var ver = Col(2); var avail = Col(3);
-            if (string.IsNullOrWhiteSpace(id) || id.Contains(' ')) continue;
-            list.Add(new UpdateItem { Title = name, WingetId = id, Kind = "Programa", Glyph = "", Detail = $"{ver}  →  {avail}", SizeText = "" });
-        }
-        return list;
-    }
-
-    static string Sub(string s, int a, int b) => a >= s.Length ? "" : s.Substring(a, Math.Min(b, s.Length) - a).Trim();
-
-    public static bool Upgrade(UpdateItem it)
-    {
-        var o = Run($"upgrade --id \"{it.WingetId}\" -e --silent --accept-source-agreements --accept-package-agreements --disable-interactivity", 900000);
-        return o.Contains("êxito") || o.Contains("Successfully") || o.Contains("sucesso", StringComparison.OrdinalIgnoreCase);
-    }
-
-    public static void OpenStoreForWinget() => Util.OpenUrl("ms-windows-store://pdp/?productid=9NBLGGH4NNS1");
-
-    public static bool StoreAvailable()
-    {
-        try { return Util.RunOut("powershell", "-NoProfile -Command \"(Get-AppxPackage Microsoft.WindowsStore).Name\"").Contains("WindowsStore"); }
-        catch { return false; }
-    }
-
-    /// Instala o winget direto dos pacotes oficiais da Microsoft no GitHub (funciona sem Store, ex.: LTSC).
-    public static (bool ok, string log) InstallWithoutStore()
-    {
-        var dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "MuniTools-winget");
-        var ps = $@"
-$ErrorActionPreference = 'Stop'
-$ProgressPreference = 'SilentlyContinue'
-New-Item -ItemType Directory -Force -Path '{dir}' | Out-Null
-Set-Location '{dir}'
-Invoke-WebRequest 'https://aka.ms/Microsoft.VCLibs.x64.14.00.Desktop.appx' -OutFile vclibs.appx
-Invoke-WebRequest 'https://github.com/microsoft/microsoft-ui-xaml/releases/download/v2.8.6/Microsoft.UI.Xaml.2.8.x64.appx' -OutFile xaml.appx
-Invoke-WebRequest 'https://aka.ms/getwinget' -OutFile winget.msixbundle
-try {{ Add-AppxPackage vclibs.appx }} catch {{ Write-Output ('VCLibs: ' + $_.Exception.Message) }}
-try {{ Add-AppxPackage xaml.appx }} catch {{ Write-Output ('UI.Xaml: ' + $_.Exception.Message) }}
-Add-AppxPackage winget.msixbundle
-Write-Output 'WINGET_OK'
-";
-        var file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "MuniTools-winget.ps1");
-        File.WriteAllText(file, ps, Encoding.UTF8);
-        var outp = Util.RunOut("powershell", $"-NoProfile -ExecutionPolicy Bypass -File \"{file}\"");
-        try { File.Delete(file); Directory.Delete(dir, true); } catch { }
-        return (outp.Contains("WINGET_OK") || Available, outp);
     }
 }

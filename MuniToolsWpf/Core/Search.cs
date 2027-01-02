@@ -56,7 +56,7 @@ public static class FeatureSearch
           "revisar revision escanear analizar completo virus defender errores disco danado programar reparacion"),
         E("updates", "\uE895", "Atualizações do Windows e programas|Windows and app updates|Actualizaciones de Windows y programas",
           "Windows Update, drivers e versões novas dos programas instalados|Windows Update, drivers and new versions of installed apps|Windows Update, controladores y versiones nuevas de los programas",
-          "atualizacao atualizacoes atualizar windows update driver drivers programas desatualizado versao nova winget " +
+          "atualizacao atualizacoes atualizar windows update driver drivers programas desatualizado versao nova winget chocolatey choco scoop loja store ignorar nvidia amd intel fabricante " +
           "update updates upgrade outdated patch drivers apps new version " +
           "actualizacion actualizaciones actualizar controladores desactualizado parche"),
         E("privacy", "\uE72E", "Câmera, microfone e localização|Camera, microphone and location|Cámara, micrófono y ubicación",

@@ -9,20 +9,37 @@ namespace MuniTools.Pages;
 
 public partial class UpdatesPage : UserControl
 {
-    List<UpdateItem> _wu = new(), _wg = new();
+    List<UpdateItem> _wu = new(), _all = new(), _wg = new(); // _all inclui os ignorados
+    bool _busy;
 
     public UpdatesPage()
     {
         InitializeComponent();
         WuInstallBtn.Visibility = Visibility.Collapsed; WgInstallBtn.Visibility = Visibility.Collapsed;
-        if (!Winget.Available)
+        static bool Get(object i) => ((UpdateItem)i).IsChecked;
+        static void Set(object i, bool v) => ((UpdateItem)i).IsChecked = v;
+        static bool Rec(object i) => ((UpdateItem)i).Recommended;
+        static bool Can(object i) => ((UpdateItem)i).Selectable;
+        WuSel.Setup(() => _wu, Get, Set, Rec, Can, i => ((UpdateItem)i).Size, Buttons);
+        WgSel.Setup(() => _wg, Get, Set, Rec, Can, null, Buttons);
+        if (App.Demo)
         {
-            WgStatus.Text = "Para atualizar programas é preciso o winget, o instalador oficial e gratuito da Microsoft. Ele não está neste PC, mas dá para instalar com um clique.";
-            WgSearchBtn.Visibility = WgInstallBtn.Visibility = Visibility.Collapsed;
+            _wu = WindowsUpdate.DemoItems(); _all = PackageSources.DemoPrograms();
+            ShowWu(); ShowPrograms();
+        }
+        else if (!Winget.Available)
+        {
+            bool others = PackageSources.Any;
+            WgStatus.Text = others ? "O winget, o instalador oficial e gratuito da Microsoft, não está neste PC. Com ele, muito mais programas podem ser atualizados aqui."
+                : "Para atualizar programas é preciso o winget, o instalador oficial e gratuito da Microsoft. Ele não está neste PC, mas dá para instalar com um clique.";
+            WgSearchBtn.Visibility = others ? Visibility.Visible : Visibility.Collapsed;
             WgGetBtn.Visibility = Visibility.Visible;
         }
+        ShowIgnored();
         Loaded += async (_, _) =>
         {
+            if (DrvList.Children.Count == 0) ShowDrivers(await Task.Run(DriverPages.Detect));
+            if (App.Demo) return;
             var b = await Task.Run(WindowsUpdate.Blockers);
             Blockers.ItemsSource = b;
             if (b.Count > 0 && await Task.Run(WuPolicy.Managed)) BlockText.Text = "Este PC é gerenciado por uma empresa ou escola, e o MuniTools não muda as políticas dela. Se a procura falhar, fale com quem cuida do PC.";
@@ -30,6 +47,26 @@ public partial class UpdatesPage : UserControl
         };
     }
 
+    static UpdateItem Item(object s) => (UpdateItem)((FrameworkElement)s).DataContext;
+
+    void ItemClick(object s, RoutedEventArgs e) { var it = Item(s); (it.PackageId == null ? WuSel : WgSel).Clicked(it); }
+
+    void Buttons()
+    {
+        WuInstallBtn.IsEnabled = !_busy && _wu.Any(u => u.IsChecked);
+        WgInstallBtn.IsEnabled = !_busy && _wg.Any(u => u.IsChecked);
+        WuSearchBtn.IsEnabled = WgSearchBtn.IsEnabled = !_busy;
+    }
+
+    /// Uma operação por vez: dois instaladores ao mesmo tempo falham por conflito.
+    void Busy(bool on)
+    {
+        _busy = on;
+        foreach (var c in new FrameworkElement[] { WuTools, WuList, WgSel, WgList, IgnBox, WgGetBtn }) c.IsHitTestVisible = !on;
+        WuSel.Refresh(); WgSel.Refresh(); Buttons();
+    }
+
+    // ================= Windows Update =================
     /// Executa com o Windows Update liberado e depois restaura o estado original.
     static T WithWu<T>(Func<T> work)
     {
@@ -42,72 +79,175 @@ public partial class UpdatesPage : UserControl
         finally { restore(); }
     }
 
+    void ShowWu()
+    {
+        WuList.ItemsSource = _wu;
+        bool any = _wu.Count > 0;
+        WuTools.Visibility = WuInstallBtn.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
+        WuPoint.Visibility = _wu.Any(u => u.Kind == "Driver") ? Visibility.Visible : Visibility.Collapsed;
+        if (any)
+        {
+            int drv = _wu.Count(u => u.Kind == "Driver"), sec = _wu.Count(u => u.Kind == "Segurança");
+            WuStatus.Text = $"{L.N(_wu.Count, "{0} atualização encontrada", "{0} atualizações encontradas")}  •  Segurança: {sec}  •  Drivers: {drv}  •  Outras: {_wu.Count - sec - drv}";
+        }
+        WuSearchBtn.Content = "Procurar de novo";
+        WuSel.Refresh(); Buttons();
+    }
+
     async void WuSearch(object s, RoutedEventArgs e)
     {
-        WuSearchBtn.IsEnabled = WuInstallBtn.IsEnabled = false;
+        if (App.Demo) return;
+        Busy(true);
         WuStatus.Text = "Procurando atualizações...";
-        WuList.ItemsSource = null; WuLoader.Visibility = Visibility.Visible;
+        _wu = new(); WuList.ItemsSource = null; WuTools.Visibility = Visibility.Collapsed; WuLoader.Visibility = Visibility.Visible;
+        string error = null;
         try { _wu = await Task.Run(() => WithWu(WindowsUpdate.Search)); }
-        catch (Exception ex) { _wu = new(); WuStatus.Text = "Não foi possível consultar: " + WindowsUpdate.ErrorText(ex); }
+        catch (Exception ex) { error = "Não foi possível consultar: " + WindowsUpdate.ErrorText(ex); }
         WuLoader.Visibility = Visibility.Collapsed;
-        WuList.ItemsSource = _wu;
-        int drv = _wu.Count(u => u.Kind == "Driver"), sec = _wu.Count(u => u.Kind == "Segurança");
-        if (_wu.Count == 0 && !WuStatus.Text.StartsWith("Não")) WuStatus.Text = "Tudo atualizado! Nenhuma atualização pendente.";
-        else if (_wu.Count > 0) WuStatus.Text = $"{_wu.Count} disponível(is): {sec} de segurança, {drv} driver(s), {_wu.Count - sec - drv} outras.";
-        WuSearchBtn.IsEnabled = true; WuInstallBtn.IsEnabled = _wu.Count > 0;
-        WuInstallBtn.Visibility = _wu.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        WuSearchBtn.Content = "Procurar de novo";
+        Busy(false); ShowWu();
+        if (error != null) WuStatus.Text = error;
+        else if (_wu.Count == 0) WuStatus.Text = "Tudo atualizado! Nenhuma atualização pendente.";
     }
 
     async void WuInstall(object s, RoutedEventArgs e)
     {
         var sel = _wu.Where(u => u.IsChecked).ToList();
-        if (sel.Count == 0) return;
-        if (!Dialog.Ask($"Instalar {sel.Count} atualização(ões)?", "Pode demorar e talvez seja preciso reiniciar no final. Você pode continuar usando o PC enquanto isso. Os termos de licença da Microsoft são aceitos automaticamente.",
+        if (sel.Count == 0 || App.Demo) return;
+        if (!Dialog.Ask(L.N(sel.Count, "Instalar {0} atualização?", "Instalar {0} atualizações?"), "Pode demorar e talvez seja preciso reiniciar no final. Você pode continuar usando o PC enquanto isso. Os termos de licença da Microsoft são aceitos automaticamente.",
                 "Instalar", "Cancelar", DlgKind.Question, sel.Select(u => u.Title))) return;
-        WuSearchBtn.IsEnabled = WuInstallBtn.IsEnabled = false; WuBusy.Visibility = Visibility.Visible;
-        var (ok, fail, reboot) = await Task.Run(() => WithWu(() => WindowsUpdate.Install(sel, m => Dispatcher.Invoke(() => WuStatus.Text = m))));
-        WuBusy.Visibility = Visibility.Collapsed; WuSearchBtn.IsEnabled = true;
-        WuStatus.Text = $"{ok} instalada(s), {fail} com falha." + (reboot ? " Reinicie o PC para concluir." : "");
-        if (reboot && Dialog.Ask("Reiniciar agora?", "Algumas atualizações só terminam depois de reiniciar o computador. Salve seus trabalhos antes.", "Reiniciar", "Depois", DlgKind.Warning))
-            Util.Run("shutdown", "/r /t 5");
-        else Dialog.Show("Atualizações concluídas", WuStatus.Text, fail == 0 ? DlgKind.Success : DlgKind.Warning);
+        using var work = Work.Begin();
+        Busy(true); WuBusy.Visibility = Visibility.Visible;
+        try
+        {
+            if (WuPoint.IsChecked == true && sel.Any(u => u.Kind == "Driver"))
+            {
+                WuStatus.Text = "Criando ponto de restauração...";
+                bool made = false; try { made = await Task.Run(Tweaks.CreateRestorePoint) == 0; } catch { }
+                if (!made && !Dialog.Ask("O ponto de restauração não foi criado", "O Windows não conseguiu criar o ponto. Se um driver der problema, será mais difícil voltar atrás. Quer instalar assim mesmo?", "Instalar", "Cancelar", DlgKind.Warning))
+                { WuStatus.Text = "Nada foi instalado."; return; }
+            }
+            var (ok, fail, reboot) = await Task.Run(() => WithWu(() => WindowsUpdate.Install(sel, m => Dispatcher.Invoke(() => WuStatus.Text = m))));
+            WuStatus.Text = Summary("Instaladas", ok, fail) + (reboot ? "  •  Reinicie o PC para concluir." : "");
+            WuBusy.Visibility = Visibility.Collapsed;
+            if (!reboot) Dialog.Show("Atualizações concluídas", WuStatus.Text, fail == 0 ? DlgKind.Success : DlgKind.Warning);
+            else if (Dialog.Ask("Reiniciar agora?", "Algumas atualizações só terminam depois de reiniciar o computador. Salve seus trabalhos antes.", "Reiniciar", "Depois", DlgKind.Warning))
+                Util.Run("shutdown", "/r /t 5");
+        }
+        catch (Exception ex) { WuStatus.Text = "Não foi possível instalar: " + WindowsUpdate.ErrorText(ex); }
+        finally { WuBusy.Visibility = Visibility.Collapsed; Busy(false); }
+    }
+
+    static string Summary(string label, int ok, int fail) => $"{label}: {ok}" + (fail > 0 ? $"  •  Com falha: {fail}" : "");
+
+    // ================= Drivers do fabricante =================
+    void ShowDrivers(List<DriverPage> pages)
+    {
+        DrvList.Children.Clear();
+        foreach (var p in pages)
+            DrvList.Children.Add(Ui.Row(Ui.V(Ui.T(p.Part + ": " + p.Brand, size: 13.5), Ui.T(p.Tool, "Sub")), Ui.Btn("Abrir site oficial", (_, _) => Util.OpenUrl(p.Url))));
+        DrvCard.Visibility = pages.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    // ================= Programas =================
+    void ShowPrograms()
+    {
+        _wg = _all.Where(i => !IgnoredPackages.Has(i)).ToList();
+        WgList.ItemsSource = _wg;
+        WgInstallBtn.Visibility = _wg.Any(i => i.Selectable) ? Visibility.Visible : Visibility.Collapsed;
+        if (_wg.Count > 0) WgStatus.Text = L.N(_wg.Count, "{0} programa com versão nova.", "{0} programas com versão nova.");
+        else if (_all.Count > 0) WgStatus.Text = "Só há versões novas dos programas que você ignorou.";
+        WgSearchBtn.Content = "Procurar de novo";
+        WgSel.Refresh(); Buttons();
+    }
+
+    void ShowIgnored()
+    {
+        var l = IgnoredPackages.List;
+        IgnBox.Header = L.N(l.Count, "{0} programa ignorado", "{0} programas ignorados");
+        IgnList.ItemsSource = l.ToList();
+        IgnBox.Visibility = l.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    void Warn(string text)
+    {
+        var t = Ui.T(text, "Sub", fg: "Warn", m: new Thickness(4, 0, 0, 4));
+        WgWarn.Children.Add(t);
     }
 
     async void WgSearch(object s, RoutedEventArgs e)
     {
-        WgSearchBtn.IsEnabled = WgInstallBtn.IsEnabled = false;
+        if (App.Demo) return;
+        Busy(true);
         WgStatus.Text = "Procurando programas desatualizados...";
-        WgList.ItemsSource = null; WgLoader.Visibility = Visibility.Visible;
-        try { _wg = await Task.Run(Winget.Outdated); }
-        catch (Exception ex) { WgStatus.Text = "Erro ao consultar o winget: " + ex.Message; }
+        _all = new(); _wg = new(); WgList.ItemsSource = null; WgWarn.Children.Clear(); WgSel.Refresh(); WgLoader.Visibility = Visibility.Visible;
+        List<SourceResult> src = new(); string error = null;
+        try { (_all, src) = await PackageSources.Load(); }
+        catch (Exception ex) { error = ex.Message; }
+        foreach (var i in _all) i.IsChecked = i.Recommended;
         WgLoader.Visibility = Visibility.Collapsed;
-        WgList.ItemsSource = _wg;
-        if (_wg.Count == 0 && !WgStatus.Text.StartsWith("Erro")) WgStatus.Text = "Todos os programas estão atualizados!";
-        else if (_wg.Count > 0) WgStatus.Text = $"{_wg.Count} programa(s) com versão nova.";
-        WgSearchBtn.IsEnabled = true; WgInstallBtn.IsEnabled = _wg.Count > 0;
-        WgInstallBtn.Visibility = _wg.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        WgSearchBtn.Content = "Procurar de novo";
+        Busy(false); ShowPrograms();
+        foreach (var r in src.Where(r => r.Error != null)) Warn($"{r.Name}: {r.Error}.");
+        if (_all.Any(i => i.Source == "scoop"))
+            Warn("Os programas do Scoop são só avisados: ele deve rodar sem permissão de administrador, e o MuniTools usa essa permissão. Copie o comando e cole em um terminal comum. Rode \"scoop update\" antes para atualizar o catálogo.");
+        if (error != null) WgStatus.Text = "Não foi possível consultar: " + error;
+        else if (_all.Count == 0)
+            WgStatus.Text = src.All(r => r.Error != null) ? "Não foi possível verificar os programas. Tente de novo." : src.Any(r => r.Error != null) ? "Nenhuma versão nova nas fontes que responderam." : "Todos os programas estão atualizados!";
     }
 
     async void WgInstall(object s, RoutedEventArgs e)
     {
         var sel = _wg.Where(u => u.IsChecked).ToList();
-        if (sel.Count == 0) return;
-        if (!Dialog.Ask($"Atualizar {sel.Count} programa(s)?", "Feche esses programas antes. A atualização é silenciosa e aceita os termos de cada programa.",
-                "Atualizar", "Cancelar", DlgKind.Question, sel.Select(u => $"{u.Title}   ({u.Detail})"))) return;
-        WgSearchBtn.IsEnabled = WgInstallBtn.IsEnabled = false; WgBusy.Visibility = Visibility.Visible;
-        int ok = 0;
+        if (sel.Count == 0 || App.Demo) return;
+        if (!Dialog.Ask(L.N(sel.Count, "Atualizar {0} programa?", "Atualizar {0} programas?"), "Feche esses programas antes. A atualização é silenciosa e aceita os termos de cada programa.",
+                "Atualizar", "Cancelar", DlgKind.Question, sel.Select(u => $"{u.Title}   ({u.Available}, {u.SourceText})"))) return;
+        using var work = Work.Begin();
+        Busy(true); WgBusy.Visibility = Visibility.Visible;
+        int ok = 0, fail = 0, same = 0; bool reboot = false, stop = false;
         foreach (var it in sel)
         {
+            if (stop) { it.SetStatus("Não iniciado", "Warn"); continue; }
             WgStatus.Text = "Atualizando " + it.Title + "...";
-            it.Status = "Atualizando...";
-            bool r = await Task.Run(() => Winget.Upgrade(it));
-            it.Status = r ? "Atualizado" : "Falhou"; if (r) ok++;
+            it.SetStatus("Atualizando...");
+            var r = await Task.Run(() => PackageSources.Upgrade(it));
+            switch (r.Outcome)
+            {
+                case Outcome.Updated: ok++; it.Selectable = false; it.SetStatus("Atualizado", "Good"); break;
+                case Outcome.Reboot: ok++; reboot = true; it.Selectable = false; it.SetStatus("Precisa reiniciar", "Warn", r.Reason, r.Tech); break;
+                case Outcome.Nothing: same++; it.Selectable = false; it.SetStatus("Sem mudança", "SubFg", r.Reason, r.Tech); break;
+                // o instalador pode continuar rodando: começar outro agora daria conflito
+                case Outcome.TimedOut: fail++; stop = true; it.SetStatus("Demorou demais", "Bad", r.Reason, r.Tech); break;
+                default: fail++; it.SetStatus("Falhou", "Bad", r.Reason, r.Tech); break;
+            }
         }
-        WgStatus.Text = $"{ok} de {sel.Count} atualizado(s).";
-        WgBusy.Visibility = Visibility.Collapsed; WgSearchBtn.IsEnabled = true;
-        Dialog.Show("Programas atualizados", WgStatus.Text, ok == sel.Count ? DlgKind.Success : DlgKind.Warning);
+        int left = sel.Count - ok - fail - same;
+        WgStatus.Text = Summary("Atualizados", ok, fail) + (same > 0 ? $"  •  Sem mudança: {same}" : "") + (left > 0 ? $"  •  Não iniciados: {left}" : "")
+            + (reboot ? "  •  Reinicie o PC para concluir." : "");
+        WgBusy.Visibility = Visibility.Collapsed; Busy(false);
+        Dialog.Show(fail == 0 ? "Programas atualizados" : "Alguns programas não foram atualizados", WgStatus.Text + (fail > 0 ? "\nO motivo aparece embaixo de cada programa." : ""), fail == 0 && !reboot ? DlgKind.Success : DlgKind.Warning);
+    }
+
+    void CopyCommand(object s, RoutedEventArgs e)
+    {
+        var it = Item(s);
+        try { System.Windows.Clipboard.SetText(it.Command); it.SetStatus("Copiado", "Good"); }
+        catch { Dialog.Show("Não foi possível copiar", it.Command, DlgKind.Warning); }
+    }
+
+    // ================= Ignorados =================
+    void AskIgnore(object s, RoutedEventArgs e) { var it = Item(s); it.Asking = !it.Asking; }
+    void CancelIgnore(object s, RoutedEventArgs e) => Item(s).Asking = false;
+    void IgnoreVersion(object s, RoutedEventArgs e) => Ignore(Item(s), true);
+    void IgnoreAll(object s, RoutedEventArgs e) => Ignore(Item(s), false);
+
+    void Ignore(UpdateItem it, bool onlyThis) { it.Asking = false; it.IsChecked = false; SaveIgnored(() => IgnoredPackages.Add(it, onlyThis)); }
+    void Unignore(object s, RoutedEventArgs e) { var g = (IgnoredPackage)((FrameworkElement)s).DataContext; SaveIgnored(() => IgnoredPackages.Remove(g)); }
+
+    void SaveIgnored(Action change)
+    {
+        try { change(); }
+        catch (Exception ex) { Dialog.Show("Não foi possível salvar", "A lista de ignorados vale só até fechar o MuniTools. Detalhe: " + ex.Message, DlgKind.Warning); }
+        if (_all.Count > 0) ShowPrograms();
+        ShowIgnored();
     }
 
     async void WgGet(object s, RoutedEventArgs e)

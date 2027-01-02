@@ -3,18 +3,38 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:MuniTools">
   <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Vis"/>
+    <Style x:Key="Small" TargetType="Button" BasedOn="{StaticResource Ghost}"><Setter Property="FontSize" Value="12"/><Setter Property="Margin" Value="4,0,0,0"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
     <DataTemplate x:Key="UpdTpl">
       <Border Background="{StaticResource CardBg}" CornerRadius="10" Padding="16,12" Margin="0,0,12,8">
         <DockPanel>
-          <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsChecked}" Margin="0,0,14,0"/>
+          <Grid DockPanel.Dock="Left" Width="32">
+            <CheckBox IsChecked="{Binding IsChecked}" HorizontalAlignment="Left" Click="ItemClick" Visibility="{Binding Selectable, Converter={StaticResource Vis}}" ToolTip="Segure Shift e clique em outro item para marcar todos entre os dois"/>
+          </Grid>
           <TextBlock DockPanel.Dock="Left" Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,14,0"/>
           <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0">
-            <TextBlock Text="{Binding SizeText}" TextAlignment="Right" Style="{StaticResource Sub}"/>
-            <TextBlock Text="{Binding Status}" TextAlignment="Right" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+            <TextBlock Text="{Binding SizeText}" TextAlignment="Right" Style="{StaticResource Sub}" Visibility="{Binding SizeText, Converter={StaticResource NotNull}}"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <TextBlock Text="{Binding Status}" FontWeight="SemiBold" Foreground="{Binding StatusBrush}" VerticalAlignment="Center"/>
+              <Button Content="Copiar comando" Style="{StaticResource Small}" Click="CopyCommand" ToolTip="{Binding Command}" Visibility="{Binding Command, Converter={StaticResource NotNull}}"/>
+              <Button Content="Ignorar" Style="{StaticResource Small}" Click="AskIgnore" ToolTip="Não mostrar mais este programa ou só esta versão" Visibility="{Binding CanIgnore, Converter={StaticResource Vis}}"/>
+            </StackPanel>
           </StackPanel>
-          <StackPanel>
-            <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
-            <TextBlock Text="{Binding Detail}" Style="{StaticResource Sub}" MaxHeight="36" TextTrimming="CharacterEllipsis"/>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip="{Binding Title}"/>
+            <DockPanel Margin="0,3,0,0">
+              <Border DockPanel.Dock="Left" Background="{StaticResource Line}" CornerRadius="4" Padding="6,1,6,2" Margin="0,0,8,0" VerticalAlignment="Top">
+                <TextBlock Text="{Binding Tag}" FontSize="11" Foreground="{StaticResource SubFg}"/>
+              </Border>
+              <TextBlock Text="{Binding Detail}" Style="{StaticResource Sub}" MaxHeight="36" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <TextBlock Text="{Binding StatusDetail}" Foreground="{Binding StatusBrush}" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0" ToolTip="{Binding StatusTech}" Visibility="{Binding StatusDetail, Converter={StaticResource NotNull}}"/>
+            <WrapPanel Margin="-8,6,0,0" Visibility="{Binding Asking, Converter={StaticResource Vis}}">
+              <TextBlock Text="Ignorar:" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="8,0,4,0"/>
+              <Button Content="{Binding OnlyVersionText}" Style="{StaticResource Small}" Background="{StaticResource Line}" Click="IgnoreVersion"/>
+              <Button Content="Todas as versões" Style="{StaticResource Small}" Background="{StaticResource Line}" Click="IgnoreAll"/>
+              <Button Content="Cancelar" Style="{StaticResource Small}" Click="CancelIgnore"/>
+            </WrapPanel>
           </StackPanel>
         </DockPanel>
       </Border>
@@ -23,7 +43,7 @@
   <ScrollViewer>
     <StackPanel Margin="32,28,20,28" MaxWidth="1320" HorizontalAlignment="Stretch">
       <TextBlock Text="Atualizações" Style="{StaticResource H1}"/>
-      <TextBlock Text="Manter tudo atualizado é a proteção mais importante contra vírus e falhas. Tudo vem de fontes oficiais." Style="{StaticResource Sub}" Margin="0,0,0,18"/>
+      <TextBlock Text="Manter tudo atualizado é a proteção mais importante contra vírus e falhas. As versões vêm da Microsoft, dos fabricantes e dos gerenciadores de programas que você já usa." Style="{StaticResource Sub}" Margin="0,0,0,18"/>
 
       <!-- Aviso: Windows Update desativado -->
       <Border x:Name="BlockCard" Style="{StaticResource Card}" Background="{StaticResource WarnBg}" Visibility="Collapsed">
@@ -60,7 +80,27 @@
         </DockPanel>
       </Border>
       <local:Loading x:Name="WuLoader" Text="Procurando no Windows Update... pode levar alguns minutos." Visibility="Collapsed"/>
+      <StackPanel x:Name="WuTools" Visibility="Collapsed" Margin="0,0,12,8">
+        <local:SelectionBar x:Name="WuSel"/>
+        <CheckBox x:Name="WuPoint" IsChecked="True" Margin="10,6,0,2" Content="Criar um ponto de restauração antes de instalar drivers"
+                  ToolTip="Se um driver der problema, dá para voltar o Windows a este momento. Liga a Proteção do Sistema se ela estiver desligada."/>
+      </StackPanel>
       <ItemsControl x:Name="WuList" ItemTemplate="{StaticResource UpdTpl}"/>
+
+      <!-- Drivers do fabricante -->
+      <Border x:Name="DrvCard" Style="{StaticResource Card}" Padding="22" Visibility="Collapsed">
+        <DockPanel>
+          <Grid DockPanel.Dock="Left" Width="52" Height="52" Margin="0,0,18,0" VerticalAlignment="Top">
+            <Ellipse Fill="{StaticResource Warn}" Opacity="0.16"/>
+            <TextBlock Text="&#xE964;" Style="{StaticResource Icon}" FontSize="22" HorizontalAlignment="Center" Foreground="{StaticResource Warn}"/>
+          </Grid>
+          <StackPanel>
+            <TextBlock Text="Drivers direto do fabricante" Style="{StaticResource H2}"/>
+            <TextBlock Style="{StaticResource Sub}" FontSize="13.5" TextWrapping="Wrap" Text="O Windows Update costuma bastar. Para jogos ou se algo não funciona, o fabricante pode ter uma versão mais nova. Os botões abrem o site oficial no navegador."/>
+            <StackPanel x:Name="DrvList" Margin="0,4,0,0"/>
+          </StackPanel>
+        </DockPanel>
+      </Border>
 
       <!-- Programas -->
       <Border Style="{StaticResource Card}" Padding="22" Margin="0,14,12,12">
@@ -76,13 +116,32 @@
           </StackPanel>
           <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
             <TextBlock Text="Programas instalados" Style="{StaticResource H2}"/>
-            <TextBlock x:Name="WgStatus" Text="Chrome, Discord, 7-Zip, VLC e milhares de outros, pelo winget (gerenciador oficial da Microsoft)." Style="{StaticResource Sub}" FontSize="13.5"/>
+            <TextBlock x:Name="WgStatus" TextWrapping="Wrap" Text="Chrome, Discord, 7-Zip, VLC e milhares de outros, pelo winget, da Microsoft. O Chocolatey e o Scoop também entram, se já estiverem neste PC." Style="{StaticResource Sub}" FontSize="13.5"/>
             <ProgressBar x:Name="WgBusy" IsIndeterminate="True" Height="3" Margin="0,8,0,0" Visibility="Collapsed"/>
           </StackPanel>
         </DockPanel>
       </Border>
       <local:Loading x:Name="WgLoader" Text="Verificando versões dos programas..." Visibility="Collapsed"/>
+      <StackPanel x:Name="WgWarn" Margin="0,0,12,4"/>
+      <local:SelectionBar x:Name="WgSel" Margin="0,0,12,8" Visibility="Collapsed"/>
       <ItemsControl x:Name="WgList" ItemTemplate="{StaticResource UpdTpl}"/>
+      <Expander x:Name="IgnBox" Visibility="Collapsed">
+        <ItemsControl x:Name="IgnList" Margin="0,8,0,0">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border Background="{StaticResource CardBg}" CornerRadius="10" Padding="16,8" Margin="0,0,12,6">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="Voltar a mostrar" Style="{StaticResource Small}" Click="Unignore"/>
+                  <StackPanel>
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Detail}" Style="{StaticResource Sub}"/>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Expander>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

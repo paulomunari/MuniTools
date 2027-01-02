@@ -126,7 +126,8 @@ public static class HelpParts
             Item("Senha vazada: sua senha não sai do PC. Só os 5 primeiros caracteres de um código gerado a partir dela (hash) vão para o serviço Have I Been Pwned."),
             Item("Rede e internet: o teste de velocidade troca dados aleatórios com a Cloudflare, e o teste de conexão chama o Google e a Cloudflare."),
             Item("Bloqueio de anúncios: baixa do GitHub uma lista pública de endereços."),
-            Item("Atualizações, antivírus e reparo: usam o Windows Update, o winget e o Defender, que falam com a Microsoft e com os sites dos programas atualizados."),
+            Item("Atualizações, antivírus e reparo: usam o Windows Update, o Defender, o winget e, se você já tiver, o Chocolatey. Eles falam com a Microsoft, com o Chocolatey e com os sites dos programas atualizados."),
+            Item("Drivers do fabricante: o botão abre no navegador o site oficial da marca."),
             Item("Procurar driver: abre no navegador uma busca do Google com o nome do dispositivo."),
             Para("Como em qualquer acesso à internet, esses serviços veem o endereço IP da sua conexão.", 6),
 
